@@ -79,3 +79,44 @@ Reading (facts, not a decision): by the Stage 3d rule a cell where frsim moves �
 | 3 | `gateF_base`, queue | wait for decision 1 | planning agent |
 | 4 | Which image: `fbl_v2` (model source) or `fbl_v2b` (bench read-out); S0–S3 equivalence of the binary not proven; flash only after the S0–S3 sessions | user | user |
 | 5 | `fbl_prime_controller.py`, `fbl_init_survival_check.py`, `preflight.py` 8d/8e and `FBL_LAB_CARD.md` image row refer to older images | update after the image decision (not changed) | planning agent |
+
+---
+
+# Update 2026-11-18 (F2d and F2e), written 19:0x after the laptop reboot. Supersedes sections 3 (last two lines), 4 and 6 above where they differ
+
+Status of the queue: **not finished**. `gateF_base` PASSED; `dryF_base` was stopped by the memory watchdog; the leak was found and fixed; the queue was restarted 17:02:45 but is held by the lab guard (`~/Desktop/LAB_SESSION_ACTIVE`, created 16:09) and was stopped by exact PID at 18:50:43 before the reboot. No job runs. All numbers below are from files named in the text.
+
+## A. F1 exception (decision F2d, gate rule unchanged)
+The 4 failing noisy forward cells (section 3 above) are recorded as: **FAIL, known exception (sensitive, non-crashing cells, `both` A1, preset 1 and gains1, seeds 1000/1001)**. Numbers: frsim moves 1.7–16.8 % under a 1e-6 thrust-gain change; absolute difference at most 1.1 mm RMS on a 0.3–1.2 cm error; no crash in frsim or the model. The exception covers only these 4 cells; any other FAIL stops the queue.
+
+## B. `gateF_base` with the filter: PASS
+`dryrun/stage8/results/gateF_FBLbase.json` (15 rows, tol 1e-3, h 1e-8, `passed` true), log `dryrun/fbl/logs/gateF_base.log`, 11:51:11 to 12:01:05; all 10 checks relative difference at most 7e-6. Last line: "GRADIENT GATE (preset) FBLbase: PASS".
+
+## C. Priming tool for `fbl_v2b` (F2d.2, desk only)
+`experiments/diffcotune/lab/session_helpers/fbl_prime_v2b.py` (modes `prime` and `selftest`). `selftest` passes against the `fbl_v2b` source; it was never run against a drone. `FBL_FLASH_CARD.md` and `FBL_LAB_CARD.md` point to it (backups `.before_F2d`). The old `flying_drone_stack/tools/fbl_prime_controller.py` was not edited; it reads `ctrlFbl.z_on`, which does not exist in `fbl_v2b` (KeyError, read from the code, not run).
+
+## D. F2e: memory leak in the dry run
+- **Stopped run:** `dryF_base` (strict, pool 3, started 12:01:22) was stopped by the watchdog at 14:46:23 (MemAvailable 2.92 GB, below the 3 GB limit) in round 4's fit. Rounds 0–3 are complete; real 3-D RMS flown at round 0..4: 7.85, 5.93, 4.67, 3.71, 2.93 cm, 0 crashes. Kept as `dryrun/stage8/results/loop_FBL_FBLbase_ours_strict_stopped_mem.json`, `logs/job_dryF_base_stopped_mem.log`, `logs/memlog_stopped_mem.csv`, `logs/dryF_base_stopped_mem.rc` ("memory"). Summed RSS of 3 workers plus main: 3 GB (12:06) to 14.6 GB (14:45), about 0.6 GB per 10 min; round time 33–40 min.
+- **Cause:** `experiments/diffcotune/reference.py`, `flat_ref` cached every `Reference` in a module-level dict `_FLAT` (strong reference, key `id(ref)`), about 3–4 MB per worker call. **Fix:** cache on the object (`ref.__dict__['_flat']`), 3 lines (backup `reference.py.before_F2e`). Probe logs in `dryrun/fbl/leak/`: before `probe_A1.log`, `probe2.log`; after `probe2b.log`, `probe_A1_fixed.log`, `probe_A8_fixed.log` (flat; A1/A8 task J values unchanged).
+- **Check:** `dryrun/fbl/leak/leakcheck.sh` (2 rounds, tag `FBLbase_leakcheck`, 15:12:36 to 16:24:01, rc 0): workers flat at 1.29–1.30 GB from 15:42 to 16:24 (`leakcheck_mem.log`). Rounds 0 and 1 against the stopped run: 1426 numbers per round, max abs diff 0.0 (`seconds_*` excluded). The fix changes no number.
+- **Disclosure:** the leak check overlapped `LAB_SESSION_ACTIVE` (created 16:09, my run started 15:12) by about 15 min; the guard in `f2.sh` is checked only before a job.
+- **Consequence:** `regressF2_S0` and `regressF2_S2` must be re-run (shared code changed; expected max abs diff 0.0; the old results from 2026-11-18 about 03:37 are in `logs/F2d_regress_old/`), then `dryF_base` from scratch.
+
+## E. Queue table
+| job | start | end | rc | peak memory | key result |
+|---|---|---|---|---|---|
+| gateF_base | 11:51:11 | 12:01:05 | 0 | not stated | PASS |
+| dryF_base (first run) | 12:01:22 | 14:46:23 (stopped) | memory | 14.6 GB summed RSS (3 workers + main) | rounds 0–3 complete, leak found |
+| leakcheck (2 rounds) | 15:12:36 | 16:24:01 | 0 | workers 1.29–1.30 GB each | identical to stopped run, flat |
+| regressF2_S0, regressF2_S2, dryF_base (new), rtestF_*, gate9F_*, gateF_rom/both, dryF_rom/both | not started | | | | held by lab guard; queue stopped 18:50:43 |
+
+Per-variant lab-ready tables: not filled (no variant finished).
+
+## F. Open items
+1. Queue not run: starts when `LAB_SESSION_ACTIVE` is absent and no `round.py`/`session.py` runs (order: `cat dryrun/fbl/f2_jobs.txt`). Durations: gateF_base about 10 min, regressF2 about 160 min each, dryF_base about 3.5–4 h; rom and both not measured.
+2. frsim with the filter is calmer than the 26 Oct real flights (tilt RMS 0.3–1.3° against 2.1–4.7°).
+3. Tree binary equivalence not proven; flash `fbl_v2b` (`87bd963e…`) only after the S0–S3 sessions (user).
+4. `preflight.py` 8d/8e and the `FBL_LAB_CARD.md` image row still name the older image `e3593a6f`.
+5. `mem_gb` 13.0 in `jobs_dryF_*.json` and `jobs_rtestF_*.json` was an estimate; measured about 1.3 GB per worker (3 workers + main about 5 GB after the fix).
+6. round.py peak memory not measured (estimate 7–8 GB for 5 workers + main); S0–S3 growth note only in `dryrun/stage8/LAB_TOMORROW.md:117`.
+7. After the reboot the isolation baseline `/tmp/claude-1000/status_before_F2.txt` is gone; at 18:50 the lab checkout differed from it only by `?? experiments/diffcotune/lab/session_log_2026-11-18.md` (not mine).

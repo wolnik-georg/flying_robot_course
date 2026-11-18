@@ -86,9 +86,8 @@ def flat_ref(ref):
     """(q_ref (n, 4) as x, y, z, w; w_ref (n, 3) body rates [rad/s]) of the reference trajectory by differential flatness, with the formulas of the S0 controller (controller_omar_indi.c as copied in s0_torch / s1_model._ctrl_step):
     F = a_ref + g e_z (no feedback, no INDI term), x_b = |y_c x F|, y_b = |F x x_b|, z_b = x_b x y_b with y_c = (0, 1, 0); R_ref = [x_b y_b z_b];
     body rates od = (D2 / B1, D1 / B1, -B3 D1 / (B1 C3)) with D1 = x_b . jerk, D2 = -y_b . jerk, B1 = |F|, B3 = -y_c . z_b, C3 = |y_c x z_b|. Cached per reference object."""
-    key = id(ref)
-    if key in _FLAT and _FLAT[key][0] is ref:
-        return _FLAT[key][1], _FLAT[key][2]
+    if '_flat' in ref.__dict__:          # Stage F2e: cached on the reference object itself (the module dict _FLAT kept every reference ever built alive: about 3 MB per worker call)
+        return ref.__dict__['_flat']
     from scipy.spatial.transform import Rotation
     g = 9.81; F = ref.acc + np.array([0.0, 0.0, g]); yc = np.array([0.0, 1.0, 0.0])
     nrm = lambda a: a / np.linalg.norm(a, axis=-1, keepdims=True)
@@ -96,4 +95,4 @@ def flat_ref(ref):
     Rm = np.stack([xb, yb, zb], -1); q = Rotation.from_matrix(Rm).as_quat()
     B1 = np.linalg.norm(F, axis=-1); D1 = (xb * ref.jerk).sum(-1); D2 = -(yb * ref.jerk).sum(-1); B3 = -(yc * zb).sum(-1); C3 = np.linalg.norm(np.cross(np.broadcast_to(yc, zb.shape), zb), axis=-1)
     w = np.stack([D2 / B1, D1 / B1, -B3 * D1 / (B1 * C3)], -1)
-    _FLAT[key] = (ref, q, w); return q, w
+    ref.__dict__['_flat'] = (q, w); return q, w
