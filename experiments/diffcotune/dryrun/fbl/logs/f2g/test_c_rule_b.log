@@ -1,0 +1,7 @@
+PASS flag OFF, task: every cell has noise seeds [6000, 6001] (as the current code)
+PASS flag ON, task: A1 has seeds None (noise-free); A8, CIRCLE, FIG8, A4 identical to flag OFF
+PASS flag OFF, task_fwd: every cell has noise seeds [6000, 6001] (as the current code)
+PASS flag ON, task_fwd: A1 has seeds None (noise-free); A8, CIRCLE, FIG8, A4 identical to flag OFF
+PASS sysid step (beta fit): identical with flag ON and OFF
+PASS flag ON: the real worker on the A1 tuning job equals the noise-free A1 cost: J 6.521280e-05, gradient identical; (noisy A1 J at 6000/6001 for comparison: 7.987703e-05)
+PASS noise-free and noisy A1 costs differ (the test can tell them apart)

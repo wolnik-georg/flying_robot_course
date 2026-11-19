@@ -1,0 +1,12 @@
+    model crash guard (task): dropped A4 {'c': 5} max tilt 121.0 deg onset 14.07 s
+PASS one crashing cell dropped: J 2.500 = mean of the other four (2.5), gradient equal weights
+    model crash guard (sysid): dropped A4 {'c': 5} max tilt 121.0 deg onset 14.07 s
+PASS drop recorded with scenario, cell, max tilt, onset (sysid step too)
+PASS guard_summary counts the dropped call
+    model crash guard (task): dropped A4 {'c': 5} max tilt 90.0 deg onset 5.00 s
+PASS NaN of a crashed cell does not reach the mean
+PASS no crash: plain mean over all five cells
+    model crash guard (task): dropped A1 {'c': 1} max tilt 60.0 deg onset 3.00 s; A8 {'c': 2} max tilt 60.0 deg onset 3.00 s; CIRCLE {'c': 3} max tilt 60.0 deg onset 3.00 s; FIG8 {'c': 4} max tilt 60.0 deg onset 3.00 s; A4 {'c': 5} max tilt 60.0 deg onset 3.00 s
+PASS all cells crash: ModelCrashAll raised (model crash guard (task): all 5 cells crashed in the model, )
+PASS *_fwd kinds (finite-difference checks) bypass the guard
+rc 0

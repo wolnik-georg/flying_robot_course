@@ -1,0 +1,72 @@
+flew + wrote A1_dry_merged_usd.csv attempt 1 stable True
+flew + wrote A8_dry_merged_usd.csv attempt 1 stable True
+flew + wrote CIRCLE_dry_merged_usd.csv attempt 1 stable True
+flew + wrote FIG8_dry_merged_usd.csv attempt 1 stable True
+flew + wrote A4_dry_merged_usd.csv attempt 1 stable True
+02:36:32 ingest A1_dry_merged_usd.csv                    A1 attempt 1: gate ok, crashed False floor False, real 0.30 cm
+02:36:32 ingest A8_dry_merged_usd.csv                    A8 attempt 1: gate ok, crashed False floor False, real 3.17 cm
+02:36:32 ingest CIRCLE_dry_merged_usd.csv                CIRCLE attempt 1: gate ok, crashed False floor False, real 1.47 cm
+02:36:32 ingest FIG8_dry_merged_usd.csv                  FIG8 attempt 1: gate ok, crashed False floor False, real 1.35 cm
+02:36:32 ingest A4_dry_merged_usd.csv                    A4 attempt 1: gate ok, crashed False floor False, real 17.15 cm
+02:36:32 real 3-D RMS 7.85 cm (mean of the 5 usable tuning flights); keep-best round 0 (7.85 cm)
+No CUDA runtime is found, using CUDA_HOME='/usr'
+No CUDA runtime is found, using CUDA_HOME='/usr'
+No CUDA runtime is found, using CUDA_HOME='/usr'
+02:48:47 fit beta: J0 0.04366 -> 0.001365 (best epoch 12), epochs 51, psi [0.1, -0.012, -0.08, -0.099]
+03:01:40 tune theta: J0 0.004636 -> 0.002747 (best epoch 39), epochs 51, gain-limit hits [27, 0, 27, 28, 26, 23]
+03:02:01 PREVIEW PASSED
+predicted 3-D RMS (mean over the 5 tuning scenarios and 2 seeds): new set 3.09 cm, best flown set 3.87 cm (21 s)
+  A1      new: 0.6 cm | 0.6 cm                      best: 0.5 cm | 0.5 cm
+  A8      new: 2.3 cm | 2.0 cm                      best: 2.6 cm | 2.3 cm
+  CIRCLE  new: 0.6 cm | 0.6 cm                      best: 0.7 cm | 0.8 cm
+  FIG8    new: 0.5 cm | 0.6 cm                      best: 0.6 cm | 0.7 cm
+  A4      new: 11.6 cm | 11.6 cm                    best: 15.1 cm | 14.9 cm
+03:02:07 round 0 done in 1536 s
+{
+ "controller": "FBL",
+ "reference": "dryrun/stage8/results/loop_FBL_FBLbase_ours_strict.json",
+ "real_cm": 7.852347562963391,
+ "real_cm_loop_lib": 7.85259782577106,
+ "strict_dry": true,
+ "r3": null,
+ "phi_next_max_abs_diff": 0.0,
+ "psi_max_abs_diff": 0.0,
+ "hits": [
+  27,
+  0,
+  27,
+  28,
+  26,
+  23
+ ],
+ "hits_loop_lib": [
+  27,
+  0,
+  27,
+  28,
+  26,
+  23
+ ],
+ "seconds_fly_write": 14.72621774673462,
+ "seconds_ingest": 0.6549432277679443,
+ "seconds_fit": 734.6944992542267,
+ "seconds_tune": 773.2448532581329,
+ "seconds_round": 1535.54927110672,
+ "phi_next": [
+  0.22314355131420976,
+  -0.16004287793923053,
+  0.22314355131420976,
+  0.22314355131420976,
+  0.22314355131420976,
+  0.22314355131420976
+ ],
+ "psi_after_fit": [
+  0.099565045096635,
+  -0.012141626601700345,
+  -0.08027715592876782,
+  -0.09904506868372605
+ ],
+ "n_beta": 4,
+ "yaml": "dry5_FBL_Fbase/FBL/round_1/gains.yaml",
+ "yaml_roundtrip_max_abs_phi_diff": 5.551115123125783e-17
+}

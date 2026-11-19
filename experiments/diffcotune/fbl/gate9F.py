@@ -34,8 +34,13 @@ def value(ref, kind, z, noise_seeds, trace):
 
 
 def check(scen, cell, kind, z, noise_seeds, trace):
+    if kind == 'task' and noise_seeds and scen in L.RULE_B_CELLS:          # Stage F2g rule B: the tuning step uses the noise-free cost of this cell, the noisy row is not compared (the noise-free row is checked instead, see the callers)
+        return dict(scenario=scen, kind=kind, replaced=True, passed=None)
     ref = R.build(scen, cell); idx = list(range(NG)) if kind == 'task' else list(range(NG, NZ))
-    J, g = FS.gradient_loop(ref, ref.scenario_s, kind, z, idx, traces=[trace] if trace is not None else None, states=M['states'], noise_seeds=noise_seeds)
+    res = FS.gradient_loop(ref, ref.scenario_s, kind, z, idx, traces=[trace] if trace is not None else None, states=M['states'], noise_seeds=noise_seeds, crash_guard=L.MODEL_CRASH_GUARD)
+    if L.MODEL_CRASH_GUARD and res[2]['crash']:          # Stage F2f: model crash guard ON, this cell is dropped by the loop, so the row is reported as dropped and is not compared (tolerance unchanged for every other row)
+        return dict(scenario=scen, kind=kind, J=res[0], dropped=True, passed=None, max_tilt=res[2]['max_tilt'], onset_s=res[2]['onset_s'])
+    J, g = res[:2]
     ga = g[idx]; d = np.zeros(NZ); d[idx] = ga / (np.linalg.norm(ga) + 1e-300)
     fd = (value(ref, kind, np.asarray(z) + H * d, noise_seeds, trace) - value(ref, kind, np.asarray(z) - H * d, noise_seeds, trace)) / (2 * H)
     an = float(g @ d); rel = abs(an - fd) / (abs(fd) + 1e-300)
@@ -52,8 +57,11 @@ def main():
         rows = []; x0 = np.zeros(NZ); xn = np.r_[np.zeros(NG), L.PSI_TRUE]
         for s, c in L.TUNING:
             for name, kind, z, ns, tr in (('J_sysId', 'sysid', x0, None, traces[s]), ('J_task_noisefree', 'task', x0, None, None), ('J_task_noise', 'task', xn, (6000, 6001), None)):
-                r = check(s, c, kind, z, ns, tr); r['item'] = name; rows.append(r); say('%-16s %-7s J %.4e |g| %.3e fwd %.6e fd %.6e rel %.1e %s' % (name, s, r['J'], r['grad_norm'], r['forward'], r['fd'], r['rel'], 'PASS' if r['passed'] else 'FAIL'))
-        out['rows'] = rows; out['passed'] = bool(all(r['passed'] for r in rows)); json.dump(out, open(Path(a.outdir) / ('gateF_%s.json' % a.tag), 'w'), indent=1); say('GRADIENT GATE (preset) %s: %s' % (a.tag, 'PASS' if out['passed'] else 'FAIL'))
+                r = check(s, c, kind, z, ns, tr); r['item'] = name; rows.append(r)
+                if r.get('replaced'): say('%-16s %-7s replaced (rule B)' % (name, s)); continue
+                if r.get('dropped'): say('%-16s %-7s dropped (model crash): max tilt %.1f deg onset %s s' % (name, s, r['max_tilt'], r['onset_s'])); continue
+                say('%-16s %-7s J %.4e |g| %.3e fwd %.6e fd %.6e rel %.1e %s' % (name, s, r['J'], r['grad_norm'], r['forward'], r['fd'], r['rel'], 'PASS' if r['passed'] else 'FAIL'))
+        out['rows'] = rows; out['passed'] = bool(all(True if (r.get('dropped') or r.get('replaced')) else r['passed'] for r in rows)); out['replaced_rows'] = [(r['scenario'], r['item']) for r in rows if r.get('replaced')]; out['rule_b_cells'] = list(L.RULE_B_CELLS); out['dropped_rows'] = [(r['scenario'], r['item']) for r in rows if r.get('dropped')]; out['guard'] = L.MODEL_CRASH_GUARD; json.dump(out, open(Path(a.outdir) / ('gateF_%s.json' % a.tag), 'w'), indent=1); say('GRADIENT GATE (preset) %s: %s' % (a.tag, 'PASS' if out['passed'] else 'FAIL'))
     if a.loop:
         guard = []
         for lj in a.loop:
@@ -65,8 +73,13 @@ def main():
                 ent = dict(source=lj, round=l, rows=[])
                 for s, c in L.TUNING:
                     for kind, ns, tr in (('task', (6000 + 2 * l, 6001 + 2 * l) if M['noise'] else None, None), ('sysid', None, traces[s])):
-                        e = check(s, c, kind, x0r, ns, tr); ent['rows'].append(e); say('guard round %d %-6s %-7s fwd %.5e fd %.5e rel %.1e %s' % (l, kind, s, e['forward'], e['fd'], e['rel'], 'PASS' if e['passed'] else 'FAIL'))
-                ent['passed'] = bool(all(e['passed'] for e in ent['rows'])); guard.append(ent)
+                        e = ent_e = check(s, c, kind, x0r, ns, tr); ent['rows'].append(e)
+                        if e.get('replaced'):          # Stage F2g rule B: the noisy row is replaced; the noise-free row of this cell (what the tuning step uses) is checked in its place and gates
+                            say('guard round %d %-6s %-7s replaced (rule B); checking the noise-free task row instead' % (l, kind, s)); e2 = check(s, c, kind, x0r, None, tr); e2['noisefree_replacement'] = True; ent['rows'].append(e2)
+                            say('guard round %d %-6s %-7s (noise-free replacement) fwd %.5e fd %.5e rel %.1e %s' % (l, kind, s, e2['forward'], e2['fd'], e2['rel'], 'PASS' if e2['passed'] else 'FAIL')) if not e2.get('dropped') else say('guard round %d %-6s %-7s (noise-free replacement) dropped (model crash)' % (l, kind, s)); continue
+                        if e.get('dropped'): say('guard round %d %-6s %-7s dropped (model crash): max tilt %.1f deg onset %s s' % (l, kind, s, e['max_tilt'], e['onset_s'])); continue
+                        say('guard round %d %-6s %-7s fwd %.5e fd %.5e rel %.1e %s' % (l, kind, s, e['forward'], e['fd'], e['rel'], 'PASS' if e['passed'] else 'FAIL'))
+                ent['passed'] = bool(all(True if (e.get('dropped') or e.get('replaced')) else e['passed'] for e in ent['rows'])); guard.append(ent)
         out['guard_fitted_beta'] = guard; out['passed'] = bool(all(e['passed'] for e in guard)); json.dump(out, open(Path(a.outdir) / ('gate9F_%s.json' % a.tag), 'w'), indent=1); say('GRADIENT GATE (guard) %s: %s' % (a.tag, 'PASS' if out['passed'] else 'FAIL'))
     return 0 if out.get('passed') else 1
 

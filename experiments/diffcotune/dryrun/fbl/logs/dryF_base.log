@@ -1,0 +1,22 @@
+00:37:15 method ours, controller FBL, lr 0.01, states pvq, gain limit 0.25, noise in tuning True, paper stop False, grad mode cfwd, tuning set ['A1', 'A8', 'CIRCLE', 'FIG8', 'A4'], rounds 6
+00:37:23 [nominal cotune lr 0.01] round 0  real 3-D RMS 7.85 cm  z 2.74 cm  crashes 0  psi err [0.223, -0.405, -0.262, 0.357]
+No CUDA runtime is found, using CUDA_HOME='/usr'
+No CUDA runtime is found, using CUDA_HOME='/usr'
+No CUDA runtime is found, using CUDA_HOME='/usr'
+00:50:05     fit: 51 epochs, max epochs, Jn at the last epoch 0.034, at the best iterate 0.031 (epoch 12), psi err [0.323, -0.418, -0.343, 0.258] (762 s)
+01:03:34     tune: 51 epochs, max epochs, Jn at the last epoch 0.593, at the best iterate 0.593 (epoch 39) (809 s)
+01:03:41 [nominal cotune lr 0.01] round 1  real 3-D RMS 5.93 cm  z 2.09 cm  crashes 0  psi err [0.323, -0.418, -0.343, 0.258]
+01:14:50     fit: 51 epochs, max epochs, Jn at the last epoch 0.294, at the best iterate 0.294 (epoch 50), psi err [0.075, -0.065, 0.077, 0.087] (669 s)
+01:26:39     tune: 51 epochs, max epochs, Jn at the last epoch 0.610, at the best iterate 0.610 (epoch 50) (709 s)
+01:26:45 [nominal cotune lr 0.01] round 2  real 3-D RMS 4.67 cm  z 1.59 cm  crashes 0  psi err [0.075, -0.065, 0.077, 0.087]
+01:37:54     fit: 51 epochs, max epochs, Jn at the last epoch 0.974, at the best iterate 0.974 (epoch 46), psi err [0.033, -0.024, 0.074, 0.032] (668 s)
+01:49:42     tune: 51 epochs, max epochs, Jn at the last epoch 0.629, at the best iterate 0.629 (epoch 25) (708 s)
+01:49:49 [nominal cotune lr 0.01] round 3  real 3-D RMS 3.71 cm  z 1.25 cm  crashes 0  psi err [0.033, -0.024, 0.074, 0.032]
+02:00:56     fit: 51 epochs, max epochs, Jn at the last epoch 0.926, at the best iterate 0.926 (epoch 46), psi err [-0.03, -0.012, 0.052, -0.018] (668 s)
+02:12:45     tune: 51 epochs, max epochs, Jn at the last epoch 0.644, at the best iterate 0.644 (epoch 50) (709 s)
+02:12:52 [nominal cotune lr 0.01] round 4  real 3-D RMS 2.93 cm  z 0.96 cm  crashes 0  psi err [-0.03, -0.012, 0.052, -0.018]
+02:23:59     fit: 51 epochs, max epochs, Jn at the last epoch 0.779, at the best iterate 0.779 (epoch 42), psi err [-0.06, 0.167, -0.028, -0.037] (667 s)
+02:35:48     tune: 51 epochs, max epochs, Jn at the last epoch 0.654, at the best iterate 0.654 (epoch 24) (709 s)
+02:35:55 [nominal cotune lr 0.01] round 5  real 3-D RMS 2.36 cm  z 0.72 cm  crashes 0  psi err [-0.06, 0.167, -0.028, -0.037]
+02:35:55 halt reason: None ; largest gain change per round (relative): [0.25, 0.25, 0.25, 0.25, 0.25]
+02:35:55 FBL done; total 119 min

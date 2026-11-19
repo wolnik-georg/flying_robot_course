@@ -3,6 +3,7 @@
 # F2b changes: (1) MemAvailable is checked every 5 min during a job; below 3 GB the job is stopped by the exact PIDs of its process tree (not pkill) and the queue stops; (2) a job with rc != 0 (a FAIL of any gate or regression, or a failed run) stops the queue.
 # The bracket pattern keeps pgrep from matching this script's own command line.
 export LC_ALL=C
+export CUDA_VISIBLE_DEVICES=-1
 cd "$(dirname "$0")"
 guard() { while [ -e "$HOME/Desktop/LAB_SESSION_ACTIVE" ] || pgrep -f "[r]ound\.py|[s]ession\.py" > /dev/null; do echo "$(date +%T) lab guard holds: waiting before $1"; sleep 300; done; }
 memgb() { LC_ALL=C awk '/MemAvailable/{printf "%.1f", $2/1048576}' /proc/meminfo; }

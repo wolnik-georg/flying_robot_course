@@ -1,0 +1,42 @@
+10:35:05 method ours, controller FBL, lr 0.01, states pvq, gain limit 0.25, noise in tuning True, paper stop False, grad mode cfwd, tuning set ['A1', 'A8', 'CIRCLE', 'FIG8', 'A4'], rounds 6
+10:35:12 [nominal cotune lr 0.01] round 0  real 3-D RMS 7.01 cm  z 1.44 cm  crashes 0  psi err [0.223, -0.405, -0.262, 0.357]
+No CUDA runtime is found, using CUDA_HOME='/usr'
+No CUDA runtime is found, using CUDA_HOME='/usr'
+No CUDA runtime is found, using CUDA_HOME='/usr'
+    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 70.2 deg onset 14.07 s
+    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 69.5 deg onset 14.09 s
+    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 99.4 deg onset 14.10 s
+    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 68.2 deg onset 14.12 s
+    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 70.9 deg onset 14.14 s
+    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 112.0 deg onset 14.16 s
+    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 142.9 deg onset 14.19 s
+    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 50.4 deg onset 14.24 s
+10:48:59     guard fit: {"calls": 51, "dropped": [{"scenario": "A4", "cell": {"dz": 0.4, "offset": 0.125, "speed": 0.35, "axis": "y", "motion": "line"}, "calls_dropped": 8, "max_tilt": 142.88423478297653, "first_onset_s": 14.07}]}
+10:48:59     fit: 51 epochs, max epochs, Jn at the last epoch 1.150, at the best iterate 0.759 (epoch 7), psi err [0.153, -0.455, -0.192, 0.288] (827 s)
+    model crash guard (task): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 95.5 deg onset 14.17 s
+    model crash guard (task): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 96.8 deg onset 14.27 s
+11:03:53     guard tune: {"calls": 51, "dropped": [{"scenario": "A4", "cell": {"dz": 0.4, "offset": 0.125, "speed": 0.35, "axis": "y", "motion": "line"}, "calls_dropped": 2, "max_tilt": 96.82574688098472, "first_onset_s": 14.170000000000002}]}
+11:03:53     tune: 51 epochs, max epochs, Jn at the last epoch 18.967, at the best iterate 0.966 (epoch 1) (894 s)
+11:04:00 [nominal cotune lr 0.01] round 1  real 3-D RMS 6.92 cm  z 1.41 cm  crashes 0  psi err [0.153, -0.455, -0.192, 0.288]
+11:16:11     guard fit: {"calls": 51, "dropped": []}
+11:16:11     fit: 51 epochs, max epochs, Jn at the last epoch 0.067, at the best iterate 0.067 (epoch 50), psi err [0.242, -0.314, -0.036, 0.188] (732 s)
+11:29:26     guard tune: {"calls": 51, "dropped": []}
+11:29:26     tune: 51 epochs, max epochs, Jn at the last epoch 0.559, at the best iterate 0.559 (epoch 50) (795 s)
+11:29:33 [nominal cotune lr 0.01] round 2  real 3-D RMS 5.29 cm  z 1.93 cm  crashes 0  psi err [0.242, -0.314, -0.036, 0.188]
+11:41:48     guard fit: {"calls": 51, "dropped": []}
+11:41:48     fit: 51 epochs, max epochs, Jn at the last epoch 0.605, at the best iterate 0.605 (epoch 50), psi err [0.068, -0.07, 0.071, 0.049] (735 s)
+11:55:07     guard tune: {"calls": 51, "dropped": []}
+11:55:07     tune: 51 epochs, max epochs, Jn at the last epoch 0.618, at the best iterate 0.618 (epoch 49) (799 s)
+11:55:14 [nominal cotune lr 0.01] round 3  real 3-D RMS 4.50 cm  z 1.26 cm  crashes 0  psi err [0.068, -0.07, 0.071, 0.049]
+12:07:29     guard fit: {"calls": 51, "dropped": []}
+12:07:29     fit: 51 epochs, max epochs, Jn at the last epoch 0.997, at the best iterate 0.997 (epoch 50), psi err [0.007, -0.022, 0.048, 0.003] (735 s)
+12:20:46     guard tune: {"calls": 51, "dropped": []}
+12:20:46     tune: 51 epochs, max epochs, Jn at the last epoch 0.631, at the best iterate 0.631 (epoch 36) (797 s)
+12:20:53 [nominal cotune lr 0.01] round 4  real 3-D RMS 3.39 cm  z 1.06 cm  crashes 0  psi err [0.007, -0.022, 0.048, 0.003]
+12:33:06     guard fit: {"calls": 51, "dropped": []}
+12:33:06     fit: 51 epochs, max epochs, Jn at the last epoch 0.609, at the best iterate 0.609 (epoch 49), psi err [-0.019, 0.116, 0.019, 0.004] (734 s)
+12:46:25     guard tune: {"calls": 51, "dropped": []}
+12:46:25     tune: 51 epochs, max epochs, Jn at the last epoch 0.663, at the best iterate 0.663 (epoch 46) (799 s)
+12:46:32 [nominal cotune lr 0.01] round 5  real 3-D RMS 2.76 cm  z 0.89 cm  crashes 0  psi err [-0.019, 0.116, 0.019, 0.004]
+12:46:32 halt reason: None ; largest gain change per round (relative): [0.01, 0.25, 0.25, 0.25, 0.25]
+12:46:32 FBL done; total 131 min

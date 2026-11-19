@@ -1,0 +1,186 @@
+{
+ "controller": "FBL",
+ "variant": "both",
+ "tag": "FBLboth",
+ "h": 1e-08,
+ "tol": 0.001,
+ "sg_r": 0.0,
+ "quant": false,
+ "rows": [
+  {
+   "scenario": "A1",
+   "kind": "sysid",
+   "J": 0.0002622433517850394,
+   "grad_norm": 0.0007232619910110896,
+   "forward": 0.0007232619910110895,
+   "fd": 0.0007232627230414554,
+   "rel": 1.012122348605026e-06,
+   "passed": true,
+   "item": "J_sysId"
+  },
+  {
+   "scenario": "A1",
+   "kind": "task",
+   "J": 3.2816103825271177e-06,
+   "grad_norm": 4.801428217195476e-05,
+   "forward": 4.801428217195476e-05,
+   "fd": 4.801432883756534e-05,
+   "rel": 9.719100882536696e-07,
+   "passed": true,
+   "item": "J_task_noisefree"
+  },
+  {
+   "scenario": "A1",
+   "kind": "task",
+   "J": 7.987703237680681e-05,
+   "grad_norm": 386529276.1982924,
+   "forward": 386529276.1982922,
+   "fd": -221.39336167129113,
+   "rel": 1745894.703769596,
+   "passed": false,
+   "item": "J_task_noise"
+  },
+  {
+   "scenario": "A8",
+   "kind": "sysid",
+   "J": 0.0014754459080546518,
+   "grad_norm": 0.0056695040553140326,
+   "forward": 0.005669504055314032,
+   "fd": 0.005669501174955516,
+   "rel": 5.080444340781942e-07,
+   "passed": true,
+   "item": "J_sysId"
+  },
+  {
+   "scenario": "A8",
+   "kind": "task",
+   "J": 0.0007568695220113734,
+   "grad_norm": 0.0007834520355049983,
+   "forward": 0.0007834520355049983,
+   "fd": 0.0007834513203117122,
+   "rel": 9.128752068726774e-07,
+   "passed": true,
+   "item": "J_task_noisefree"
+  },
+  {
+   "scenario": "A8",
+   "kind": "task",
+   "J": 0.0009108725982419654,
+   "grad_norm": 0.0008127902634439951,
+   "forward": 0.000812790263443995,
+   "fd": 0.0008127902105699303,
+   "rel": 6.505253635065665e-08,
+   "passed": true,
+   "item": "J_task_noise"
+  },
+  {
+   "scenario": "CIRCLE",
+   "kind": "sysid",
+   "J": 0.0002979525223603872,
+   "grad_norm": 0.0013223525625988208,
+   "forward": 0.001322352562598821,
+   "fd": 0.0013223547094560334,
+   "rel": 1.623510845502544e-06,
+   "passed": true,
+   "item": "J_sysId"
+  },
+  {
+   "scenario": "CIRCLE",
+   "kind": "task",
+   "J": 5.2084836763036523e-05,
+   "grad_norm": 7.282943928896531e-05,
+   "forward": 7.28294392889653e-05,
+   "fd": 7.282928193895824e-05,
+   "rel": 2.1605321770554735e-06,
+   "passed": true,
+   "item": "J_task_noisefree"
+  },
+  {
+   "scenario": "CIRCLE",
+   "kind": "task",
+   "J": 0.0002563015778371412,
+   "grad_norm": 0.00024651308398101953,
+   "forward": 0.0002465130839810195,
+   "fd": 0.00024651474438142085,
+   "rel": 6.7355013816263664e-06,
+   "passed": true,
+   "item": "J_task_noise"
+  },
+  {
+   "scenario": "FIG8",
+   "kind": "sysid",
+   "J": 0.00019869927125098472,
+   "grad_norm": 0.0012571471674444066,
+   "forward": 0.0012571471674444066,
+   "fd": 0.001257148036929237,
+   "rel": 6.916328108920734e-07,
+   "passed": true,
+   "item": "J_sysId"
+  },
+  {
+   "scenario": "FIG8",
+   "kind": "task",
+   "J": 2.372882929069324e-05,
+   "grad_norm": 3.701190668173696e-05,
+   "forward": 3.7011906681736955e-05,
+   "fd": 3.7011921678257575e-05,
+   "rel": 4.051808158046704e-07,
+   "passed": true,
+   "item": "J_task_noisefree"
+  },
+  {
+   "scenario": "FIG8",
+   "kind": "task",
+   "J": 0.0001375254113206302,
+   "grad_norm": 0.00016671919032225396,
+   "forward": 0.00016671919032225398,
+   "fd": 0.00016671922089400715,
+   "rel": 1.8337269692128586e-07,
+   "passed": true,
+   "item": "J_task_noise"
+  },
+  {
+   "scenario": "A4",
+   "kind": "sysid",
+   "J": 0.15725063274994702,
+   "dropped": true,
+   "passed": null,
+   "max_tilt": 64.32932278704435,
+   "onset_s": 14.059999999999999,
+   "item": "J_sysId"
+  },
+  {
+   "scenario": "A4",
+   "kind": "task",
+   "J": 0.04889408631785843,
+   "dropped": true,
+   "passed": null,
+   "max_tilt": 64.32932278704435,
+   "onset_s": 14.059999999999999,
+   "item": "J_task_noisefree"
+  },
+  {
+   "scenario": "A4",
+   "kind": "task",
+   "J": 0.02408404107217372,
+   "grad_norm": 0.13696399570848328,
+   "forward": 0.13696399570848328,
+   "fd": 0.13696396135298716,
+   "rel": 2.508360285089403e-07,
+   "passed": true,
+   "item": "J_task_noise"
+  }
+ ],
+ "passed": false,
+ "dropped_rows": [
+  [
+   "A4",
+   "J_sysId"
+  ],
+  [
+   "A4",
+   "J_task_noisefree"
+  ]
+ ],
+ "guard": true
+}

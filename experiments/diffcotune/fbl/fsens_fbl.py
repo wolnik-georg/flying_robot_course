@@ -132,7 +132,7 @@ def reverse_gradient(ref, scenario_s, kind, z, variant, trace=None, compile=True
     return float(J), g.numpy()
 
 
-def gradient_loop(ref, scenario_s, kind, z, idx, traces=None, states=('p', 'v', 'q', 'w'), noise_seeds=None, model=None):
+def gradient_loop(ref, scenario_s, kind, z, idx, traces=None, states=('p', 'v', 'q', 'w'), noise_seeds=None, model=None, crash_guard=False):
     """The interface of fsens.gradient (used by dryrun/loop_lib.worker_rollout for FBL): (J, g) of the cost of loop_lib.worker_rollout: kind 'task' (mean over the noise rows if noise_seeds, else the single row) or
     'sysid' (mean over the traces of J_sysId, one trace per flight, `states` the parts); g has the length of z (zeros outside idx). Variant = fbl_model.VARIANT (DIFFCOTUNE_FBL_VARIANT)."""
     import ingest
@@ -140,6 +140,11 @@ def gradient_loop(ref, scenario_s, kind, z, idx, traces=None, states=('p', 'v', 
     if kind == 'task' and noise_seeds:
         noise = np.stack([FM.frsim_noise(sd, ref.n_ticks) for sd in noise_seeds], 1); B = len(noise_seeds)
     o = rollout_tangents(ref, z, idx, FM.VARIANT, noise=noise, B=B)
+    info = None
+    if crash_guard:          # Stage F2f (DIFFCOTUNE_MODEL_CRASH_GUARD): model crash = tilt >= FBL limit inside the window 0 < t <= scenario_s (as forward_check_fbl.py), any noise row; the caller drops the cell
+        tt_ = np.asarray(o['t'].numpy() if torch.is_tensor(o['t']) else o['t']); win_ = (tt_ > 0) & (tt_ <= scenario_s)
+        tilt_ = np.stack([FM.tilt_deg(o['q'][:, j]).numpy() for j in range(B)], 1)[win_]; tw_ = tt_[win_]; hit_ = np.where((tilt_ >= FM.TILT_CRASH_DEG).any(1))[0]
+        info = dict(crash=bool(len(hit_)), max_tilt=float(tilt_.max()), onset_s=float(tw_[hit_[0]]) if len(hit_) else None)
     leaves = {k: o[k].clone().requires_grad_(True) for k in 'xvqw'}
     out = dict(t=o['t'], x=leaves['x'], v=leaves['v'], q=leaves['q'], w=leaves['w'], ref_pos=o['ref_pos'], ref_vel=o['ref_vel'], ref_q=o['ref_q'])
     if kind == 'task':
@@ -149,7 +154,9 @@ def gradient_loop(ref, scenario_s, kind, z, idx, traces=None, states=('p', 'v', 
     gr = torch.autograd.grad(J, [leaves[k] for k in 'xvqw'], allow_unused=True)
     gr = [torch.zeros_like(leaves[k]) if g_ is None else g_ for g_, k in zip(gr, 'xvqw')]
     gz = sum(torch.einsum('rbc,trbc->t', g_, o['t' + k]) for g_, k in zip(gr, 'xvqw'))
+    if info is not None and info['crash']:          # Stage F2f: a crashed model cell is dropped by the caller; its J and gradient are not used (may be non-finite), so no D1 stop here
+        return float(J), np.zeros(len(np.asarray(z))), info
     if not (np.isfinite(float(J)) and bool(np.isfinite(gz.numpy()).all())):          # decision D1: stop and report, no silent clamp
         raise FloatingPointError('FBL gradient: non-finite cost or gradient (%s, scenario %s, J %s, gradient %s)' % (kind, getattr(ref, 'scenario', '?'), float(J), gz.numpy().tolist()))
     full = np.zeros(len(np.asarray(z))); full[list(idx)] = gz.numpy()
-    return float(J), full
+    return (float(J), full) if info is None else (float(J), full, info)

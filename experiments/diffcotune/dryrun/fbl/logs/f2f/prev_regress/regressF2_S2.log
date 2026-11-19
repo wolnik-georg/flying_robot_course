@@ -1,0 +1,25 @@
+22:56:44 method ours, controller S2, lr 0.01, states pvq, gain limit 0.25, noise in tuning True, paper stop False, grad mode cfwd, tuning set ['A1', 'A8', 'CIRCLE', 'FIG8', 'A4'], rounds 6
+22:56:56 [nominal cotune lr 0.01] round 0  real 3-D RMS 14.47 cm  z 13.24 cm  crashes 0  psi err [0.223, -0.405, -0.262, 0.357]
+No CUDA runtime is found, using CUDA_HOME='/usr'
+No CUDA runtime is found, using CUDA_HOME='/usr'
+No CUDA runtime is found, using CUDA_HOME='/usr'
+No CUDA runtime is found, using CUDA_HOME='/usr'
+No CUDA runtime is found, using CUDA_HOME='/usr'
+23:06:41     fit: 51 epochs, max epochs, Jn at the last epoch 0.652, at the best iterate 0.599 (epoch 16), psi err [0.256, -0.296, -0.265, 0.304] (584 s)
+23:18:55     tune: 51 epochs, max epochs, Jn at the last epoch 0.785, at the best iterate 0.785 (epoch 50) (734 s)
+23:19:00 [nominal cotune lr 0.01] round 1  real 3-D RMS 9.64 cm  z 7.59 cm  crashes 0  psi err [0.256, -0.296, -0.265, 0.304]
+23:29:31     fit: 51 epochs, max epochs, Jn at the last epoch 0.965, at the best iterate 0.948 (epoch 10), psi err [0.201, -0.233, -0.208, 0.27] (631 s)
+23:39:29     tune: 51 epochs, max epochs, Jn at the last epoch 0.777, at the best iterate 0.777 (epoch 50) (598 s)
+23:39:34 [nominal cotune lr 0.01] round 2  real 3-D RMS 7.85 cm  z 4.26 cm  crashes 0  psi err [0.201, -0.233, -0.208, 0.27]
+23:48:42     fit: 51 epochs, max epochs, Jn at the last epoch 0.973, at the best iterate 0.949 (epoch 41), psi err [0.185, -0.234, -0.127, 0.238] (548 s)
+23:58:42     tune: 51 epochs, max epochs, Jn at the last epoch 0.787, at the best iterate 0.787 (epoch 50) (600 s)
+23:58:47 [nominal cotune lr 0.01] round 3  real 3-D RMS 6.72 cm  z 3.52 cm  crashes 0  psi err [0.185, -0.234, -0.127, 0.238]
+00:07:50     fit: 51 epochs, max epochs, Jn at the last epoch 0.980, at the best iterate 0.978 (epoch 48), psi err [0.147, -0.111, -0.026, 0.11] (544 s)
+00:17:46     tune: 51 epochs, max epochs, Jn at the last epoch 0.829, at the best iterate 0.795 (epoch 44) (596 s)
+00:17:51 [nominal cotune lr 0.01] round 4  real 3-D RMS 5.98 cm  z 3.31 cm  crashes 0  psi err [0.147, -0.111, -0.026, 0.11]
+00:26:57     fit: 51 epochs, max epochs, Jn at the last epoch 0.987, at the best iterate 0.972 (epoch 47), psi err [0.156, -0.158, 0.04, 0.086] (546 s)
+00:36:54     tune: 51 epochs, max epochs, Jn at the last epoch 0.824, at the best iterate 0.823 (epoch 49) (596 s)
+00:36:58 [nominal cotune lr 0.01] round 5  real 3-D RMS 5.92 cm  z 3.21 cm  crashes 0  psi err [0.156, -0.158, 0.04, 0.086]
+00:36:58 halt reason: None ; largest gain change per round (relative): [0.25, 0.25, 0.135, 0.25, 0.199]
+00:36:58 S2 done; total 100 min
+{"controller": "S2", "max_abs_diff": {"phi": 0.0, "psi": 0.0, "psi_after_fit": 0.0, "real_cost": 0.0, "real_used_cost": 0.0, "attempt_costs": 0.0, "tune_J_best": 0.0}, "structure": {"eligibility": true, "r3 scenarios": true, "attempts per flight": true, "best set": true, "no RS action": true, "rounds": true}, "rounds_old": 6, "rounds_new": 6, "rs_on": true, "passed": true, "reference": "results/loop_S2_ours_strict.json", "new": "results/loop_S2_ours_rs_regressF2.json"}

@@ -29,6 +29,46 @@ CTRL = os.environ.get('DIFFCOTUNE_CONTROLLER', 'S0')
 MODEL_MODULES = {'S0': 's0_model', 'S2': 's2_model', 'S1': 's1_model', 'S3': 's3_model', 'FBL': 'fbl_model'}
 # Stage F2 (FBL): NG = number of tuned gains (10 for S0-S3, 6 for FBL); the FBL variant (base | rom | both) is DIFFCOTUNE_FBL_VARIANT and is passed to frsim as FRSIM_FBL_VARIANT (set before any worker is spawned)
 NG = 6 if CTRL == 'FBL' else 10
+# Stage F2f (planning decision 18 Nov 2026): model crash guard, OFF by default (every earlier result is bit-identical). ON (FBL, cfwd only): in every Pool.rollouts step (tuning and beta fit) a cell whose MODEL rollout crashes
+# (tilt >= FBL limit inside 0 < t <= scenario_s, any noise row) is dropped from that step's mean of J and gradient (equal weights over the rest); all cells crashed = ModelCrashAll (job stops, rc != 0). The strict rule for crashed
+# REAL flights (run_loop, fit on usable flights only) is not changed.
+MODEL_CRASH_GUARD = os.environ.get('DIFFCOTUNE_MODEL_CRASH_GUARD', '0') == '1'
+if MODEL_CRASH_GUARD: assert CTRL == 'FBL' and os.environ.get('DIFFCOTUNE_GRAD_MODE') == 'cfwd', 'DIFFCOTUNE_MODEL_CRASH_GUARD needs controller FBL and grad mode cfwd'
+
+# Stage F2g (planning/user decision 19 Nov 2026, rule B): DIFFCOTUNE_NOISEFREE_TASK_CELLS=A1 (comma list of scenario names, OFF = empty by default): in the tuning step (Pool.rollouts, kind task / task_fwd) these cells use the NOISE-FREE task cost
+# (value and gradient) instead of the noisy one; every other cell, the beta fit (sysid), real flights, scoring and test evaluation are unchanged. Only for FBL (job jsons of the variant 'both').
+RULE_B_CELLS = tuple(c for c in os.environ.get('DIFFCOTUNE_NOISEFREE_TASK_CELLS', '').split(',') if c)
+if RULE_B_CELLS: assert CTRL == 'FBL', 'DIFFCOTUNE_NOISEFREE_TASK_CELLS is only for the FBL variants'
+
+
+def rule_b_seeds(kind, scen, noise_seeds):
+    """noise seeds of one cell's task rollout: None (noise-free) for a rule-B cell in a task kind, else unchanged."""
+    return None if (RULE_B_CELLS and scen in RULE_B_CELLS and kind.split('_')[0] == 'task') else noise_seeds
+
+
+class ModelCrashAll(RuntimeError):
+    pass
+
+
+def guard_summary(drop_log):
+    """Per-step summary of Pool.drop_log entries (one entry per guarded rollouts call = one Adam epoch): per dropped cell the number of calls it was dropped in, the number of calls, the largest max tilt and the first onset."""
+    out = {}
+    for e in drop_log:
+        for d in e['dropped']:
+            k = '%s %s' % (d['scenario'], json.dumps(d['cell'], sort_keys=True, default=str)); o = out.setdefault(k, dict(scenario=d['scenario'], cell=d['cell'], calls_dropped=0, max_tilt=0.0, first_onset_s=None))
+            o['calls_dropped'] += 1; o['max_tilt'] = max(o['max_tilt'], d['max_tilt']); o['first_onset_s'] = d['onset_s'] if o['first_onset_s'] is None else o['first_onset_s']
+    return dict(calls=len(drop_log), dropped=list(out.values()))
+
+
+def guard_mean(res, scen_list, kind, log=print):
+    """res = [(J, g, info)] per cell of scen_list (info = fsens_fbl crash info). Returns (J, g, dropped) with the mean over the cells that did not crash (equal weights); raises ModelCrashAll if all crashed.
+    dropped = [dict(scenario, cell, max_tilt, onset_s)]."""
+    dropped = [dict(scenario=sc[0], cell=sc[1], max_tilt=r[2]['max_tilt'], onset_s=r[2]['onset_s']) for r, sc in zip(res, scen_list) if len(r) > 2 and r[2]['crash']]
+    kept = [r for r in res if not (len(r) > 2 and r[2]['crash'])]
+    if dropped: log('    model crash guard (%s): dropped %s' % (kind, '; '.join('%s %s max tilt %.1f deg onset %s s' % (d['scenario'], d['cell'], d['max_tilt'], 'n/a' if d['onset_s'] is None else '%.2f' % d['onset_s']) for d in dropped)))
+    if not kept: raise ModelCrashAll('model crash guard (%s): all %d cells crashed in the model, no step possible' % (kind, len(res)))
+    J = float(np.mean([r[0] for r in kept])); g = None if kept[0][1] is None else np.mean([r[1] for r in kept], axis=0)
+    return J, g, dropped
 if CTRL == 'FBL':
     os.environ['FRSIM_FBL_VARIANT'] = os.environ.get('DIFFCOTUNE_FBL_VARIANT', 'both')
     assert os.environ['FRSIM_FBL_VARIANT'] in ('base', 'rom', 'both'), 'FBL variants to tune: base, rom, both (net is never tuned, decision D3)'
@@ -111,7 +151,7 @@ def worker_rollout(args):
         n_all = np.asarray(x).shape[0]
         if CTRL == 'FBL':          # Stage F2: forward sensitivity of the FBL model (fbl/fsens_fbl.py); the S0-S3 path below is unchanged
             sys.path.insert(0, str(HERE.parent / 'fbl')); import fsens_fbl
-            return fsens_fbl.gradient_loop(ref, ref.scenario_s, kind, x, range(n_all) if force_comp_fwd else (range(NG) if (mixed_task_a1 or (cfwd_all and kind == 'task')) else range(NG, n_all)), traces=traces, states=states, noise_seeds=noise_seeds, model=S)
+            return fsens_fbl.gradient_loop(ref, ref.scenario_s, kind, x, range(n_all) if force_comp_fwd else (range(NG) if (mixed_task_a1 or (cfwd_all and kind == 'task')) else range(NG, n_all)), traces=traces, states=states, noise_seeds=noise_seeds, model=S, crash_guard=MODEL_CRASH_GUARD)
         import fsens
         return fsens.gradient(CTRL, ref, ref.scenario_s, kind, x, range(n_all) if force_comp_fwd else (range(NG) if (mixed_task_a1 or (cfwd_all and kind == 'task')) else range(NG, n_all)), traces=traces, states=states, noise_seeds=noise_seeds, model=S)
     if (force_fwd_mode or (GRAD_MODE == 'forward' and not force_rev_mode)) and not fwd:
@@ -179,6 +219,8 @@ class Pool:
         n = min(n, int(os.environ['DIFFCOTUNE_POOL'])) if os.environ.get('DIFFCOTUNE_POOL') else n  # F2b: fewer workers (memory); results do not depend on n (independent tasks, chunksize 1)
         self.states = tuple(states); self.noise_seeds = tuple(noise_seeds) if noise_seeds else None
         self.pool = mp.get_context('spawn').Pool(n, initializer=_w_init)
+        if RULE_B_CELLS: print('rule B active: cells %s' % list(RULE_B_CELLS), flush=True)          # Stage F2g
+        self.drop_log = []          # Stage F2f: one entry per guarded rollouts() call (kind, dropped cells); empty when the guard is off
         self.n = n
 
     def close(self):
@@ -186,10 +228,20 @@ class Pool:
 
     def rollouts(self, kind, x, traces_by_scen, scen_list=TUNING):
         """Mean cost and mean gradient over the scenarios of scen_list (equal weights)."""
-        res = self.pool.map(worker_rollout, [(kind, s, c, x, traces_by_scen.get(i) if traces_by_scen else None, self.states, self.noise_seeds) for i, (s, c) in enumerate(scen_list)], chunksize=1)
+        res = self.pool.map(worker_rollout, [(kind, s, c, x, traces_by_scen.get(i) if traces_by_scen else None, self.states, rule_b_seeds(kind, s, self.noise_seeds)) for i, (s, c) in enumerate(scen_list)], chunksize=1)
+        if MODEL_CRASH_GUARD and not kind.endswith('_fwd'):          # Stage F2f
+            J, g, dropped = guard_mean(res, scen_list, kind); self.drop_log.append(dict(kind=kind, dropped=dropped)); return J, g
         J = float(np.mean([r[0] for r in res]))
         g = None if res[0][1] is None else np.mean([r[1] for r in res], axis=0)
         return J, g
+
+    def noisy_cells_J(self, x, seeds=None):
+        """Stage F2g monitoring (value only, no gradient, no effect on tuning): the NOISY task cost of the rule-B cells at x, mean over the noise seeds (default: the pool's tuning seeds). {} if rule B is off or there are no seeds."""
+        seeds = self.noise_seeds if seeds is None else tuple(seeds)
+        if not RULE_B_CELLS or not seeds: return {}
+        todo = [(s, c) for s, c in TUNING if s in RULE_B_CELLS]
+        res = self.pool.map(worker_rollout, [('task_fwd', s, c, x, None, self.states, seeds) for s, c in todo], chunksize=1)
+        return {s: float(r[0]) for (s, c), r in zip(todo, res)}
 
     def fly(self, jobs):
         return self.pool.map(worker_fly, jobs, chunksize=1)
@@ -432,8 +484,10 @@ def run_loop(pool, plant, method, lr, n_rounds=6, extra_final_flight=False, chec
             else:
                 fit_fn = lambda xx: pool.rollouts('sysid', xx, traces)
             cf = (lambda xx, ii: fd_check(pool, 'sysid', xx, ii, traces)) if l in checks_rounds else None
+            _n0 = len(getattr(pool, 'drop_log', []))
             x, rf = adam_inner(fit_fn, x, psi_idx, lr, checks=set(check_epochs) if cf else None, check_fn=cf, label='fit beta, round %d' % l, stop=stop, best=best, paper_stop=paper_stop)
             r['fit'] = rf; r['seconds_fit'] = time.time() - t1
+            if MODEL_CRASH_GUARD: r['guard_fit'] = guard_summary(pool.drop_log[_n0:]); log('    guard fit: %s' % json.dumps(r['guard_fit'], default=str))
             log('    fit: %d epochs, %s, Jn at the last epoch %.3f, at the best iterate %s, psi err %s (%.0f s)' % (rf['epochs'], rf['reason'], rf['log'][-1]['Jn'], _jn_best(rf), np.round(x[NG:] - PSI_TRUE, 3).tolist(), r['seconds_fit']))
         r['psi_after_fit'] = x[NG:].tolist()
         t2 = time.time()
@@ -443,8 +497,14 @@ def run_loop(pool, plant, method, lr, n_rounds=6, extra_final_flight=False, chec
             if RESTART_BEST and r3 and keep is not None:          # Stage 8e rule RS 1a: the tuning step of an R3 round starts from theta_best (the +-25 % box is around theta_best); the beta fit above is unchanged
                 x = np.array(x, float); x[:NG] = np.array(keep['phi']); r['restart_from_best'] = True; r['restart_theta_best_round'] = keep['round']
             tune_fn = lambda xx: pool.rollouts('task', xx, None)
+            _mon = {'seeds': list(pool.noise_seeds or []), 'before': pool.noisy_cells_J(x)} if RULE_B_CELLS else None          # Stage F2g monitoring: noisy cost of the rule-B cells at the gains the tuning step starts from
+            _n0 = len(getattr(pool, 'drop_log', []))
             x, rt = adam_inner(tune_fn, x, phi_idx, lr, label='tune theta, round %d' % l, stop=stop, best=best, limit=None if not gain_limit else float(np.log(1 + gain_limit)), paper_stop=paper_stop)
             r['tune'] = rt; r['seconds_tune'] = time.time() - t2
+            if _mon is not None:          # Stage F2g monitoring: after the step (same seeds) and at fixed seeds 6000/6001 (comparable across rounds)
+                _mon['after'] = pool.noisy_cells_J(x); _mon['after_fixed_6000_6001'] = pool.noisy_cells_J(x, (6000, 6001)); r['ruleB_noisy_J'] = _mon
+                log('    rule B monitoring (noisy J of %s, value only): before %s after %s after@fixed seeds %s' % (list(RULE_B_CELLS), _mon['before'], _mon['after'], _mon['after_fixed_6000_6001']))
+            if MODEL_CRASH_GUARD: r['guard_tune'] = guard_summary(pool.drop_log[_n0:]); log('    guard tune: %s' % json.dumps(r['guard_tune'], default=str))
             log('    tune: %d epochs, %s, Jn at the last epoch %.3f, at the best iterate %s (%.0f s)' % (rt['epochs'], rt['reason'], rt['log'][-1]['Jn'], _jn_best(rt), r['seconds_tune']))
         r['seconds_round'] = time.time() - t0
         rec['rounds'].append(r)
