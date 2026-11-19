@@ -128,3 +128,60 @@ Per-variant lab-ready tables: not filled (no variant finished).
 - **Why:** `gateF_rom` failed on A4 cell 1 (`J_sysId` and `J_task_noisefree`): the model crashes there at the calibration beta (max tilt 70 deg, onset 14.07 s; on P1 the frsim flight does not crash). The gradient through the crash is meaningless: forward vs finite difference rel 0.35 and 1.2 and a sign flip (`results/gateF_FBLrom_noguard_FAIL.json`). The gradient of a crashed cell would enter the equal-weight mean and, in `dryF_rom`, the fit.
 - **Tests:** (a) regressF2 S0 / S2 with the guard code present and the flag off: max abs diff 0.0 (08:56 / 10:34 18 Nov; `logs/f2f/tests.log`, `logs/f2f/prev_regress/`). (b) `gateF_rom` with guard on: PASS, only A4 `J_sysId` and `J_task_noisefree` dropped (70.2 deg, 14.07 s) (`logs/f2f/runner_b.log`, `logs/gateF_rom.log`, `results/gateF_FBLrom.json`). (c) unit test `fbl/test_crash_guard_F2f.py`, 6 checks PASS (`logs/f2f/test_c_unit.log`, re-run 19 Nov). (d) base round 0 with guard on: `dropped []` in fit and tune, diff 0.0 against the guard-off round (`logs/f2f/d_base_guard_r0.log`, `results/loop_FBL_FBLbase_guard_r0.json`).
 - **Per-round drops, `dryF_rom`** (`loop_FBL_FBLrom_ours_strict.json`, fields `guard_fit` / `guard_tune`): round 0 fit: A4 cell 1 dropped in 8 of 51 calls (max tilt 142.9 deg, first onset 14.07 s); round 0 tune: A4 dropped in 2 of 51 calls (96.8 deg, 14.17 s); rounds 1-4: nothing dropped (round 5 has no tuning step). `dryF_both`: see section I.
+
+# Update 2026-11-19 (F2g stop diagnosis)
+
+## H. F2g stop diagnosis (read-only; `dryrun/fbl/diag/diag_stop_r2_F2g.py`, `diag_stop_r2_A4noisy.py`; data `dryrun/fbl/logs/f2g/diag_stop_r2.json`, `diag_stop_r2_A4noisy.json`)
+
+Stopped `dryF_both` (rule B), rounds 0-2 saved in `results/loop_FBL_FBLboth_ours_strict_stopped_r2.json`. Gain sets (log factors, order kp_xy kv_xy ki_xy kp_z kv_z ki_z): G0 round-0 start (0), G1 round-1 start, G2 round-2 start, G3 = best iterate of round 2's tuning step (epoch 50). Check: round-1 best tune iterate = round-2 start phi (diff 0.0).
+
+| set | phi |
+|---|---|
+| G0 | [0.0, 0.0, 0.0, 0.0, 0.0, 0.0] |
+| G1 | [-0.092, 0.072, -0.091, 0.103, 0.143, -0.124] |
+| G2 | [-0.08, 0.121, -0.14, 0.063, 0.192, -0.172] |
+| G3 | [-0.055, 0.269, 0.044, -0.15, 0.322, -0.271] |
+
+### 1. Noisy and noise-free A1 J, mean ± std [min, max] over 10 seed pairs (6000/6001 ... 6018/6019); model at the round's fitted beta / at the round-0 beta, and frsim (plant P1)
+
+| set | model noisy, fitted beta | model noisy, round-0 beta | frsim noisy | noise-free: model fitted / model r0 / frsim |
+|---|---|---|---|---|
+| G0 | 7.82e-04 ± 1.7e-04 [5.50e-04, 1.03e-03] | 7.82e-04 ± 1.7e-04 [5.50e-04, 1.03e-03] | 1.05e-04 ± 2.6e-05 [7.58e-05, 1.61e-04] | 3.84e-05 / 3.84e-05 / 6.52e-05 |
+| G1 | 7.68e-05 ± 3.4e-05 [3.78e-05, 1.60e-04] | 7.19e-05 ± 2.7e-05 [4.79e-05, 1.34e-04] | 2.94e-05 ± 5.9e-06 [2.27e-05, 3.77e-05] | 1.08e-05 / 1.08e-05 / 1.54e-05 |
+| G2 | 1.01e-04 ± 2.7e-05 [5.95e-05, 1.50e-04] | 1.08e-04 ± 3.5e-05 [4.87e-05, 1.65e-04] | 5.22e-05 ± 8.1e-06 [3.94e-05, 6.43e-05] | 2.26e-05 / 2.25e-05 / 3.11e-05 |
+| G3 | 8.73e-04 ± 1.0e-04 [7.28e-04, 1.03e-03] | 8.94e-04 ± 1.3e-04 [7.26e-04, 1.11e-03] | 7.01e-04 ± 3.4e-05 [6.56e-04, 7.77e-04] | 4.16e-04 / 4.13e-04 / 5.41e-04 |
+
+### 2. kv_xy (index 1) swap on G1 (noisy A1 J, 10 pairs)
+
+| gain set | phi | model, beta r2 | model, beta r0 | frsim | noise-free model / frsim |
+|---|---|---|---|---|---|
+| G1_kv_xy_at_G3 | [-0.092, 0.269, -0.091, 0.103, 0.143, -0.124] | 1.00e-04 ± 2.8e-05 [6.52e-05, 1.44e-04] | 1.13e-04 ± 3.3e-05 [7.55e-05, 1.67e-04] | 3.43e-05 ± 8.1e-06 [2.21e-05, 4.69e-05] | 1.08e-05 / 1.54e-05 |
+| G1_all_but_kv_xy_at_G3 | [-0.055, 0.072, 0.044, -0.15, 0.322, -0.271] | 7.28e-04 ± 6.2e-05 [6.36e-04, 8.48e-04] | 7.67e-04 ± 9.2e-05 [6.84e-04, 9.71e-04] | 6.66e-04 ± 4.4e-05 [6.12e-04, 7.36e-04] | 4.16e-04 / 5.41e-04 |
+
+### 3. A4 cell 1 and the beta fit
+
+Beta after fit (log factors vs calibration): r0 [-0.196, -0.026, 0.214, -0.055], r1 [-0.206, -0.016, 0.204, -0.045], r2 [-0.206, -0.016, 0.204, -0.045]; true P1 [-0.223, 0.405, 0.262, -0.357]. Change r0 to r1: [-0.01, 0.01, -0.01, 0.01] (every component +-0.01); r1 to r2: all 0.0.
+
+| set (beta of the round) | model A4 noise-free: max tilt, crash onset | frsim P1 A4 noise-free: max tilt |
+|---|---|---|
+| G0 | 75.3 deg, 13.98 s |  9.3 deg |
+| G1 | 96.1 deg, 13.96 s |  8.7 deg |
+| G2 | 81.4 deg, 14.04 s |  8.2 deg |
+| G3 | 10.9 deg, no crash |  6.8 deg |
+
+Model A4 with the tuning noise seeds of the round at [phi_round, beta_round], max tilt per seed: round 0 (6000/6001) [15.4, 71.7], round 1 (6002/6003) [93.0, 14.2], round 2 (6004/6005) [15.7, 14.1]. In round 2 the noise-free model crashes (81.4 deg) but neither noisy row does, so the tune guard dropped 0 calls.
+
+Guard drops (calls of 51), `both` from the loop json fields `guard_fit` / `guard_tune`: round 0 fit 29 tune 11; round 1 fit 50 tune 6; round 2 fit 48 tune 0. `rom` (finished loop, `results/loop_FBL_FBLrom_ours_strict.json`, same fields; `logs/dryF_rom.log` guard fit lines 14, 21, 26, 31, 36): round 0 fit 8 tune 2; round 1 fit 0 tune 0; round 2 fit 0 tune 0; round 3 fit 0 tune 0; round 4 fit 0 tune 0.
+
+### 4. Real flights (frsim, strict rule), 3-D RMS [cm]
+
+| round | all | without A4 | A1 | A8 | CIRCLE | FIG8 | A4 cell 1 | crashes | A4 max tilt |
+|---|---|---|---|---|---|---|---|---|---|
+| 0 | 7.15 | 1.86 | 0.92 | 3.00 | 1.47 | 1.35 | 15.56 | 0 | 9.6 |
+| 1 | 7.74 | 1.56 | 0.55 | 2.68 | 1.18 | 0.92 | 17.02 | 0 | 8.9 |
+| 2 | 7.69 | 1.67 | 0.55 | 2.88 | 1.28 | 0.98 | 16.86 | 0 | 8.3 |
+
+### Three lines
+1. **A1 rise:** real, not a model artifact. The frsim noisy A1 J rises from G2 5.2e-5 (std 8e-6) to G3 7.0e-4 (std 3.4e-5), 13 times and far beyond the seed spread; the noise-free frsim cost rises the same way (3.1e-5 to 5.4e-4), and so does the noise-free model cost (2.3e-5 to 4.2e-4). The model follows frsim at G1-G3 (round-0 and fitted beta nearly equal because beta moved 0.01 only); at G0 the model is 7 times above frsim (beta error of round 0). The cause is the other five gains, not kv_xy: G1 with only kv_xy at the G3 value gives no rise (model 1.0e-4, frsim 3.4e-5), G1 with all gains but kv_xy at the G3 value gives the full rise (7.3e-4, 6.7e-4). The rise is in the noise-free cost too, so it is a trade-off made by the tuning step (A1 cost went up while the mean over cells came down), not chaos of the noisy cost.
+2. **Fit and A4:** the fit no longer learns. Beta moved +-0.01 in round 0 to 1, 0.0 in round 1 to 2 (best iterate epoch 0 in round 2); errors vs true stay [0.017, -0.422, -0.058, 0.312] (motor lag and plume scale not identified). The model crashes on A4 cell 1 at the fitted beta for G0, G1, G2 (75, 96, 81 deg, onset 13.96-14.04 s) while frsim on P1 does not (8-9 deg), so the guard drops A4 in 29, 50 and 48 of 51 fit calls and the fit runs on 4 cells; rom dropped 8, then 0 in rounds 1-4. At G3 the model no longer crashes (10.9 deg).
+3. **Facts for the choice:** (a) the A1 rise is a gain trade-off visible in frsim, so rule B (noise-free A1) did not cause it by chaos; the monitor measures it correctly. (b) The model A4 crash is borderline: at G2 the noise-free model crashes (81 deg) while both noisy rows with the round-2 seeds do not (15.7, 14.1 deg), so drops change from call to call. (c) Real flights: A4 cell 1 RMS 15.6, 17.0, 16.9 cm (no crash, tilt 8-10 deg) dominates the all-cell RMS; the other four cells improved from round 0 to round 1 and slightly worsened in round 2 (without A4 1.86, 1.56, 1.67 cm). (d) Not tested here: whether `rom` shows the same gain-trade-off; whether a fit without the guard (or on noisy A4 rows) would change beta.
