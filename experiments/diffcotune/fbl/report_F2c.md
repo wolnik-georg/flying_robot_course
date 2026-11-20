@@ -185,3 +185,28 @@ Guard drops (calls of 51), `both` from the loop json fields `guard_fit` / `guard
 1. **A1 rise:** real, not a model artifact. The frsim noisy A1 J rises from G2 5.2e-5 (std 8e-6) to G3 7.0e-4 (std 3.4e-5), 13 times and far beyond the seed spread; the noise-free frsim cost rises the same way (3.1e-5 to 5.4e-4), and so does the noise-free model cost (2.3e-5 to 4.2e-4). The model follows frsim at G1-G3 (round-0 and fitted beta nearly equal because beta moved 0.01 only); at G0 the model is 7 times above frsim (beta error of round 0). The cause is the other five gains, not kv_xy: G1 with only kv_xy at the G3 value gives no rise (model 1.0e-4, frsim 3.4e-5), G1 with all gains but kv_xy at the G3 value gives the full rise (7.3e-4, 6.7e-4). The rise is in the noise-free cost too, so it is a trade-off made by the tuning step (A1 cost went up while the mean over cells came down), not chaos of the noisy cost.
 2. **Fit and A4:** the fit no longer learns. Beta moved +-0.01 in round 0 to 1, 0.0 in round 1 to 2 (best iterate epoch 0 in round 2); errors vs true stay [0.017, -0.422, -0.058, 0.312] (motor lag and plume scale not identified). The model crashes on A4 cell 1 at the fitted beta for G0, G1, G2 (75, 96, 81 deg, onset 13.96-14.04 s) while frsim on P1 does not (8-9 deg), so the guard drops A4 in 29, 50 and 48 of 51 fit calls and the fit runs on 4 cells; rom dropped 8, then 0 in rounds 1-4. At G3 the model no longer crashes (10.9 deg).
 3. **Facts for the choice:** (a) the A1 rise is a gain trade-off visible in frsim, so rule B (noise-free A1) did not cause it by chaos; the monitor measures it correctly. (b) The model A4 crash is borderline: at G2 the noise-free model crashes (81 deg) while both noisy rows with the round-2 seeds do not (15.7, 14.1 deg), so drops change from call to call. (c) Real flights: A4 cell 1 RMS 15.6, 17.0, 16.9 cm (no crash, tilt 8-10 deg) dominates the all-cell RMS; the other four cells improved from round 0 to round 1 and slightly worsened in round 2 (without A4 1.86, 1.56, 1.67 cm). (d) Not tested here: whether `rom` shows the same gain-trade-off; whether a fit without the guard (or on noisy A4 rows) would change beta.
+
+## I. F2h-pre fit experiment (read-only; `dryrun/fbl/diag/fit_experiment_F2h.py`, `fitexp_lib.py`; data `dryrun/fbl/logs/f2h/fit_experiment.json`)
+
+Round-0 data of `dryF_both` (5 flights, seeds 100..104, plant P1, same start beta, 50 epochs Adam lr 0.01). True beta = [−0.223, 0.405, 0.262, −0.357]. F0 reproduces the loop r0 beta with diff 0.0.
+
+| variant | final beta | err vs true | L2 err | A4 handling in fit |
+|---|---|---|---|---|
+| F0 guard drop | [−0.196, −0.026, 0.214, −0.055] | [0.027, −0.432, −0.048, 0.302] | 0.530 | cell dropped in 29/51 calls |
+| F1 truncate | [0.083, 0.000, 0.093, −0.087] | [0.307, −0.405, −0.170, 0.269] | 0.599 | cell kept, cut at onset−0.5 s in 2/51 calls (onset 14.06–14.13 s, end 13.56–13.63 s), 0 drops |
+| F2 no A4 | [−0.234, 0.103, 0.288, −0.152] | [−0.011, −0.302, 0.025, 0.205] | 0.366 | A4 removed, 0 drops |
+| F3 F1 + pass 2 | [0.093, 0.012, 0.132, −0.100] | [0.316, −0.393, −0.130, 0.257] | 0.581 | pass 2: 0 truncations |
+
+Model at G0 with the fitted beta, noise-free task J, ratio model/frsim (frsim P1 J: A1 6.52e-5, A8 6.97e-4, CIRCLE 1.60e-4, FIG8 1.21e-4, A4 2.44e-2):
+
+| variant | A1 | A8 | CIRCLE | FIG8 | A4 | A4 max tilt | A4 crash |
+|---|---|---|---|---|---|---|---|
+| F0 | 0.59 | 1.33 | 0.85 | 0.83 | 3.12 | 75.3° | yes |
+| F1 | 0.05 | 0.88 | 0.31 | 0.16 | 0.96 | 10.1° | no |
+| F2 | 1.24 | 1.33 | 1.04 | 1.06 | 1.69 | 13.3° | no |
+| F3 | 0.06 | 0.86 | 0.33 | 0.17 | 0.93 | 9.6° | no |
+
+rom loop, beta error vs true P1 per round (L2): r0 0.592 [0.153, −0.455, −0.192, 0.288]; r1 0.440; r2 0.131; r3 0.053; r4 0.119; r5 0.119 (r4 [−0.019, 0.116, 0.019, 0.004]).
+
+(1) Lowest beta error: F2 (L2 0.366; component 2 −0.302, component 4 +0.205); F0 0.530, F3 0.581, F1 0.599. No variant identifies component 2 or 4 (all |err| ≥ 0.20); F1/F3 move components 1 and 3 away from truth (0.31, −0.17) and underpredict J on A1/CIRCLE/FIG8 (ratio 0.05–0.33).
+(2) The model does not crash on A4 at G0 with F1, F2, F3 (tilt 10.1°, 13.3°, 9.6°); it still crashes with F0 (75.3°).
