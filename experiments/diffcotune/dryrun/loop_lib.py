@@ -46,6 +46,12 @@ def rule_b_seeds(kind, scen, noise_seeds):
     return None if (RULE_B_CELLS and scen in RULE_B_CELLS and kind.split('_')[0] == 'task') else noise_seeds
 
 
+# Stage F2h (planning decision 20 Nov 2026), OFF by default (every earlier result bit-identical): DIFFCOTUNE_FIT_RULE_A4=1 (FBL, needs the crash guard): at the start of each round's beta fit the model is run noise-free on every A4 cell of the fit set at the
+# current beta and the round's gains; if one crashes (tilt >= FBL limit, 0 < t <= scenario_s) this round's fit excludes ALL A4 cells, else A4 stays in (with the F2f per-call guard). The tuning step is unchanged.
+FIT_RULE_A4 = os.environ.get('DIFFCOTUNE_FIT_RULE_A4', '0') == '1'
+if FIT_RULE_A4: assert CTRL == 'FBL' and MODEL_CRASH_GUARD, 'DIFFCOTUNE_FIT_RULE_A4 needs controller FBL and the model crash guard'
+
+
 class ModelCrashAll(RuntimeError):
     pass
 
@@ -203,6 +209,16 @@ def _worker_rollout_forward(kind, scen, ref, x, traces, states, noise_seeds, S):
     return float(J), jac.reshape(-1).numpy().copy()
 
 
+def worker_a4_tilt(args):
+    """Stage F2h: (scenario, cell, x) -> (max tilt deg in 0 < t <= scenario_s, crash bool, onset s or None) of the noise-free model rollout at x."""
+    scen, cell, x = args
+    import torch
+    S = model(); ref = R.build(scen, cell); x = np.asarray(x, float)
+    with torch.no_grad(): o = S.rollout(ref, x[None, :NG], x[None, NG:], compile=True)
+    t = np.asarray(o['t']); tilt = S.tilt_deg(o['q'][:, 0]).numpy(); w = (t > 0) & (t <= ref.scenario_s); hit = np.where(tilt[w] >= S.TILT_CRASH_DEG)[0]
+    return float(tilt[w].max()), bool(len(hit)), (float(t[w][hit[0]]) if len(hit) else None)
+
+
 def worker_fly(args):
     """(scenario, cell, gains dict, plant spec, seed) -> (state trace, stable, max tilt deg in the scenario part)."""
     scen, cell, gains, plant, seed = args
@@ -242,6 +258,14 @@ class Pool:
         todo = [(s, c) for s, c in TUNING if s in RULE_B_CELLS]
         res = self.pool.map(worker_rollout, [('task_fwd', s, c, x, None, self.states, seeds) for s, c in todo], chunksize=1)
         return {s: float(r[0]) for (s, c), r in zip(todo, res)}
+
+    def fit_rule_a4(self, x, scen_idx):
+        """Stage F2h: scen_idx = indices into TUNING of the fit set. Returns (kept indices, decision dict): A4 cells excluded when the noise-free model rollout of one of them crashes at x."""
+        a4 = [i for i in scen_idx if TUNING[i][0] == 'A4']
+        if not a4: return list(scen_idx), dict(a4_in_fit=False)
+        res = self.pool.map(worker_a4_tilt, [(TUNING[i][0], TUNING[i][1], x) for i in a4], chunksize=1)
+        tilt = max(r[0] for r in res); crash = any(r[1] for r in res)
+        return ([i for i in scen_idx if i not in a4] if crash else list(scen_idx)), dict(a4_in_fit=True, a4_max_tilt=tilt, a4_crash=crash, excluded=crash, a4_onset_s=[r[2] for r in res])
 
     def fly(self, jobs):
         return self.pool.map(worker_fly, jobs, chunksize=1)
@@ -479,7 +503,12 @@ def run_loop(pool, plant, method, lr, n_rounds=6, extra_final_flight=False, chec
         t1 = time.time()
         if method == 'cotune' and l < nr and not (skip_last_fit and l == nr - 1) and not (STRICT and all(u is None for u in used)) and not rs_stop:   # Stage 8d: no usable flight at all in strict mode = no fit   # skip_last_fit: theta_6 is never flown, so the fit of the last round is unused (default off)
             if STRICT:          # Stage 8d: fit on the usable flights only (equal weights over them); the scenario list is the subset, the traces are re-indexed
-                sub = [i for i, u in enumerate(used) if u is not None]; tr_sub = {j: traces[i] for j, i in enumerate(sub)}
+                sub = [i for i, u in enumerate(used) if u is not None]
+                if FIT_RULE_A4:          # Stage F2h
+                    sub, dec = pool.fit_rule_a4(x, sub); r['fit_rule_a4'] = dec
+                    if dec['a4_in_fit']: log('    F2h fit: A4 %s (model A4 max tilt %.1f deg)' % ('excluded' if dec['excluded'] else 'included', dec['a4_max_tilt']))
+                    else: log('    F2h fit: A4 not in the fit set (no usable A4 flight)')
+                tr_sub = {j: traces[i] for j, i in enumerate(sub)}
                 fit_fn = lambda xx: pool.rollouts('sysid', xx, tr_sub, scen_list=[TUNING[i] for i in sub])
             else:
                 fit_fn = lambda xx: pool.rollouts('sysid', xx, traces)

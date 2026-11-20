@@ -10,6 +10,7 @@ OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE          # optional: writ
 jobs = []
 def job(name, ctrl, variant, procs, mem, cmd):
     flags = (' DIFFCOTUNE_FBL_VARIANT=%s DIFFCOTUNE_MODEL_CRASH_GUARD=1' % variant) if variant else ''          # F2f: the model crash guard in every FBL job
+    if variant == 'both': flags += ' DIFFCOTUNE_FIT_RULE_A4=1'          # F2h per-round A4 fit rule, the four *_both jobs
     if variant == 'both': flags += ' DIFFCOTUNE_NOISEFREE_TASK_CELLS=A1'          # F2g rule B: exactly the four *_both jobs (gateF, dryF, rtestF, gate9F)
     env = 'export DIFFCOTUNE_CONTROLLER=%s %s%s; ' % (ctrl, ENV, flags)
     sh = env + 'cd %s && date +%%T > %s/logs/t_start_%s.txt && %s > %s/logs/%s.log 2>&1; echo $? > %s/logs/%s.rc; date +%%T > %s/logs/t_end_%s.txt' % (S8, HERE, name, cmd, HERE, name, HERE, name, HERE, name)
