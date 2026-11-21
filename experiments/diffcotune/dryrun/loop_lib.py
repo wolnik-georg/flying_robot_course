@@ -48,7 +48,9 @@ def rule_b_seeds(kind, scen, noise_seeds):
 
 # Stage F2h (planning decision 20 Nov 2026), OFF by default (every earlier result bit-identical): DIFFCOTUNE_FIT_RULE_A4=1 (FBL, needs the crash guard): at the start of each round's beta fit the model is run noise-free on every A4 cell of the fit set at the
 # current beta and the round's gains; if one crashes (tilt >= FBL limit, 0 < t <= scenario_s) this round's fit excludes ALL A4 cells, else A4 stays in (with the F2f per-call guard). The tuning step is unchanged.
-FIT_RULE_A4 = os.environ.get('DIFFCOTUNE_FIT_RULE_A4', '0') == '1'
+# Stage F2i (planning decision 21 Nov 2026): DIFFCOTUNE_FIT_RULE_A4=always = A4 is excluded from the beta fit in EVERY round (F2 setting), whatever the model does; '1' = the per-round rule above; '0' = off.
+FIT_RULE_A4_MODE = os.environ.get('DIFFCOTUNE_FIT_RULE_A4', '0'); assert FIT_RULE_A4_MODE in ('0', '1', 'always'), FIT_RULE_A4_MODE
+FIT_RULE_A4 = FIT_RULE_A4_MODE in ('1', 'always')
 if FIT_RULE_A4: assert CTRL == 'FBL' and MODEL_CRASH_GUARD, 'DIFFCOTUNE_FIT_RULE_A4 needs controller FBL and the model crash guard'
 
 
@@ -265,7 +267,8 @@ class Pool:
         if not a4: return list(scen_idx), dict(a4_in_fit=False)
         res = self.pool.map(worker_a4_tilt, [(TUNING[i][0], TUNING[i][1], x) for i in a4], chunksize=1)
         tilt = max(r[0] for r in res); crash = any(r[1] for r in res)
-        return ([i for i in scen_idx if i not in a4] if crash else list(scen_idx)), dict(a4_in_fit=True, a4_max_tilt=tilt, a4_crash=crash, excluded=crash, a4_onset_s=[r[2] for r in res])
+        excl = crash or FIT_RULE_A4_MODE == 'always'          # Stage F2i: 'always' excludes A4 in every round (the model tilt is still logged)
+        return ([i for i in scen_idx if i not in a4] if excl else list(scen_idx)), dict(a4_in_fit=True, a4_max_tilt=tilt, a4_crash=crash, excluded=excl, a4_onset_s=[r[2] for r in res], mode=FIT_RULE_A4_MODE)
 
     def fly(self, jobs):
         return self.pool.map(worker_fly, jobs, chunksize=1)
