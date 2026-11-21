@@ -210,3 +210,71 @@ rom loop, beta error vs true P1 per round (L2): r0 0.592 [0.153, −0.455, −0.
 
 (1) Lowest beta error: F2 (L2 0.366; component 2 −0.302, component 4 +0.205); F0 0.530, F3 0.581, F1 0.599. No variant identifies component 2 or 4 (all |err| ≥ 0.20); F1/F3 move components 1 and 3 away from truth (0.31, −0.17) and underpredict J on A1/CIRCLE/FIG8 (ratio 0.05–0.33).
 (2) The model does not crash on A4 at G0 with F1, F2, F3 (tilt 10.1°, 13.3°, 9.6°); it still crashes with F0 (75.3°).
+
+## J. F2h fit rule (`both`, per-round A4 decision; code `dryrun/loop_lib.py` flag `DIFFCOTUNE_FIT_RULE_A4`, backup `.before_F2h`; commits `19a5f743`, `80c9c659`, `b1edb4e9`)
+
+**Rule (planning decision 20 Nov, `both` only, OFF by default, ON in the four `*_both` job jsons):** at the start of each round's beta fit the model is run noise-free on every A4 cell of the fit set at the current beta and the round's gains. Crash (tilt ≥ 45°, 0 < t ≤ scenario_s) → this round's fit excludes all A4 cells; no crash → A4 stays in, with the F2f per-call guard. Log line per round `F2h fit: A4 excluded|included (model A4 max tilt X deg)`. Tuning step and its guard unchanged.
+
+**Tests:** (a) `regressF2` S0 and S2, flag OFF: max abs diff 0.0 in phi, psi, psi_after_fit, real_cost, tune_J_best, structure all true. (b) base round 0 (1477 fields) and rom round 0 (1495 fields), flag OFF: max abs diff 0.0. (c) `fbl/test_fit_rule_F2h.py` 7/7 (`logs/f2h/test_c_fit_rule.log`): crash case → A4 excluded, fitted beta equals the F2 beta of `c9061854` (diff 0.0); no-crash case → identical to the current code (3 epochs, diff 0.0); no A4 in the fit set → no-op; flag OFF by default.
+
+**`dryF_both` from scratch (rule B + F2h fit rule, 01:59–04:23 on 21 Nov, rc 0; frsim plant P1; old A8 cell 8 s × 2 passes).** Real 3-D RMS [cm]:
+
+| round | all 5 | w/o A4 | A1 | A8 | CIRCLE | FIG8 | A4 | F2h decision (model A4 tilt) | beta L2 err | fit drops | tune drops | crashes |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 0 | 7.15 | 1.86 | 0.92 | 3.00 | 1.47 | 1.35 | 15.56 | excluded (64.3°) | 0.366 | 0 | 0 | 0 |
+| 1 | 6.96 | 1.55 | 0.64 | 2.63 | 1.17 | 0.94 | 15.25 | included (13.8°) | 0.516 | A8 21, A4 2 | A8 51, A4 28 | 0 |
+| 2 | 6.84 | 1.62 | 0.32 | 2.84 | 1.16 | 1.00 | 14.94 | included (27.4°) | 0.514 | A8 51, A4 44 | A8 51, A4 29 | 0 |
+| 3 | 6.69 | 1.54 | 0.27 | 2.68 | 0.97 | 1.13 | 14.64 | included (33.7°) | 0.475 | A8 43, A4 4 | A8 51, A4 21 | 0 |
+| 4 | 6.61 | 1.52 | 0.27 | 2.69 | 0.99 | 0.98 | 14.46 | included (23.1°) | 0.529 | A8 51, A4 42 | A8 51, A4 50 | 0 |
+| 5 | 5.32 | 1.51 | 0.22 | 2.68 | 1.15 | 0.75 | 11.52 | (no fit after the last round) | 0.529 (carried) | – | – | 0 |
+
+Beta L2 error, rom for comparison: 0.592, 0.440, 0.131, 0.053, 0.119, 0.119. **Success criterion:** beta error falls over the rounds: not met; final all-cell RMS below 7.15 cm: met (5.32).
+
+**Stop rules (`logs/f2h/rule_check.json`, frsim A1, plant P1, at each round's start gains):** noise-free J 6.5e-5, 2.3e-5, 4.5e-6, 1.1e-6, 9.6e-7, 4.0e-7; noisy J (seeds 6000/6001) 7.6e-5, 3.7e-5, 1.6e-5, 1.1e-5, 1.2e-5, 8.2e-6. Rule-B harm: not triggered (the noisy J rose r3→r4, the noise-free J fell). All-cell RMS rose 2 rounds in a row: never.
+
+**`rtestF_both`:** PREVIEW PASSED (rc 0). **`gate9F_both`: FAIL (rc 1, 05:07)**: rounds 0–5, every row PASS or dropped/replaced except the round-5 A4 sysid row: fwd 3.74631 vs fd 3.75034, rel 1.1e-3 > TOL 1e-3 (not a rule-B row, not a guard-dropped cell). Tolerance unchanged, not rerun.
+
+**A8 in the model at the loop's beta (read-only, `diag/a8_model_F2h.py`, `logs/f2h/a8_model.json`; noise-free model A8 at each round's start gains).** Old cell (8 s × 2 passes, 18 s) vs new lab cell (6 s × 4 passes, 26 s); tilt [°] / crash:
+
+| round | beta before fit, old | after fit, old | after fit, new | true P1 beta, old | true P1 beta, new |
+|---|---|---|---|---|---|
+| 0 | 12.7 / no | 12.1 / no | 11.9 / no | 10.2 / no | 10.6 / no |
+| 1 | 12.3 / no | 60.5 / yes (onset 6.06 s) | 159.3 / yes (5.06 s) | 10.4 / no | 10.7 / no |
+| 2 | 49.6 / yes | 58.1 / yes | 132.0 / yes | 10.5 / no | 11.2 / no |
+| 3 | 58.0 / yes | 47.6 / yes | 108.2 / yes | 10.4 / no | 11.5 / no |
+| 4 | 47.3 / yes | 110.7 / yes | 131.6 / yes | 10.3 / no | 11.4 / no |
+| 5 | 67.4 / yes | 67.4 / yes | 154.4 / yes | 9.9 / no | 13.0 / no |
+
+## K. A8 lab standard in the worktree (21 Nov, user decision)
+`simulator/frsim/scenarios/cells.py` `A8[0]`: `dict(dz=0.375, span=1.0, duration=8.0, settle=2.0, passes=2)` → `duration=6.0, passes=4` (copied from the main checkout, identical; backup `cells.py.before_F2i`; `simulator/` is untracked). What changes: A8 `scenario_s` 18.0 → 26.0 s (n_ticks 34500, +44 %); the other four tuning cells are unchanged (A1 15.0, CIRCLE 9.06, FIG8 11.06, A4 15.0 s). Every finished result in this report (all `dry5`/`dryF`/`regressF2`/gate numbers, the three per-variant gain sets below) was made with the OLD A8 cell and does not reproduce with the new one; `regressF2`, base/rom r0 diff-0.0 tests and the gates would have to be re-referenced for any rerun. A8 is the longest cell, so the per-epoch time of the tuning step and the fit grows.
+
+## L. F2g rule B (decision 19 Nov)
+**Rule:** for variant `both` only (`DIFFCOTUNE_NOISEFREE_TASK_CELLS=A1`) the A1 tuning entry uses the noise-free task cost (value and gradient); the beta fit, other cells, real flights, scoring and test evaluation are unchanged. Monitoring `noisy_cells_J` is value only (verified bit-identical tuning calls).
+**Why:** the noisy A1 cost of `both` is chaotic in frsim and model (J jumps 5–10 % for perturbations down to 1e-12, FD scales 1/h, tangent 1e8–1e20, nearly all in kv_xy); gateF_both failed on that row. The later stop diagnosis (section H, `9c05826a`) showed the in-loop A1 rise is a noise-free gain trade-off (frsim A1 J 5.2e-5 → 7.0e-4 G2→G3), not chaos.
+**Scope:** `both` only; code `loop_lib.py` (`RULE_B_CELLS`, `rule_b_seeds`, `Pool.noisy_cells_J`), `gate9F.py` (noise-free A1 row checked instead of the noisy one), `mk_f2.py` flags, backups `.before_F2g`.
+**Tests:** a regress S0/S2 diff 0.0; b base r0 diff 0.0 (1477 fields); c `test_rule_b_F2g.py` 7/7; d `gateF_both` PASS with rule B.
+**First `dryF_both` run (rule B only, stopped after round 2 at the noisy-A1 two-rise rule):** real 3-D RMS 7.15, 7.74, 7.69 cm (1.86, 1.56, 1.67 without A4), no crashes; fixed-seed noisy A1 J 8.66e-5, 1.29e-4, 7.60e-4; A4 fit drops 29, 50, 48 of 51; tune drops 11, 6, 0. The per-round tables of the completed run with the F2h fit rule are in section J.
+
+## M. Final per-variant lab-ready tables (old A8 cell; frsim plant P1; best round = round 5 for all three)
+Gains = default × exp(phi); defaults 14.0, 9.5, 12.0, 11.25, 5.4, 12.0.
+
+| gain | default | base | rom | both |
+|---|---|---|---|---|
+| kp_xy | 14.0 | 42.72 | 34.52 | 19.01 |
+| kv_xy | 9.5 | 9.51 | 10.32 | 11.92 |
+| ki_xy | 12.0 | 36.62 | 29.59 | 14.55 |
+| kp_z | 11.25 | 34.33 | 13.29 | 18.80 |
+| kv_z | 5.4 | 16.48 | 10.45 | 8.82 |
+| ki_z | 12.0 | 36.62 | 21.04 | 12.77 |
+
+base phi = [1.116, 0.001, 1.116, 1.116, 1.116, 1.116] = 5 × log 1.25 on five gains (the ±25 % per-round limit at its maximum in each of the five rounds).
+
+Real 3-D RMS [cm], round 0 → round 5 (flown with the final gains):
+
+| variant | all 5 | w/o A4 | A1 | A8 | CIRCLE | FIG8 | A4 | beta L2 err r0 → r5 | crashes |
+|---|---|---|---|---|---|---|---|---|---|
+| base | 7.85 → 2.36 | 1.88 → 0.90 | 0.30 → 0.14 | 3.17 → 1.69 | 1.47 → 0.50 | 1.35 → 0.37 | 17.15 → 4.95 | 0.68 → 0.184 | 0 |
+| rom | 7.01 → 2.76 | 1.66 → 0.99 | 1.28 → 0.66 | 2.32 → 1.54 | 1.47 → 0.84 | 1.35 → 0.61 | 15.32 → 5.86 | 0.592 → 0.119 | 0 |
+| both | 7.15 → 5.32 | 1.86 → 1.51 | 0.92 → 0.22 | 3.00 → 2.68 | 1.47 → 1.15 | 1.35 → 0.75 | 15.56 → 11.52 | 0.366 → 0.529 | 0 |
+
+Guard drops (fit / tune, summed calls over the rounds): base 0 / 0, rom 8 / 2 (round 0 only), both 258 / 332 (A8 and A4).
