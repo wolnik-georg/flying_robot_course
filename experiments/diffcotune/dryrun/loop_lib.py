@@ -236,7 +236,7 @@ class Pool:
         n = len(TUNING) if n is None else n          # Stage 7: one worker per tuning scenario (5)
         n = min(n, int(os.environ['DIFFCOTUNE_POOL'])) if os.environ.get('DIFFCOTUNE_POOL') else n  # F2b: fewer workers (memory); results do not depend on n (independent tasks, chunksize 1)
         self.states = tuple(states); self.noise_seeds = tuple(noise_seeds) if noise_seeds else None
-        self.pool = mp.get_context('spawn').Pool(n, initializer=_w_init)
+        self.pool = mp.get_context('spawn').Pool(n, initializer=_w_init, maxtasksperchild=(int(os.environ['DIFFCOTUNE_MAXTASKS']) if os.environ.get('DIFFCOTUNE_MAXTASKS') else None))   # F2j: worker recycling (memory growth in the workers); tasks are independent, results do not depend on it
         if RULE_B_CELLS: print('rule B active: cells %s' % list(RULE_B_CELLS), flush=True)          # Stage F2g
         self.drop_log = []          # Stage F2f: one entry per guarded rollouts() call (kind, dropped cells); empty when the guard is off
         self.n = n

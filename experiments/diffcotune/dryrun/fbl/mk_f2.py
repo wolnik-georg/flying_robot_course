@@ -5,7 +5,7 @@ import json, shlex, sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parent; S8 = HERE.parent / 'stage8'; TOP = HERE.parents[1]
 PY = '/usr/bin/python3'
-ENV = 'DIFFCOTUNE_METHOD=ours DIFFCOTUNE_GRAD_MODE=cfwd OMP_NUM_THREADS=2 TORCHINDUCTOR_COMPILE_THREADS=1'
+ENV = 'DIFFCOTUNE_METHOD=ours DIFFCOTUNE_GRAD_MODE=cfwd OMP_NUM_THREADS=2 TORCHINDUCTOR_COMPILE_THREADS=1 DIFFCOTUNE_POOL=3 DIFFCOTUNE_MAXTASKS=20'          # F2j: 3 workers, recycled after 20 tasks (memory); no effect on results
 OUT = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE          # optional: write the job files elsewhere (regeneration check); the commands inside still point to HERE
 jobs = []
 def job(name, ctrl, variant, procs, mem, cmd):
