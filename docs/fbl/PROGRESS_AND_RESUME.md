@@ -104,3 +104,11 @@ Rules that still apply: count the `thesis` files on both cards before every bloc
 
 ## 4d. 2026-10-24 (first hardware day) — read `docs/lab_sessions/2026-10-24.md` §0 first
 Flashed the init-fix image, FBL ran on hardware; results and open questions (lateral tracking, A4 0.125) in the session doc; frozen proposal = crazyswarm2 branch `study_FBL`; plots `experiments/results/fbl_all_2026-10-24/` (`fbl_flight_overview.py`, `fbl_unseen_compare.py`).
+
+## 4e. 2026-11-24 — DiffCoTune FBL Stage F2i: PAUSED (resume note)
+State of the references for the regression tests (new A8 lab cell, `DIFFCOTUNE_POOL=3`, `DIFFCOTUNE_MAXTASKS=20`, commit 11820b4c; `experiments/diffcotune/dryrun/fbl/f2i_resume4.sh`, commit 55b04be5):
+- S0 ref: ACCEPTED (rc 0, 6 rounds, finished 01:45). Peak worker RSS 3.1 GB for the 3 workers, flat; MemAvailable never below 14.9 GB.
+- rom ref (1 round): ACCEPTED (22:42, rc 0). base ref (21 Nov): kept.
+- S2 ref: MISSING. The run halted itself after 2 of 6 rounds (rc 0) by the time guards in `stage8/run_8.py` (lines 22-23): "estimate for 6 rounds above 4 h" and "a round took more than 45 min". With POOL=3 + recycling a round takes about 40-47 min (S2: 40, 47 min); `f2i_resume4.sh` stopped with exit 4 (ref not accepted), as intended. The 2-round file is kept as `ref_F2i_A/.../results/loop_S2_ours_strict_PARTIAL_halt4h.json` (earlier partials: `*_PARTIAL_killed.json`, `*_PARTIAL_killed2.json`); none of them is a reference.
+- Not started: S2 ref, the 4 diff-0.0 tests, the queue (gateF/dryF/rtestF/gate9F).
+- Next step: user decision on the guards (any fix must cover BOTH guards, the 4 h estimate and the 45 min per round; numerics are not affected by when a run halts), then launch `f2i_resume4.sh` after the lab lock is removed (it skips the accepted S0 ref and runs S2 alone, then `refok`, the 4 tests, the queue). Gate: no `~/Desktop/LAB_SESSION_ACTIVE`, no python `round.py`/`session.py`.
