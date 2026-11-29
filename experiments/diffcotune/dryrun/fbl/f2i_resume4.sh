@@ -32,5 +32,6 @@ for c in S0 S2; do f=$R/regressF2_$c.json; if [ $f -nt $L/rerun_start ] && pytho
 for v in base rom; do f=$L/b_cmp_$v.txt; /usr/bin/python3 f2h_cmp.py $R/loop_FBL_FBL${v}_ref_r0.json $R/loop_FBL_FBL${v}_F2i_r0.json > $f; cat $f; if grep -q "max abs diff 0.0 " $f && grep -q "\[\]" $f; then say "test b $v: diff 0.0"; else say "test b $v: NOT diff 0.0"; ok=0; fi; done
 [ $ok = 1 ] || { say "TESTS NOT ALL DIFF 0.0: queue not started"; exit 5; }
 say "tests a-b diff 0.0; unit tests c (F2h 7/7, F2i 8/8) done earlier; starting the queue (f2.sh)"
+[ "$NO_QUEUE" = 1 ] && { say "NO_QUEUE=1: regression part finished, the FBL queue (f2.sh) is NOT started (planning decision 29 Nov)"; exit 0; }
 gate queue
 ./f2.sh >> logs/f2.log 2>&1; say "f2.sh finished rc $?"
