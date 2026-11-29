@@ -1,0 +1,20 @@
+# S1 gain ladder 2026-11-30, rung t=1.00: every gain linear between lab/S1/round_1 (v1 r1, t=0) and lab/S1/round_2 (v1 r2, t=1), as REPORT_73 predicted. t=1.00 is NOT flown (known to oscillate).
+robots:
+  cf5:
+    firmware_params:
+      ctrlOmarIndi:
+        Kpos_Px: 10.9375
+        Kpos_Py: 10.9375
+        Kpos_Pz: 5.737166035219554
+        Kpos_Dx: 6.25
+        Kpos_Dy: 6.25
+        Kpos_Dz: 6.25
+        Kpos_Iz: 2.2914229420863563
+        KR_x: 0.010937500000000001
+        KR_y: 0.010937500000000001
+        KR_z: 0.008966612448024684
+        Kw_x: 0.0013836470348296194
+        Kw_y: 0.0013836470348296194
+        Kw_z: 0.0021977457328530353
+        KI_x: 0.046875
+        KI_y: 0.046875
