@@ -1,0 +1,26 @@
+% Figure: one DiffCoTune round (Sec. setup-tuning). NEW (round 6, 2026-11-30). Method only, no result.
+% Sources: docs/diffcotune_decisions_2026-11-23.md (protocol v2.1), experiments/diffcotune/lab/README.md.
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[font=\small, >=Stealth,
+      box/.style={draw, rounded corners=2pt, align=center, minimum width=34mm, minimum height=11mm, inner sep=3pt},
+      real/.style={box, fill=gray!15}]
+    \node[real] (fly) at (0,0) {\textbf{1 Fly}\\current gains $\theta_l$ on the\\tuning flights, logged onboard};
+    \node[box] (fit) at (7.0,0) {\textbf{2 Fit}\\simulator parameters $\beta$ so that\\the simulated flights reproduce\\$p, v$, attitude, angular rate};
+    \node[box] (tune) at (7.0,-3.0) {\textbf{3 Tune}\\gradient descent on position\\+ attitude cost in the fitted\\simulator, $\theta \in [0.9\,\theta_l, 1.1\,\theta_l]$};
+    \node[box] (chk) at (0,-3.0) {\textbf{4 Check}\\new set $\theta_{l+1}$ flown in the\\fitted simulator first};
+    \draw[->] (fly) -- node[above]{logs} (fit);
+    \draw[->] (fit) -- node[right]{$\beta_{l+1}$} (tune);
+    \draw[->] (tune) -- node[below]{$\theta_{l+1}$} (chk);
+    \draw[->] (chk) -- node[left, align=right]{next round\\$l \to l+1$} (fly);
+    \node[box, dashed] (keep) at (-0.3,1.9) {keep the set with the lowest\\cost on the real flights};
+    \draw[->, dashed] (fly.north) -- (keep.south -| fly.north);
+    \node[box, dashed] (frz) at (7.0,1.9) {after the last round: validation\\flights, then freeze};
+    \draw[->, dashed] (keep) -- (frz);
+  \end{tikzpicture}
+  \caption{One round of the gain tuning, the co-tuning method of Krishna et
+    al.~\cite{krishna2025diffcotune} with the cost and the per-round limit on the gain change of
+    Cheng et al.~\cite{cheng2024difftune}. The grey box is the real vehicle, the white boxes run on
+    the computer. Every compared controller is tuned this way, with its own fitted simulator.}
+  \label{fig:setup-tuning}
+\end{figure}

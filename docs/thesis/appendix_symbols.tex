@@ -1,0 +1,38 @@
+% Appendix: list of symbols. NEW (round 6, 2026-11-30). Every symbol as defined in Ch2-Ch5.
+\chapter{List of symbols}
+\label{app:symbols}
+
+\begin{table}[h]
+  \centering
+  \small
+  \begin{tabular}{@{}llp{0.55\linewidth}@{}}
+    \toprule
+    Symbol & Unit & Meaning (where defined) \\
+    \midrule
+    $p_i, v_i$ & \si{\metre}, \si{\metre\per\second} & position and velocity of vehicle $i$, world frame, $e_3$ up (Sec.~\ref{sec:model-notation}) \\
+    $R_i$, $\omega_i$ & --, rad/s & attitude (body to world) and body angular velocity \\
+    $m$, $J$ & \si{\kilo\gram}, \si{\kilo\gram\metre\squared} & mass and diagonal inertia (Table~\ref{tab:ctrl-params}) \\
+    $f_i$, $\tau_i$ & \si{\newton}, \si{\newton\metre} & collective thrust and body torque of the rotors \\
+    $\varpi_k$, $k_t$ & rad/s, \si{\newton\second\squared} & speed of rotor $k$; thrust constant, thrust $k_t\varpi_k^2$ \\
+    $f_{\mathrm{res}}$, $\tau_{\mathrm{res}}$ & \si{\newton}, \si{\newton\metre} & residual force and moment (eq.~\eqref{eq:model-trans}) \\
+    $a_{\mathrm{res}}$ & \si{\metre\per\second\squared} & measured residual acceleration $f_{\mathrm{res}}/m$ (eq.~\eqref{eq:model-ares}); $a_{\mathrm{res},f}$ after the filters \\
+    $a_{\mathrm{meas}}$ & \si{\metre\per\second\squared} & accelerometer reading rotated to the world frame, gravity removed \\
+    $a_{\mathrm{model}}$, $a_{\mathrm{rot}}$ & \si{\metre\per\second\squared} & acceleration the rotors produce by the nominal model (Ch.~\ref{ch:model} and Ch.~\ref{ch:control}, same quantity) \\
+    $\hat a_{\mathrm{res}}$ & \si{\metre\per\second\squared} & learned prediction of the vertical residual (eq.~\eqref{eq:model-deepsets}) \\
+    $\phi_S$, $\phi_G$, $\rho$ & -- & neighbour, ground and output networks of the deep set \\
+    $\mathcal{N}_i$ & -- & neighbours admitted by the input gate (Sec.~\ref{sec:model-guards}) \\
+    $\bar a$ & \si{\metre\per\second\squared} & bound on the prediction \\
+    $a_{\mathrm{ff}}$, $a_d$, $a_{\mathrm{cmd}}$ & \si{\metre\per\second\squared} & trajectory feedforward, desired and commanded acceleration (eqs.~\eqref{eq:ctrl-ad}, \eqref{eq:ctrl-ades}) \\
+    $a_{\mathrm{des}}$ & \si{\metre\per\second\squared} & $a_d$ without $g e_3$ (Sec.~\ref{sec:model-sign}) \\
+    $e_p$, $e_v$ & \si{\metre}, \si{\metre\per\second} & position and velocity error, desired minus actual \\
+    $R_{\mathrm{des}}$, $\psi_{\mathrm{des}}$ & --, rad & desired attitude and heading \\
+    $e_R$, $e_\omega$, $\Psi$ & -- & attitude error, rate error, attitude error function (Sec.~\ref{sec:rw-baseline}) \\
+    $K_p, K_v, k_{i,z}$ & & position, velocity and vertical integral gains (Table~\ref{tab:ctrl-params}) \\
+    $K_R, K_\omega, K_I$ & & attitude, rate and attitude-integral gains \\
+    $\tau_{\mathrm{geo}}$, $\tau_{\mathrm{cur}}$, $\alpha$ & \si{\newton\metre}, \si{\newton\metre}, rad/s$^2$ & geometric torque, torque from the rotor speeds, angular acceleration \\
+    $\theta$, $\beta$ & -- & tuned gains and fitted simulator parameters (Sec.~\ref{sec:setup-tuning}) \\
+    $\Delta z$ & \si{\metre} & vertical separation of two vehicles \\
+    $e_{\mathrm{sep}}$, $\epsilon_{\mathrm{pred}}$ & \si{\metre}, \si{\metre\per\second\squared} & separation error and prediction error (Sec.~\ref{sec:setup-metrics}) \\
+    \bottomrule
+  \end{tabular}
+\end{table}

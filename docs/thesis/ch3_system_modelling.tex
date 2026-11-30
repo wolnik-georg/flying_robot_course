@@ -135,6 +135,9 @@ actuation actually applied. Rearranging \eqref{eq:model-trans},
 \end{equation}
 %
 % CHANGED (P3-10): the accelerometer statement made precise; implementation details from the code.
+% NEW (round 6): Figure fig:model-residual.
+\input{fig_residual}
+Figure~\ref{fig:model-residual} summarises the chain.
 Both terms are available onboard. An accelerometer does not measure $\dot v_i$ directly: it
 measures the \emph{specific force}, the acceleration of the body minus the acceleration of gravity,
 expressed in the body frame, $\tilde a_i = R_i^\top(\dot v_i + g e_3)$. A vehicle resting on the
@@ -147,7 +150,8 @@ telemetry).
 % CHANGED (round 5): since 2026-11-21 the INDI settings read DShot rpm (image fbl_v2b_dshot_candidate.bin,
 %   sha 9e133f76; experiments/diffcotune/lab/session_log_2026-11-21.md L52, lab/dshot_rpm/). Before
 %   that the optical rotor-speed deck was the source; the training labels of the learned model
-%   (Oct 2026) come from that period (V11 below). Both accelerations, the
+%   (Oct 2026) come from that period (V11 below).
+Both accelerations, the
 rotated accelerometer reading and the model acceleration, pass identical second-order Butterworth
 low-pass filters at \SI{30}{\hertz}, sampled at \SI{500}{\hertz}, before they are subtracted.
 % CHANGED (round 2; D-06 resolved): code, controller_omar_indi.c L179-196 (rotor speeds from the

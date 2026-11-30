@@ -1,0 +1,27 @@
+% Appendix: artefacts. NEW (round 6, 2026-11-30). Pointers only, no result. Sources: lab session logs
+% (docs/lab_sessions/2026-10-19.md, -10-23.md; experiments/diffcotune/lab/session_log_2026-11-21.md),
+% lab/dshot_rpm/STEP2_RESULT.md, memory project_simulator_package_2026-11-10.
+\chapter{Reproducibility and artefacts}
+\label{app:artefacts}
+
+This appendix lists the software artefacts that the thesis refers to, so that the text itself can
+describe the controllers and the procedures by function. Hashes are the first eight hexadecimal
+digits of the SHA-256 of the file.
+
+\begin{table}[h]
+  \centering
+  \small
+  \begin{tabular}{@{}p{0.30\linewidth}p{0.62\linewidth}@{}}
+    \toprule
+    Artefact & Where and what \\
+    \midrule
+    Flight software & Crazyflie firmware with the common controller (one law, run-time switches) and the feedback-linearising controller; images used so far: \texttt{study\_tree\_v2} (\texttt{3ae7304a}), its logging variant (\texttt{4fa0a130}), \texttt{fbl\_v2b} (\texttt{87bd963e}) and \texttt{fbl\_v2b\_dshot} (\texttt{9e133f76}, rotor speeds from DShot telemetry) \\
+    Study image & \todo[inline]{CONFIRM-AFTER-DECISION (i): image and logging configuration of the comparison flights.} \\
+    Learned model & deep-set weights \texttt{ns2\_v2}, fixed in the flight software \\
+    Scenario library & Crazyswarm2 \texttt{formations/scenarios.py} (Table~\ref{tab:setup-scenarios}) \\
+    Simulator & package \texttt{frsim} (branch \texttt{simulator}); frozen base for the tuning, manifest \todo[inline]{after the freeze} \\
+    Gain tuning & \texttt{experiments/diffcotune/lab} (one round per call of \texttt{round.py}); protocol v2.1 \\
+    Log processing & onboard logs merged and aligned per flight (Sec.~\ref{sec:setup-logging}) \\
+    \bottomrule
+  \end{tabular}
+\end{table}

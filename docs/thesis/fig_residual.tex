@@ -1,0 +1,36 @@
+% Figure: how the measured residual is formed (eq. model-ares) and compared with the prediction.
+% Included by ch3 (sec:model-measure). NEW (round 6, 2026-11-30). Content from ch3 Sec. model-measure,
+% model-deepsets. No result.
+\begin{figure}[t]
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[font=\small, >=Stealth,
+      box/.style={draw, rounded corners=2pt, align=center, minimum height=9mm, inner sep=3pt},
+      sum/.style={draw, circle, inner sep=0pt, minimum size=5mm}]
+    \node[box] (acc) at (0,0) {accelerometer\\$\tilde a_i$ (body frame)};
+    \node[box] (rot1) at (3.6,0) {rotate to world,\\remove gravity:\\$R_i\tilde a_i - g e_3$};
+    \node[box] (f1) at (7.0,0) {low-pass\\\SI{30}{\hertz}};
+    \node[box] (rpm) at (0,-2.2) {rotor speeds\\$\varpi_1,\dots,\varpi_4$};
+    \node[box] (thr) at (3.6,-2.2) {model acceleration:\\$\frac{1}{m}\sum_k k_t\varpi_k^2\, R_i e_3 - g e_3$};
+    \node[box] (f2) at (7.0,-2.2) {low-pass\\\SI{30}{\hertz}};
+    \node[sum] (d) at (9.0,-1.1) {};
+    \node at (8.65,-0.75) {\scriptsize $+$};
+    \node at (8.65,-1.5) {\scriptsize $-$};
+    \node[box] (ares) at (11.2,-1.1) {measured residual\\$a_{\mathrm{res}}$, eq.~\eqref{eq:model-ares}};
+    \node[box, fill=gray!10] (nn) at (11.2,-3.6) {prediction $\hat a_{\mathrm{res},z}$\\from neighbour states};
+    \node[box] (cmp) at (14.4,-2.35) {compared on\\prediction-off\\flights};
+    \draw[->] (acc) -- (rot1); \draw[->] (rot1) -- (f1);
+    \draw[->] (rpm) -- (thr); \draw[->] (thr) -- (f2);
+    \draw[->] (f1) -| node[pos=0.25, above]{$a_{\mathrm{meas},f}$} (d.north);
+    \draw[->] (f2) -| node[pos=0.25, below]{$a_{\mathrm{rot},f}$} (d.south);
+    \draw[->] (d) -- (ares);
+    \draw[->] (ares.east) -| ([xshift=-4mm]cmp.north);
+    \draw[->] (nn.east) -| ([xshift=-4mm]cmp.south);
+  \end{tikzpicture}}
+  \caption{The measured residual. The rotated accelerometer reading and the acceleration the rotors
+    produce according to the nominal model pass identical low-pass filters, and their difference is
+    the residual of eq.~\eqref{eq:model-ares}. The same definition holds for every strategy; its
+    vertical component is what the learned model predicts, and the two are compared on flights in
+    which the prediction does not drive the controller.}
+  \label{fig:model-residual}
+\end{figure}

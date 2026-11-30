@@ -56,8 +56,8 @@ corrected by a learned network (Strategy~4c).
 \begin{table}[t]
   \centering
   \caption{The strategies. Switches A and B add the measured residual force and moment, switch C
-    the learned residual force; NN denotes the learned residual, FBL feedback linearisation, and the
-    physical model the reduced-order downwash model of Section~\ref{sec:ctrl-s4}. ``Knows'' refers to the residual: whether the controller has a
+    the learned residual force; NN denotes the learned residual, FBL feedback linearisation, and model the
+    physical reduced-order downwash model of Section~\ref{sec:ctrl-s4}. ``Knows'' refers to the residual: whether the controller has a
     measurement of it, a prediction of it, both, or neither. ``Enters at'' is the quantity the
     residual is subtracted from, and ``Rotor speed'' says whether the strategy needs rotor-speed
     sensing at run time.}
@@ -72,8 +72,8 @@ corrected by a learned network (Strategy~4c).
     2 & Geometric + NN               & predicted           & C       & no\textsuperscript{a}   & yes \\
     3 & INDI + NN                    & measured, predicted & A, B, C & yes                     & yes \\
     4a & FBL                        & nothing             & ---     & no                      & yes\textsuperscript{b} \\
-    4b & FBL + physical model       & predicted           & ---     & no                      & yes\textsuperscript{b} \\
-    4c & FBL + physical model + NN  & predicted           & ---     & no\textsuperscript{a}   & yes\textsuperscript{b} \\
+    4b & FBL + model                & predicted           & ---     & no                      & yes\textsuperscript{b} \\
+    4c & FBL + model + NN           & predicted           & ---     & no\textsuperscript{a}   & yes\textsuperscript{b} \\
     % CHANGED (round 5): three rows for Strategy 4.
     \bottomrule
   \end{tabular}
@@ -113,6 +113,9 @@ method it follows, with the deviations from that method listed.
 % CHANGED (round 2): one controller for Strategies 0-3.
 Strategies~0--3 share one position loop and one attitude loop. The switches add terms to them; they
 do not replace either loop. The equations are stated once in this section.
+Figure~\ref{fig:ctrl-common} shows the structure.
+% NEW (round 6): Figure fig:ctrl-common.
+\input{fig_controller}
 
 \subsection{Position loop}
 
@@ -418,7 +421,8 @@ enters the correction a second time; the vertical position integral and the atti
 the common controller have no counterpart in their law; there is no payload term; and the rotor
 speeds are those that the electronic speed controllers report (DShot telemetry), with one thrust
 constant for all rotors.
-% CHANGED (round 5): DShot rpm since 2026-11-21 (see the Ch3 comment at sec:model-measure). From Tal and
+% CHANGED (round 5): DShot rpm since 2026-11-21 (see the Ch3 comment at sec:model-measure).
+From Tal and
 Karaman: the rotor speeds are not measured by encoders on the motors~\cite{tal2018indi}, and Tal and
 Karaman note that the incremental structure removes the need for integral action in their
 design~\cite{tal2018indi}, whereas here the integrals of the common controller remain. No claim is
@@ -527,7 +531,8 @@ therefore not a second estimate of the disturbance, which the measurement has al
 an offset of its acceleration reference by $-\hat a_{\mathrm{res}}$. In a quasi-static stack the
 position loop answers that offset with a position error, and the vertical integral reduces it over
 time; within a flight part of it can remain.
-% CHANGED (round 5): "removes it at steady state" softened. Where the two estimates differ in time --- the measurement is delayed by its filters,
+% CHANGED (round 5): "removes it at steady state" softened.
+Where the two estimates differ in time --- the measurement is delayed by its filters,
 the prediction acts on the relative state as soon as it changes --- the prediction leads the
 measurement, and that is where Strategy~3 can differ from Strategy~1. These are modelling
 statements derived from \eqref{eq:model-ares} and \eqref{eq:ctrl-ades}, not results.
@@ -574,7 +579,8 @@ network that corrects that model from the horizontal and the vertical distance. 
 all three axes.
 % CHANGED (round 5): variants 4a/4b/4c (Hsieh et al. Sec. 5.2: Nominal-, ROM-, Learned-FBL); ROM
 %   source Hsieh et al. Sec. 4 ("adapted from the pairwise downwash model in Chee et al. (2024)",
-%   airflow velocity after Bauersfeld et al. 2024). A residual torque is computed and recorded but not applied,
+%   airflow velocity after Bauersfeld et al. 2024).
+A residual torque is computed and recorded but not applied,
 since the rate controller handles the torques. The law runs on the vehicle at \SI{500}{\hertz}.
 Apart from the parameters of this vehicle --- gains, mass, inertia, drag coefficient and network
 weights --- the ported code computes the same outputs as the authors' code for the same inputs.

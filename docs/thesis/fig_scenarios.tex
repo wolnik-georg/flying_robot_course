@@ -1,0 +1,61 @@
+% Figure: schematic of the two-vehicle scenarios A1-A8 (Table tab:setup-scenarios). NEW (round 6,
+% 2026-11-30). Geometry and motions from crazyswarm2 .../formations/scenarios.py (A1-A8 builders,
+% default parameters); not to scale. No result.
+\begin{figure}[t]
+  \centering
+  \begin{tikzpicture}[font=\scriptsize, >=Stealth, scale=0.95,
+      top/.style={draw, fill=gray!60, minimum width=7mm, minimum height=1.6mm, inner sep=0pt},
+      bot/.style={draw, fill=white, minimum width=7mm, minimum height=1.6mm, inner sep=0pt},
+      wash/.style={fill=gray!12, draw=none},
+      mv/.style={->, thick}]
+    \foreach \i/\name/\x/\y in {1/A1 hover stack/0/0, 2/A2 stack tracking/4/0, 3/A3 static top/8/0,
+                                4/A4 offset stack/12/0, 5/A5 reverse circles/0/-3.6,
+                                6/A6 extreme stack/4/-3.6, 7/A7 dynamic merge/8/-3.6, 8/A8 vertical swap/12/-3.6}{
+      \draw[gray!60] (\x-1.6,\y-1.1) rectangle (\x+1.6,\y+1.9);
+      \node[anchor=north west, font=\scriptsize\bfseries] at (\x-1.6,\y+1.9) {\name};
+    }
+    % A1
+    \fill[wash] (-0.35,1.0) -- (0.35,1.0) -- (0.45,-0.6) -- (-0.45,-0.6) -- cycle;
+    \node[top] at (0,1.0) {}; \node[bot] at (0,-0.2) {};
+    \draw[<->] (0.6,1.0) -- node[right]{$\Delta z$} (0.6,-0.2);
+    \node at (0,-0.85) {both hold};
+    % A2
+    \node[top] at (4,1.0) {}; \node[bot] at (4,-0.2) {};
+    \draw[mv] (4.5,1.0) -- (5.2,1.0); \draw[mv] (4.5,-0.2) -- (5.2,-0.2);
+    \node at (4,-0.85) {same path};
+    % A3
+    \fill[wash] (7.65,1.0) -- (8.35,1.0) -- (8.45,-0.6) -- (7.55,-0.6) -- cycle;
+    \node[top] at (8,1.0) {}; \node[bot] at (7.0,-0.2) {};
+    \draw[mv, <->] (6.6,-0.45) -- (9.4,-0.45);
+    \node at (8,-0.85) {lower sweeps through};
+    % A4
+    \fill[wash] (11.65,1.0) -- (12.35,1.0) -- (12.45,-0.6) -- (11.55,-0.6) -- cycle;
+    \node[top] at (12,1.0) {}; \node[bot] at (12.45,-0.2) {};
+    \draw[<->] (12,-0.45) -- node[below]{offset} (12.45,-0.45);
+    \node at (12,-0.95) {lower: figure of eight};
+    % A5 (top view)
+    \draw (0,-3.2) circle (0.75);
+    \draw[mv] (0.75,-3.2) arc (0:60:0.75); \node at (1.2,-2.7) {lower};
+    \draw[mv, dashed] (0.75,-3.2) arc (0:-60:0.75); \node at (1.2,-3.75) {upper};
+    \node at (0,-4.45) {top view};
+    % A6
+    \node[top] at (4,-3.0) {}; \node[bot] at (4,-3.35) {};
+    \draw[mv, <->] (2.7,-3.65) -- (5.3,-3.65);
+    \node at (4,-4.45) {smallest $\Delta z$ (gated)};
+    % A7
+    \node[top] at (7.1,-2.2) {}; \node[bot] at (7.1,-3.7) {};
+    \node[top, opacity=0.5] at (8.9,-3.45) {}; \node[bot, opacity=0.5] at (8.9,-3.7) {};
+    \draw[mv] (7.5,-2.3) -- (8.6,-3.3); \draw[mv] (7.5,-3.7) -- (8.5,-3.7);
+    \node at (8,-4.45) {$\Delta z$ shrinks in motion};
+    % A8
+    \node[top] at (11.0,-2.2) {}; \node[bot] at (13.0,-3.3) {};
+    \draw[mv] (11.4,-2.2) -- (12.6,-2.2); \draw[mv] (12.6,-3.3) -- (11.4,-3.3);
+    \draw[dashed, gray] (12,-2.0) -- (12,-3.5);
+    \node at (12,-4.45) {stacked at the crossing};
+  \end{tikzpicture}
+  \caption{The two-vehicle scenarios of Table~\ref{tab:setup-scenarios}, schematic and not to scale.
+    Side views except A5, which is seen from above; grey vehicle above, white vehicle below; the
+    shaded column marks the downwash of a hovering upper vehicle. Default separations, offsets and
+    speeds are given in the table.}
+  \label{fig:setup-scenarios}
+\end{figure}

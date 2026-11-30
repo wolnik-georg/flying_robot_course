@@ -1,0 +1,43 @@
+% Figure: the common controller (Strategies 0-3) with switches A, B, C. Included by ch4 (sec:ctrl-common).
+% NEW (round 6, 2026-11-30). Content from ch4 eqs. ctrl-ad, ctrl-ades, ctrl-tau-geo, ctrl-s1-torque and
+% Sec. ctrl-runtime / ctrl-s2 (rates). No result.
+\begin{figure}[t]
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[font=\small, >=Stealth,
+      box/.style={draw, rounded corners=2pt, align=center, minimum height=10mm, inner sep=3pt},
+      est/.style={box, fill=gray!10},
+      sum/.style={draw, circle, inner sep=0pt, minimum size=5mm},
+      sw/.style={draw, fill=white, inner sep=1.5pt, font=\scriptsize\bfseries}]
+    \node[box] (ref) at (0,0) {trajectory\\$p_{\mathrm{des}}, v_{\mathrm{des}}, a_{\mathrm{ff}}$\\jerk, snap, $\psi_{\mathrm{des}}$};
+    \node[box] (pos) at (3.3,0) {position loop\\eq.~\eqref{eq:ctrl-ad}};
+    \node[sum] (sc) at (5.5,0) {};
+    \node[sum] (sa) at (7.3,0) {};
+    \node[box] (alloc) at (9.9,0) {thrust $f$ and\\desired attitude $R_{\mathrm{des}}$};
+    \node[box] (att) at (13.1,0) {attitude loop\\eq.~\eqref{eq:ctrl-tau-geo}};
+    \node[sum] (sb) at (15.2,0) {};
+    \node[box] (veh) at (17.3,0) {motors and\\vehicle};
+    \draw[->] (ref) -- (pos);
+    \draw[->] (pos) -- node[above]{$a_d$} (sc);
+    \draw[->] (sc) -- (sa);
+    \draw[->] (sa) -- node[above]{$a_{\mathrm{cmd}}$} (alloc);
+    \draw[->] (alloc) -- (att);
+    \draw[->] (att) -- node[above]{$\tau_{\mathrm{geo}}$} (sb);
+    \draw[->] (sb) -- node[above]{$f,\tau$} (veh);
+    \draw[->] (ref.north) |- ++(0,0.7) -| node[pos=0.25, above]{$\omega_{\mathrm{des}}, \dot\omega_{\mathrm{des}}$ from jerk and snap (flatness)} (att.north);
+    % learned residual
+    \node[est] (nn) at (3.0,-3.0) {learned residual (Sec.~\ref{sec:model-deepsets})\\neighbour states over the radio,\\evaluated at \SI{100}{\hertz}};
+    \draw[->] (nn.east) -| node[sw, pos=0.75]{C} node[pos=0.97, left]{$-\hat a_{\mathrm{res}}$} (sc.south);
+    % measured residual
+    \node[est] (meas) at (11.8,-3.0) {measured residual (Sec.~\ref{sec:model-measure})\\accelerometer, gyro and rotor speeds,\\identical \SI{30}{\hertz} filters, \SI{500}{\hertz}};
+    \draw[->] (veh.south) |- (meas.east);
+    \draw[->] (meas.west) -| node[sw, pos=0.75]{A} node[pos=0.97, left]{$-a_{\mathrm{res},f}$} (sa.south);
+    \draw[->] ([xshift=15mm]meas.north) |- ++(0,0.9) -| node[sw, pos=0.8]{B} node[pos=0.45, above]{$\tau_{\mathrm{cur},f}-J\alpha_f$} (sb.south);
+  \end{tikzpicture}}
+  \caption{The common controller of Strategies~0--3. The position loop forms the desired acceleration
+    $a_d$; switch~A subtracts the measured residual force and switch~C the learned prediction, both
+    in the commanded acceleration $a_{\mathrm{cmd}}$; switch~B adds the measured-moment correction to
+    the geometric torque. Strategy~0 has no switch set, Strategy~1 A and B, Strategy~2 C, and
+    Strategy~3 A, B and C. The prediction is computed and recorded whether switch~C is set or not.}
+  \label{fig:ctrl-common}
+\end{figure}

@@ -120,7 +120,11 @@ tape-measured. Measure them and update this section.}
 
 % CHANGED (P5-13): the table is referenced, and parameters are given.
 Sixteen scenarios, fixed before any data collection and not modified afterwards, are listed in
-Table~\ref{tab:setup-scenarios} with their default parameters. Freezing them is
+Table~\ref{tab:setup-scenarios} with their default parameters; the two-vehicle
+scenarios are sketched in Figure~\ref{fig:setup-scenarios}.
+% NEW (round 6): Figure fig:setup-scenarios.
+\input{fig_scenarios}
+ Freezing them is
 what allows every strategy to meet identical excitation; a library that evolved during the campaign
 would make later strategies incomparable with earlier ones.
 
@@ -347,7 +351,10 @@ the gains are then tuned in the refitted simulator. One round consists of four s
         and only then on the vehicle, where it becomes the first step of the next round.
 \end{enumerate}
 The first round starts from the default gains of Table~\ref{tab:ctrl-params}. Over the rounds, the
-gain set with the lowest cost on the real flights is kept.
+gain set with the lowest cost on the real flights is kept. Figure~\ref{fig:setup-tuning} summarises
+one round.
+% NEW (round 6): Figure fig:setup-tuning.
+\input{fig_tuning}
 
 \paragraph{The cost.} The tracking cost is the squared position error plus the attitude error
 function $\Psi$ of Chapter~\ref{ch:related} between the attitude flown and the desired attitude,
