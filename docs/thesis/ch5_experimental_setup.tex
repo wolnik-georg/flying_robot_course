@@ -588,8 +588,13 @@ scenario definition. For the swap scenarios (A8, B3) an event window
 $W_c = [t_c - \Delta, t_c + \Delta]$ is centred on each crossing time $t_c$, defined as the instant
 of minimum \emph{commanded} horizontal distance between the two vehicles concerned; because it is
 taken from the commanded trajectory, it does not depend on how a controller responded.
-\todo{Confirm before the campaign: the source of $p_i$ (onboard estimate or motion-capture pose,
-both recorded), the window boundaries per scenario, and the half-width $\Delta$ of the event window.}
+\todo{Proposal for protocol v1.0: $p_i$ is the onboard position estimate, with the motion-capture
+pose (also recorded) as a cross-check; $W$ starts \SI{2}{\second} after the scenario part begins and
+ends with it; $\Delta = \SI{0.75}{\second}$, the window used in the analysis of the earlier flights.
+To be confirmed.}
+% CHANGED (round 7): proposal only. Sources: the 2 s scoring offset of the tuning definition
+%   (simulator/docs/MODEL.md, flight plan) and the +-0.75 s crossing window of docs/tree_comparison_2026-10-19.md
+%   Sec. 2 (an analysis convention, no result taken from it).
 For a quantity $q$ sampled at instants $t_k \in W$, $\operatorname{RMS}_W(q) =
 \big(\tfrac{1}{\lvert W\rvert}\sum_{k} \lVert q(t_k)\rVert^2\big)^{1/2}$.
 
@@ -647,6 +652,9 @@ at its limit.
 % CHANGED (closing pass, diff audit): the effort definition is a proposal, so it is put under a todo.
 % DECISION D-09: whether the training-data quantity is measured by a data-size sweep (as RQ4 implies)
 %   and which hypotheses are stated with their falsifiers; see author_decisions.md.
+% NOTE (round 7): the proposed expected outcomes (Sec. setup-stats) treat RQ4 as reported quantities; the
+%   phrase "quantity of training data required to reach a given prediction accuracy" above implies a
+%   data-size sweep. Keep one of the two when D-09 is decided.
 
 % NEW (P5-12): how repetitions are aggregated.
 \subsection{Statistical treatment}
@@ -659,9 +667,43 @@ A difference between strategies is judged against the measurement floor in two s
 (Section~\ref{sec:setup-null}): for the first phase, provisionally against the repeat-to-repeat
 variation within a cell, between flights of the same strategy, scenario and setting; and finally,
 once the second phase has flown the null scenarios, against their floor.
-\todo{Fix before the campaign: the summary statistic per cell, the paired test or interval method,
-the effect-size measure, and the rule by which a difference is compared with the provisional floor
-and with the measurement floor of the null scenarios.}
+\paragraph{Proposed analysis plan.} The following plan is a proposal for protocol~v1.0 and is
+stated here so that it is fixed before any comparison flight. Each metric is summarised per cell by
+its median and interquartile range over the flights, because with few repetitions and occasional
+outliers the mean and the standard deviation can mislead~\cite{stenger2026bo}. A strategy is compared
+with Strategy~0 on pairs of flights from the same session and setting, and the paired differences
+are tested with the Wilcoxon signed-rank test; when more than two strategies are compared on the same
+cells, a Friedman test comes first and the pairwise tests are corrected for multiple comparisons by
+Holm's procedure, the sequence Stenger et al.\ suggest for benchmarks~\cite{stenger2026bo}. The effect
+size is the median paired difference, reported absolute and relative to the median of Strategy~0. A
+difference counts as detected only if the corrected test rejects at the five per cent level and the
+median difference exceeds the provisional floor, the interquartile range of the repeat-to-repeat
+variation of Strategy~0 in the same cell; it is read again against the floor of the null scenarios
+after the second phase. One consequence for the number of flights: with $n$ pairs, the exact
+two-sided signed-rank test cannot reach a $p$-value below $2/2^{n}$, which is $0.0625$ for five pairs
+and $0.031$ for six, so a cell needs at least six paired flights, or cells must be pooled across
+settings, for a difference to be detectable at all at that level.
+\todo{Protocol v1.0: confirm or replace this plan (supervisor), in particular the number of paired
+flights per cell and the pooling rule.}
+% NEW (round 7): proposal. Sources: Stenger et al. Sec. 8.4 (median/IQR, Wilcoxon signed-rank, Friedman,
+%   Holm); minimum exact two-sided p = 2/2^n checked with scipy.stats.wilcoxon (n = 5: 0.0625, n = 6: 0.03125).
+
+\paragraph{Expected outcomes (proposal).} Each research question is paired with an expected outcome and
+the observation that would refute it. They are stated before the data and are not results.
+\begin{description}
+  \item[RQ1] The compensating strategies reduce the mean separation error relative to Strategy~0 in the
+    stacked scenarios. Refuted if no strategy differs from Strategy~0 by the rule above.
+  \item[RQ2] The advantage of predictive over reactive compensation is larger in the transient
+    scenarios (A8, B3) than in the quasi-static ones (A1, A2). Refuted if their ordering does not
+    depend on the scenario class.
+  \item[RQ3] The prediction error on three-vehicle scenarios exceeds that on the paired two-vehicle
+    scenarios. Refuted if no transfer penalty is detected.
+  \item[RQ4] Answered by reported quantities rather than a test: the sensing each strategy needs, its
+    onboard computation, the training flights its model used, and its tuning budget.
+\end{description}
+\todo{Protocol v1.0: confirm or replace each expected outcome (decision D-09).}
+% NEW (round 7): text of docs/thesis_revision/author_decisions.md D-09 option (a), RQ4 as reported
+%   quantities (option a2 not taken).
 % CHANGED (closing pass, diff audit): the earlier sentence stated a decision rule ("smaller than the
 %   spread on C1-C3 is indistinguishable") that no source or protocol document fixes; it is now part
 %   of the todo, and pairing is "can be made", not a rule.
