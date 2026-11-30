@@ -471,14 +471,11 @@ of the time inside the network's input gate. Every such flight passes the same s
 scenarios of the library. The labels are the vertical component of the measured residual
 \eqref{eq:model-ares}, computed after the flight from the recorded channels with the same filters as
 switch~A, since under Strategy~0 the controller does not compute it.
-% CONFIRM-AFTER-LAB (b): the number of training flights and every figure about the retrained model
-%   (data volume, training result) are stated only after the training flights; the plan
-%   (docs/plan_ns2_retrain_data_2026-10-14.md: 66 flights) is not a result and is not quoted.
+% CHANGED (round 6): CONFIRM-AFTER-LAB (b) closed; the flight count (73) is stated in Ch5 Sec. setup-collect.
 % CHANGED: code/plan, crazyswarm2 scenarios.py R1 (offline-planned random waypoints, seeded,
 %   safety.check, dz_min 0.25, stack bias); tools/residual/omar_labels.py (offline label with the
 %   controller's filter chain).
-% VERIFY: which rotor-speed source the offline labels use (optical sensor, as switch A, or the motor
-%   controllers' telemetry) is open (round2_open_items.md).
+% CHANGED (round 6): V11 closed: optical deck rotor speeds (see the Ch3 comment at sec:model-measure).
 
 \paragraph{Reference.} Predicting the interaction from relative states with a
 permutation-invariant network and applying it as feedforward follows the Neural-Swarm

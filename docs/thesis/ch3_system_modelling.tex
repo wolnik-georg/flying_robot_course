@@ -178,7 +178,9 @@ than an order of magnitude, which is why model error must be bounded separately
 When the measured residual is used (switch~A, Chapter~\ref{ch:control}), the controller evaluates
 \eqref{eq:model-ares} at its own rate of \SI{500}{\hertz}. When it is not used, the controller does
 not compute it, and the same quantity is computed after the flight from the recorded accelerometer
-signal, attitude and rotor speeds, with the same constants and the same filters. The definition is
+signal, attitude and rotor speeds, with the same constants and the same filters. For the training
+flights of the learned model, the rotor speeds are those of an optical rotor-speed sensor on each
+vehicle, which was the source the controller itself read at the time those flights were flown. The definition is
 therefore one for all strategies. This matters twice. The training data of the learned model are
 flown under the \emph{uncompensated} controller, so their labels must exist when no INDI term is
 active; and comparing a predicted residual to a measured one on the same flight requires both
@@ -186,8 +188,9 @@ quantities for every flight. That is how a learned model is evaluated.
 % CHANGED: code, controller_omar_indi.c L231-262 (residual filters updated only when indi & 1);
 %   tools/residual/omar_labels.py (offline reconstruction with the controller's filter chain);
 %   tools/usd_study_config.txt (500 Hz; rpm.m1..m4, acc.x/y/z, quaternion recorded).
-% VERIFY: rotor-speed source of the offline labels (optical sensor as in the controller, or motor
-%   telemetry) is open (round2_open_items.md).
+% CHANGED (round 6): V11 closed. The offline labels of the training flights use the optical deck's rotor
+%   speeds (flying_drone_stack/tools/residual/omar_labels.py, rpm_source default "deck"; weights registry
+%   entry ns2_v2: "tree definition (omar_labels.py)"); the controller read the same deck at the time.
 
 \subsection{What this measurement requires, and how it fails}
 \label{sec:model-measure-fail}
