@@ -36,7 +36,7 @@ one below.
 The force is not large in absolute terms: for two Crazyflies hovering \SI{30}{\centi\metre} apart
 vertically it amounts to about \SI{9}{\gram} of thrust, well within their thrust
 capability~\cite{shi2020neuralswarm}. The difficulty lies in its structure, described below. The usual remedy is to stay far enough apart that the interaction can be ignored. For a
-Crazyflie~2.0 (about \SI{9}{\centi\metre} rotor-to-rotor, vendor data sheet) that conservative planning gap has been taken
+Crazyflie~2.0 (about \SI{9}{\centi\metre} rotor-to-rotor~\cite{shi2020neuralswarm}) that conservative planning gap has been taken
 as about \SI{60}{\centi\metre}; Shi et al.~\cite{shi2020neuralswarm} cite that figure from earlier
 planning work as one such example.
 
@@ -94,7 +94,7 @@ but not make that output correct.
 
 The two sources are complementary. Measurement is late but not tied to a training set. Prediction
 can act earlier but only where it was trained. Combining them is the obvious next construction. It
-has been built with INDI on a single vehicle. There the authors describe the extra gain over the reactive
+has been built with incremental nonlinear dynamic inversion (INDI) on a single vehicle. There the authors describe the extra gain over the reactive
 method as small without a payload, and as leaving performance similar to the reactive method when a
 payload is attached~\cite{cobobriesewitz2026lindi}. On a team of three it has been built inside an
 off-board model predictive controller, combining an online estimate with a learned downwash model,

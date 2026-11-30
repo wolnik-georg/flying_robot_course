@@ -275,7 +275,7 @@ permutation-invariant deep neural network that learns multi-vehicle interaction,
 learned model as a feed-forward term in a decentralised nonlinear tracking position controller;
 the design leaves the attitude controller open, and the experiments use the nonlinear attitude
 tracking controller of Lee et al. The learned
-force itself is the vertical component \(f_{a,z}\), evaluated onboard the STM32. Training
+force itself is the vertical component \(f_{a,z}\), evaluated onboard on the vehicle's STM32 microcontroller. Training
 separate networks on data from two, three and four vehicles respectively, they report worst-case
 height error reduced by a factor of two or better, and up to four times smaller in the most
 favourable case. In a two-vehicle swapping task the baseline reaches \SI{9.4}{\centi\metre};
@@ -691,8 +691,8 @@ that the field lacks the methodology. It is that the specific families defined b
 obtain information about the interaction force}, measure it, predict it, or both, have not been placed under common conditions as switch settings of one onboard controller; the closest study places the three information sources under common conditions inside one off-board model predictive controller~\cite{hsieh2025onlineadaptation}.
 
 Such an experiment has requirements that follow directly from the failure modes above: a single
-airframe; identical trajectories and formations across all methods; gains tuned by one procedure for every compared controller and frozen before data
-collection, so that a difference cannot be a tuning artefact; a single definition
+airframe; identical trajectories and formations across all methods; gains tuned by one procedure for every compared controller and frozen before the comparison
+flights, so that a difference cannot be a tuning artefact; a single definition
 of the residual, measured identically for every controller
 including those that do not use it; and a null condition in which no interaction is present, to
 establish the measurement floor and so distinguish a real effect from noise. Chapter~\ref{ch:setup}

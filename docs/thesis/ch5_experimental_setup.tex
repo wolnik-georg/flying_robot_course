@@ -150,7 +150,7 @@ the scenario definition, which the analysis uses to define its windows
     & Scenario & $n$ & Default parameters & Purpose \\
     \midrule
     \multicolumn{5}{@{}l}{\emph{Two vehicles}}\\
-    A1 & Vertical stack, hover      & 2 & $\Delta z = \SI{0.50}{\metre}$, \SI{12}{\second} hold & Baseline. Nothing moves, so any relative displacement is interaction rather than tracking error \\
+    A1 & Vertical stack, hover      & 2 & $\Delta z = \SI{0.50}{\metre}$, \SI{12}{\second} hold & Baseline. Nothing moves, so a relative displacement reflects the interaction and the vehicle's own model error, not the tracking of a moving reference \\
     A2 & Vertical stack, tracking   & 2 & $\Delta z = \SI{0.30}{\metre}$, circle, \SI{0.4}{\metre\per\second} & Constant separation while both vehicles move \\
     A3 & Static top                 & 2 & $\Delta z = \SI{0.30}{\metre}$, \SI{0.4}{\metre\per\second}, 4 passes & Fixed wash source, lower vehicle sweeps through: captures the transition, not only the level \\
     A4 & Offset stack               & 2 & $\Delta z = \SI{0.60}{\metre}$, offset \SI{0.10}{\metre}, lemniscate & Partial overlap; asymmetric and hardest to model \\
@@ -311,7 +311,9 @@ onboard position trace is aligned against that vehicle's own commanded trajector
 from the scenario definition and differs between vehicles, and the quality of the fit is reported.
 Where radio logs of the same flight exist, which share a common clock, cross-correlating each
 onboard trace against its radio trace additionally gives the offset and the drift as a
-cross-check. The expected alignment is a few milliseconds, set by the broadcast jitter and the logging period; the measured value is reported for every two-vehicle session.
+cross-check. Because the fit uses the vehicle's own commanded trajectory, a tracking error of that
+vehicle enters the alignment as well; the radio cross-check does not depend on it. The expected
+alignment is a few milliseconds, set by the broadcast jitter and the logging period; the measured value is reported for every two-vehicle session.
 
 % -------------------------------------------------------------------------------------
 % NEW (round 5, 2026-11-30): gain tuning by DiffCoTune, replacing the round-4 section (simulation-only
@@ -765,7 +767,8 @@ No result in the two-robot results chapter or~the multi-robot results chapter re
     Session effects & Strategy blocks within a session, order rotated between sessions; baseline flights at start and end; repeated conditions & --- \\
     Silent loss of the residual & Rotor speeds and $a_{\mathrm{res}} \neq 0$ checked at the start of every session & A rotor reading lost during a flight \\
     Radio vs onboard clock & Dataset recorded onboard at \SI{500}{\hertz}; analysis uses the merged onboard logs and the commanded setpoint recorded onboard & Residual-time alignment across vehicles depends on merge quality; the merge refuses an alignment whose position fit to the vehicle's own commanded trajectory exceeds \SI{15}{\centi\metre} RMS, unless overridden explicitly \\
-    Mocap identity / marker swap & Pre-takeoff check of the onboard estimate against motion capture; role verification from merge & Residual risk if a session bypasses the gate \\
+    Mocap identity / marker swap & Pre-takeoff check of the onboard estimate against motion capture; check, when the logs are merged, that each log belongs to the vehicle in the expected position & Residual risk if a session bypasses the gate \\
+    Vehicle fixed to its position & The same lower vehicle flies every strategy within a campaign, so its own model error affects all strategies alike & Effects specific to that vehicle cannot be separated from the interaction by the design \\
     Simulation-to-hardware gap & No claim rests on simulation & --- \\
     Single airframe & --- & \textbf{Not mitigated.} Generalisation beyond this platform is discussed, not demonstrated \\
     \bottomrule

@@ -1,5 +1,5 @@
 % Appendix: list of symbols. NEW (round 6, 2026-11-30). Every symbol as defined in Ch2-Ch5.
-\chapter{List of symbols}
+\chapter{List of symbols and abbreviations}
 \label{app:symbols}
 
 \begin{table}[h]
@@ -36,6 +36,36 @@
     $\theta$, $\beta$ & -- & tuned gains and fitted simulator parameters (Sec.~\ref{sec:setup-tuning}) \\
     $\Delta z$ & \si{\metre} & vertical separation of two vehicles \\
     $e_{\mathrm{sep}}$, $\epsilon_{\mathrm{pred}}$ & \si{\metre}, \si{\metre\per\second\squared} & separation error and prediction error (Sec.~\ref{sec:setup-metrics}) \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+% NEW (round 7): abbreviations (review S-038).
+\begin{table}[h]
+  \centering
+  \small
+  \begin{tabular}{@{}lp{0.72\linewidth}@{}}
+    \toprule
+    Abbreviation & Meaning \\
+    \midrule
+    CFD & computational fluid dynamics \\
+    DShot & digital protocol between flight controller and motor controllers; carries rotor-speed telemetry \\
+    EKF & extended Kalman filter (the onboard state estimator) \\
+    ESC & electronic speed controller (motor controller) \\
+    FBL & feedback linearisation \\
+    IMU & inertial measurement unit (accelerometer and gyro) \\
+    INDI & incremental nonlinear dynamic inversion \\
+    IQR & interquartile range \\
+    KNODE & knowledge-based neural ordinary differential equation \\
+    LQR & linear-quadratic regulator \\
+    mocap & motion capture \\
+    MPC, NMPC & model predictive control, nonlinear model predictive control \\
+    NN & neural network (the learned residual) \\
+    PIV & particle image velocimetry \\
+    RMS, RMSE & root mean square, root-mean-square error \\
+    ROM & reduced-order model \\
+    SE(3), SO(3) & special Euclidean group, special orthogonal group \\
+    uSD & micro SD card \\
     \bottomrule
   \end{tabular}
 \end{table}
