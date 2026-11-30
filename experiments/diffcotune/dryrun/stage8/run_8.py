@@ -3,7 +3,7 @@
 flight seeds 100 + 10 l + i (i = index in loop_lib.TUNING: A1, A8, CIRCLE, FIG8, A4 cell 1), evaluation seeds 2000-2004 for theta_0 and theta_best. Controller from DIFFCOTUNE_CONTROLLER, gradient mode from DIFFCOTUNE_GRAD_MODE.
   python3 run_8.py --tag <t> [--stop-after N]   (N rounds flown, for the learning-rate probes)  -> results/loop_<C>_<tag>.json, eval_<C>_<tag>.json
 Halts (and says so) when a round takes more than 45 min or the estimate for 6 rounds exceeds 4 h."""
-import argparse, sys, time
+import argparse, os, sys, time
 from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent
@@ -19,8 +19,9 @@ if __name__ == '__main__':
     try:
         def save(r):
             L.jdump(r, RES / ('loop_%s_%s.json' % (C, a.tag)))
-            if r['rounds'][-1]['seconds_round'] > 45 * 60: halt['why'] = 'a round took more than 45 min'
-            if len(r['rounds']) == 2 and np.mean([x['seconds_round'] for x in r['rounds']]) * M['n_rounds'] > 4 * 3600: halt['why'] = 'estimate for %d rounds above 4 h' % M['n_rounds']
+            # F2k: both time guards (45 min per round, 4 h estimate) are off only with DIFFCOTUNE_NO_TIME_GUARDS=1 (regression runs, set in the chain script); default unchanged
+            if os.environ.get('DIFFCOTUNE_NO_TIME_GUARDS') != '1' and r['rounds'][-1]['seconds_round'] > 45 * 60: halt['why'] = 'a round took more than 45 min'
+            if os.environ.get('DIFFCOTUNE_NO_TIME_GUARDS') != '1' and len(r['rounds']) == 2 and np.mean([x['seconds_round'] for x in r['rounds']]) * M['n_rounds'] > 4 * 3600: halt['why'] = 'estimate for %d rounds above 4 h' % M['n_rounds']
             if a.stop_after and len(r['rounds']) >= a.stop_after: halt['why'] = 'stopped after %d rounds (probe)' % a.stop_after
         rec = L.run_loop(pool, plant, 'cotune', M['lr'], n_rounds=M['n_rounds'], log=say, stop=False, best=M['best'], paper_stop=M['paper_stop'], skip_last_fit=True, on_round=save, stop_after=lambda r: halt['why'] is not None,
                          noise_seeds_of=(lambda l: (6000 + 2 * l, 6001 + 2 * l)) if M['noise'] else None, gain_limit=M['gain_limit'], seed_base=100)

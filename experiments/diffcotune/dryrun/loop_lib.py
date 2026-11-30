@@ -457,6 +457,29 @@ def fd_check(pool, kind, x, idx, traces, h=1e-6, which=(1, 3)):
     return out
 
 
+RESUME_STATE = os.environ.get('DIFFCOTUNE_RESUME_STATE')          # Stage F2k: path of a per-round state file (default off = nothing changes). After every round the complete loop state is written; a restart with the same file continues bit-identically with the next round.
+
+
+def _x_sha(x):
+    import hashlib
+    return hashlib.sha256(np.ascontiguousarray(np.asarray(x, dtype=np.float64)).tobytes()).hexdigest()
+
+
+def _save_resume_state(path, rec, x, keep, prev_r3, rs_stop, nr, ext, l, fp):
+    st = dict(fingerprint=fp, l=l, x=np.asarray(x, dtype=np.float64).tolist(), x_sha=_x_sha(x), keep=keep, prev_r3=bool(prev_r3), rs_stop=bool(rs_stop), nr=nr, ext=ext, n_rounds_done=len(rec['rounds']), rec=rec)
+    tmp = str(path) + '.tmp'; jdump(st, tmp); os.replace(tmp, str(path))
+
+
+def _load_resume_state(path, fp):
+    st = json.load(open(path))
+    assert json.loads(json.dumps(st['fingerprint'], default=str)) == json.loads(json.dumps(fp, default=str)), 'resume state: settings differ from the run that wrote it: %s vs %s' % (st['fingerprint'], fp)
+    x = np.array(st['x'], dtype=np.float64)
+    assert _x_sha(x) == st['x_sha'], 'resume state: x does not match its checksum'
+    assert st['n_rounds_done'] == len(st['rec']['rounds']) == st['l'] + 1, 'resume state: round count does not match'
+    assert st['rec']['rounds'][-1]['round'] == st['l'], 'resume state: last round index does not match'
+    return st, x
+
+
 def run_loop(pool, plant, method, lr, n_rounds=6, extra_final_flight=False, checks_rounds=(), check_epochs=(0, 10, 30), log=print, stop=True, best=False, skip_last_fit=False, gain_limit=None, noise_seeds_of=None, on_round=None, seed_base=0, paper_stop=False, trace_fn=None, stop_after=None):
     """method: 'cotune' (fit beta then tune theta every round) or 'tune_only' (theta tuned in the unfitted model, beta0). Rounds l = 0 ... n_rounds-1
     fly theta_l; the update after the last round is only computed when `extra_final_flight` (pilot: its cost is the criterion) or, for the
@@ -466,6 +489,12 @@ def run_loop(pool, plant, method, lr, n_rounds=6, extra_final_flight=False, chec
     prev_r3 = False; rs_stop = False          # Stage 8e rule RS state
     nr = n_rounds; ext = 0          # Stage 8d2: nr = number of planned rounds; in strict mode up to EXT_MAX extension rounds (l = 6, 7) are added while no flown set is eligible
     l = -1
+    _fp = dict(ctrl=CTRL, variant=plant['variant'], method=method, lr=lr, n_rounds=n_rounds, extra_final_flight=extra_final_flight, strict=STRICT, restart_best=RESTART_BEST, guard=MODEL_CRASH_GUARD, fit_rule_a4=FIT_RULE_A4_MODE, rule_b=list(RULE_B_CELLS),
+               seed_base=seed_base, skip_last_fit=skip_last_fit, gain_limit=gain_limit, best=best, stop=stop, paper_stop=paper_stop)          # Stage F2k: what must be the same for a resume
+    if RESUME_STATE and os.path.exists(RESUME_STATE):          # Stage F2k: continue after the last finished round
+        _st, x = _load_resume_state(RESUME_STATE, _fp)
+        rec = _st['rec']; keep = _st['keep']; prev_r3 = _st['prev_r3']; rs_stop = _st['rs_stop']; nr = _st['nr']; ext = _st['ext']; l = _st['l']
+        log('F2k resume: state of round %d verified (settings equal, checksum of x, %d rounds), continuing with round %d' % (l, len(rec['rounds']), l + 1))
     while True:
         l += 1
         if l >= nr + (1 if extra_final_flight else 0): break          # same count as the old range(n_rounds + extra) when nr is not extended
@@ -540,6 +569,7 @@ def run_loop(pool, plant, method, lr, n_rounds=6, extra_final_flight=False, chec
             log('    tune: %d epochs, %s, Jn at the last epoch %.3f, at the best iterate %s (%.0f s)' % (rt['epochs'], rt['reason'], rt['log'][-1]['Jn'], _jn_best(rt), r['seconds_tune']))
         r['seconds_round'] = time.time() - t0
         rec['rounds'].append(r)
+        if RESUME_STATE: _save_resume_state(RESUME_STATE, rec, x, keep, prev_r3, rs_stop, nr, ext, l, _fp)          # Stage F2k
         if on_round:
             on_round(rec)          # Stage 3d: partial record saved after every round
         if rs_stop: break          # Stage 8e rule RS 1b
