@@ -718,8 +718,11 @@ describes the resulting design.
 
 A comparison of controllers is only as fair as the tuning of each. Section~\ref{sec:rw-eval} noted
 that baselines are rarely tuned for themselves; where tuning for fairness is explicit, in Gu et
-al.~\cite{gu2025comparative}, it is automatic, by Bayesian optimisation, so that no method depends
-on how much effort an expert spent on it. Manual tuning is, in the words of von Prittwitz et al., ``inefficient and
+al.~\cite{gu2025comparative}, it is automatic: the hyperparameters of the parametric estimators are
+set by Bayesian optimisation, so that no method depends on how much effort an expert spent on it,
+while the nominal controller is shared.
+% CHANGED (round 8): Gu et al. Sec. 5.1 / 5.5 ("To ensure a fair comparison, we employed BO to tune the
+%   hyperparameters of all parametric models"); the BO tunes estimators, not controller gains. Manual tuning is, in the words of von Prittwitz et al., ``inefficient and
 expert-dependent''~\cite{vonprittwitz2024diffquad}. Two routes to automatic tuning are relevant
 here. Gradient-based methods differentiate the tracking error with respect to the gains and need a
 differentiable model of the controller and the vehicle; black-box methods need only a cost per

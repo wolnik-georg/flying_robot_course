@@ -29,8 +29,8 @@ Plain restatement: they want a residual that is accurate enough for downwash, bu
 
 - Purpose: motivate residual learning vs NMPC cost; state the kinematic restriction.
 - Construction: residual depends "strictly on the joint positions and velocities of the quadrotor team" so augmented dynamics stay differentially flat.
-- Result: "on par with NMPC baselines … order of magnitude less computation." In §1.1.1 they also write "matches their tracking performance while using 7× less compute" on "an identical hardware setup."
-- Mix-up risk: 7× (intro) vs order of magnitude (abstract/conclusion) vs 20× (sim §5.1) are three different sentences.
+- Result: "on par with NMPC baselines … order of magnitude less computation." In §1.1.1 they also write "matches their tracking performance while using 20× less compute" on "an identical hardware setup." (Corrected 2026-11-30: earlier versions of this note said 7×; the held PDF says 20×.)
+- Mix-up risk: 20× "on an identical hardware setup" (intro §1.1.1) vs order of magnitude (abstract/conclusion) vs 20× reduction in solve time (sim §5.1, Table 4) are three different sentences; the only measured 20× is the simulation one.
 
 ### 1.1 Related Works
 
@@ -172,8 +172,8 @@ $$
 | Claim | Number | What it is a number OF | Where | Caveat |
 |---|---|---|---|---|
 | Average tracking-error cut vs nominal | 31% | "average tracking errors" vs "nominal baselines" | abstract only | Body never rebuilds 31%. Body: ROM-FBL vs Nominal-FBL "24% in RMSE and 30% in $z_{\max}$"; Learned-FBL vs ROM-FBL extra "29% … RMSE and 43% … $z_{\max}$"; Learned-SE(3) vs nominal RMSE "43.7%", ROM-SE(3) "34%". |
-| Compute vs NMPC | "order of magnitude" | computation / solve time | abstract, intro, §5 open, conclusion | Three different numbers in one file. |
-| Compute vs NMPC | 7× | "less compute" | §1.1.1 | Tied to "identical hardware setup." No 7× table. |
+| Compute vs NMPC | "order of magnitude" | computation / solve time | abstract, intro, §5 open, conclusion | Same claim in three wordings (order of magnitude, 20× in §1.1.1, 20× in §5.1). |
+| Compute vs NMPC | 20× | "less compute" | §1.1.1 | Tied to "identical hardware setup." No hardware timing table; the 20× figures are in the simulation Table 4. (Was wrongly "7×" before 2026-11-30.) |
 | Compute vs NMPC | 20× | "reduction in solve time" | §5.1 body | JIT PyTorch FBL vs Acados C + RTI, **simulation**. Table 4: 0.99 ms vs 27.6 ms (0.3 m); 1.3 ms vs 26.2 ms (0.5 m). |
 | Loop rate | 5 ms | "5ms loop rate" | abstract only | Not an onboard measurement. Laptop + 400 Hz radio. Sim FBL 100 Hz. Table 4 solve ~1 ms. |
 | Training time | "under 30 seconds" | training data duration | abstract | Sim 18 s. Hardware 28 s. |
@@ -233,13 +233,13 @@ $$
 - Trajectory length and duration of each run: not in this paper.
 - $\alpha$-$\beta$-$\gamma$ coefficients: not in this paper.
 - How the abstract 31% was averaged: not in this paper.
-- What "7× less compute" on the "identical hardware setup" measures: not in this paper.
+- What "20× less compute" on the "identical hardware setup" (§1.1.1) measures on hardware: not in this paper.
 - Whether residual inference ran at 400 Hz or slower inside the laptop loop: not in this paper.
 - NN hidden widths besides "2-layer … 4 neurons" (hw) and "one hidden layer of nine neurons" (sim): not in this paper.
 - Weight matrix $W_x$ on hardware: sim only (diag, last three entries 0.1).
 
 ## 11. 12-line abstract I can reread
 
-Hsieh et al. 2026 learn a downwash residual that is allowed to depend only on team positions and velocities, so two-quadrotor dynamics stay differentially flat. The residual is a Chee-style ROM plus a tiny NN on $(\Delta z,\Delta r)$. They plug it into cascaded FBL (and also into SE(3)) as feedforward. Training data: 18 s sim, 28 s hardware. Platform: two Crazyflie 2.1, 36 g, Vicon, Intel i5 laptop, 400 Hz radio. Hardware compensates residual force only; torque residual is left to onboard PID. Hardware tests are stacked 0.3 m and 0.4 m; a demo goes 1.1 m → 0.1 m through a 0.4 m window. Abstract 31% vs nominal is not rebuilt in the body. Body hardware cuts are 24%/30% then +29%/+43% on FBL, and 43.7% RMSE on Learned-SE(3) vs nominal. Learned-FBL is quoted as 5 cm RMSE and 10 cm $z_{\max}$, matching Chee's reported NMPC numbers. Solve-time 20× is simulation (≈1 ms vs ≈27 ms). Intro also says 7×. Not an STM32 result.
+Hsieh et al. 2026 learn a downwash residual that is allowed to depend only on team positions and velocities, so two-quadrotor dynamics stay differentially flat. The residual is a Chee-style ROM plus a tiny NN on $(\Delta z,\Delta r)$. They plug it into cascaded FBL (and also into SE(3)) as feedforward. Training data: 18 s sim, 28 s hardware. Platform: two Crazyflie 2.1, 36 g, Vicon, Intel i5 laptop, 400 Hz radio. Hardware compensates residual force only; torque residual is left to onboard PID. Hardware tests are stacked 0.3 m and 0.4 m; a demo goes 1.1 m → 0.1 m through a 0.4 m window. Abstract 31% vs nominal is not rebuilt in the body. Body hardware cuts are 24%/30% then +29%/+43% on FBL, and 43.7% RMSE on Learned-SE(3) vs nominal. Learned-FBL is quoted as 5 cm RMSE and 10 cm $z_{\max}$, matching Chee's reported NMPC numbers. Solve-time 20× is simulation (≈1 ms vs ≈27 ms). Intro §1.1.1 repeats 20× as if on hardware. Not an STM32 result.
 
 Source: attached PDF only. No other paper used.
