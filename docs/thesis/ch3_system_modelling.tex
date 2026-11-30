@@ -5,6 +5,7 @@
 %  DRAFT, 23 August 2026 (writing-track item W.6).
 %  REVISED 2026-10-14 (thesis-revision run, Phase 4). Markers: % NEW, % CHANGED, % DECISION,
 %  % VERIFY, % REMOVED. Plan rows P3-xx refer to docs/thesis_revision/stage3_revision_plan.md.
+%  REVISED 2026-11-30 (round 5): rotor speeds from the speed controllers (DShot); integral wording.
 %  REVISED 2026-10-15 (round 2: final study controller; D-01, D-02, D-04, D-06, D-11 resolved by the
 %  author). Code basis now: crazyflie-firmware controller_omar_indi.c, ns2_residual.c,
 %  platform_defaults_cf21bl.h; tools/residual (training, offline labels).
@@ -141,7 +142,12 @@ ground therefore reads $\tilde a_i = R_i^\top g e_3$, one $g$ upwards, although 
 accelerate. Rotating the reading into the world frame and subtracting $g e_3$ gives
 $a_{\mathrm{meas}} = R_i\tilde a_i - g e_3 = \dot v_i$. The model acceleration requires the applied
 thrust, which is reconstructed from measured rotor speeds as $f_i = \sum_{k=1}^{4} k_t\varpi_k^2$.
-The rotor speeds come from an optical rotor-speed sensor on each vehicle. Both accelerations, the
+The rotor speeds are those that the vehicle's electronic speed controllers report (DShot
+telemetry).
+% CHANGED (round 5): since 2026-11-21 the INDI settings read DShot rpm (image fbl_v2b_dshot_candidate.bin,
+%   sha 9e133f76; experiments/diffcotune/lab/session_log_2026-11-21.md L52, lab/dshot_rpm/). Before
+%   that the optical rotor-speed deck was the source; the training labels of the learned model
+%   (Oct 2026) come from that period (V11 below). Both accelerations, the
 rotated accelerometer reading and the model acceleration, pass identical second-order Butterworth
 low-pass filters at \SI{30}{\hertz}, sampled at \SI{500}{\hertz}, before they are subtracted.
 % CHANGED (round 2; D-06 resolved): code, controller_omar_indi.c L179-196 (rotor speeds from the
@@ -289,10 +295,12 @@ position error: $k_p e = d$ without compensation, so $e = d/k_p$; $k_p e = d - d
 measured residual subtracted; and $k_p e = d + d$ with it added, so $e = 2d/k_p$. For example, with
 $d = 1$\,\si{\metre\per\second\squared} and $k_p = 30$\,\si{\per\second\squared} (illustrative
 values) the sag is \SI{3.3}{\centi\metre}, zero, or \SI{6.7}{\centi\metre}. The argument assumes
-no integral action on that axis: an integrator drives the steady-state error to zero whatever the
-sign, and the difference between the signs then appears only in the transient. The flown controller
-has such an integrator on the vertical axis in every strategy (Chapter~\ref{ch:control}), so for it
-the argument describes the transient, not the steady state.
+no integral action on that axis. An integrator reduces a constant error over time whatever the
+sign, at a rate set by its gain and its limit, so the difference between the signs shrinks as the
+flight goes on; within a flight of finite length part of it can remain. The common controller has a
+limited integrator on the vertical axis in every one of its strategies (Chapter~\ref{ch:control}),
+so for it the argument describes the part of the error that the integrator has not yet removed.
+% CHANGED (round 5): "drives the steady-state error to zero" softened (limited, low-gain integral).
 % CHANGED (round 2; D-02 resolved): code, vertical integral Kpos_Iz 1.5 in S0-S3.
 
 % -------------------------------------------------------------------------------------

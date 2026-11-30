@@ -2,18 +2,14 @@
 
 Actual thesis prose, as opposed to the planning documents in [`../`](../).
 
-| File | Chapter | State |
-|---|---|---|
-| `ch1_introduction.tex` | 1 — Introduction | draft (W.9), ~1810 words |
-| `ch2_related_work.tex` | 2 — Background and Related Work | draft (W.5), ~3250 words |
-| `ch3_system_modelling.tex` | 3 — System Modelling and Residual-Force Formulation | draft (W.6), ~2250 words |
-| `ch4_control_architectures.tex` | 4 — Control Architectures | draft (W.8), ~2850 words |
-| `ch5_experimental_setup.tex` | 5 — Experimental Setup and Protocol | draft (W.7), ~2460 words |
+State 2026-11-30 (round 5): 67 pages, about 29 000 words, no figures yet. Ch1–5 drafted (method
+text, no results); Ch6–9 skeletons with placeholders that stay blank until the comparison is flown.
+Per-chapter state and open markers: [`../thesis_writing/ONBOARDING_REPORT.md`](../thesis_writing/ONBOARDING_REPORT.md).
 
 ## Building
 
 ```bash
-latexmk -pdf thesis_draft.tex        # everything drafted so far, 35 pages -- USE THIS
+latexmk -pdf thesis_draft.tex        # in a scratch copy of docs/thesis + docs/references.bib, not here
 latexmk -pdf ch2_standalone.tex      # one chapter; cross-chapter refs will be undefined
 latexmk -C                           # clean
 ```
@@ -56,15 +52,16 @@ deviations stated). These are never merged into one sentence: our implementation
 representatives of their families, not reproductions of specific papers, and RQ1's validity rests
 on that distinction being visible to the reader.
 
-Implementation status is stated honestly per strategy — two fly, one is implemented and unflown,
-one exists as separable components, three are not implemented. **Do not describe an unimplemented
-strategy as though it exists.**
+Implementation status is stated honestly per strategy: Strategies 0–3 and the three FBL
+variants are implemented; the final FBL version has not yet been flown. **Do not describe an
+unimplemented strategy as though it exists.**
 
-## Chapter 5 is written in the future tense on purpose
+## Chapter 5 describes the design; results stay out
 
-**Nothing has flown.** Chapter 5 describes a design, not a completed campaign. As results arrive,
-revise that chapter to past tense and record protocol deviations *there*, not only in the results
-chapters — a setup chapter that no longer matches what was done is worse than none.
+Pilot, training and tuning flights exist, but the comparison has not been flown. Chapter 5 states
+the design and the methods (including the DiffCoTune tuning procedure) without tuned gains or
+results; switch to past tense section by section once the campaign is flown, and record protocol
+deviations there.
 
 ## Chapter 1 promises what Chapters 2–5 deliver
 

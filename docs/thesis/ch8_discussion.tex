@@ -115,9 +115,10 @@ which residual risks materialised, and which limitations remain unavoidable.
 % CHANGED (round 4): gains from one tuning procedure.
 \paragraph{Tuning and fairness.} Gains tuned by one procedure and frozen before the comparison are
 necessary for RQ1; the discussion will report whether any comparison flight required ad-hoc gain
-changes and, if so, exclude or flag those cells, whether the gains kept by the learned-residual
-switch appear to have disadvantaged one switch combination, and whether the gains tuned in
-simulation transferred to the vehicle.
+changes and, if so, exclude or flag those cells, whether the tuned gains appear to favour one
+controller, and how the simulator's known limitation at the INDI oscillation edge affected the
+tuning.
+% CHANGED (round 5): every controller tuned for itself; DiffCoTune with real flights.
 
 \paragraph{Measurement floor and null scenarios.} C1--C3 bound how small a reported improvement can
 be before it is indistinguishable from noise; revisiting this prevents over-interpreting marginal
@@ -167,10 +168,9 @@ to be largest.}
 
 % CHANGED (round 2, author decision 6; Strategy 4 renumbered).
 % CHANGED (round 4): tuned gains; Strategy 4 implemented.
-Strategies~0--3 share one controller, and the learned-residual switch keeps the frozen gains of the
-setting it is added to (Section~\ref{sec:ctrl-fairness}). A difference between them is therefore a
-difference between switch combinations of that controller, not between the families in the
-abstract, and the learned residual is read against gains that were not chosen for it. This section
+Strategies~0--3 share one controller, and each is tuned for itself (Section~\ref{sec:ctrl-fairness}).
+A difference between them is therefore a difference between switch combinations of that controller,
+each with its own gains, not between the families in the abstract. This section
 states what that implies for the generality of the ranking, what the interaction of the two
 estimates in Strategy~3 implies (Section~\ref{sec:ctrl-s3}), and what the second controller
 structure, Strategy~4, implies for the predictive family (Section~\ref{sec:ctrl-s4}).

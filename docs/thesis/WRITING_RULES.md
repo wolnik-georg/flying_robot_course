@@ -1,7 +1,7 @@
 # Thesis writing rules
 
 **Thesis:** Comparison of Control Strategies for Interaction-Force Aware Multirotor Teams  
-**Last updated:** 2026-09-27
+**Last updated:** 2026-11-30 (§1, §6)
 
 This file is the style and doctrine checklist for future prose edits
 (manual or agent). It does not replace the `.tex`. Where this file and
@@ -11,27 +11,27 @@ rule.
 
 ## 1. Campaign doctrine (do not drift)
 
-Compared strategies:
+Updated 2026-11-30 (round 5). Compared controllers:
 
 | # | Name | Role |
 |---|---|---|
-| 0 | Geometric baseline (Lee family, reduced torque law) | Reference; C.1 collection |
-| 1 | Pure INDI | Reactive |
-| 2 | Geometric + learned residual (Neural-Swarm line) | Predictive feedforward |
-| 3 | FBL + flatness-preserving residual | Predictive; table only until author code |
+| 0 | Geometric baseline (common controller, switches off) | Reference; training-data controller |
+| 1 | INDI (switches A, B: measured residual force and moment) | Reactive |
+| 2 | Geometric + learned residual (switch C, NS2-type network) | Predictive |
+| 3 | INDI + learned residual (A, B, C; terms added, D-12 = (a)) | Hybrid |
+| 4a/4b/4c | FBL: nominal / + physical downwash model / + model and learned network | Second controller structure (paper's three hardware variants) |
 
-- Hybrid / NA-INDI / LINDI (Cobo): **literature only** (`ch2` §2.7). Not a
-  Strategy section, not in Table 4.1, not in RQ1.
-- Chee NMPC, ProxFly, Li NDP-NMPC: related work on injection / residual-RL.
-  Not compared strategies unless a later explicit decision adds them.
-- Fairness: each law is tuned on the hardware gate; **those** gains are
-  frozen before comparison and training-collection flights. Not one
-  shared gain set for every family.
-- Residual \(a_{\mathrm{res}}\) is **subtracted**. Sign error doubles the
-  disturbance and is invisible on a single drone.
-- C.1 collection: geometric only (`ctrl_mode=0`, `rnn.en=0`).
-- Nothing in Ch.1–5 is a measured flight result. Do not write as if C.0
-  or C.1 is done.
+- Strategies 0–3 are one controller (Omar C tree) with run-time switches. NA-INDI / LINDI (Cobo),
+  Chee NMPC, ProxFly, Li NDP-NMPC: related work only.
+- Fairness: every controller (each of 0–3, each FBL variant) gets its own gains from one automatic
+  procedure (DiffCoTune, protocol v2.1), same tuning flights, rules and budget; gains frozen at the
+  hardware gate before the comparison.
+- Residual \(a_{\mathrm{res}}\) is **subtracted** (by construction in the flown controller).
+- S1/S3 read rotor speeds from DShot telemetry (since 2026-11-21); NS2 training labels (Oct 2026)
+  came from the optical deck (V11).
+- **Results stay blank** until the comparison is flown: no comparison number, no pilot data, no
+  tuned gain and no tuning-round number in Ch1–9 (author decision 2026-11-30). Method text is fine.
+- The simulator's INDI oscillation-edge gap is stated as a known limitation (Ch5), without numbers.
 
 ## 2. Voice
 
@@ -92,11 +92,12 @@ Compared strategies:
    abstract-vs-body).
 3. Rebuild standalone + full PDF. Exit 0, 0 undefined citations.
 4. One log line in `CITATION_EDIT_LOG.md`.
-5. Do not mark flights as completed from simulation.
+5. Do not mark flights as completed from simulation, and do not enter results (see §1).
 
 ## 6. Agent constraints
 
 - Do not edit `references.bib` on a style pass.
-- Do not delete §2.7 to “simplify scope”.
-- Do not add Strategy 4 / hybrid as a campaign row.
+- Do not delete the hybrid section of Ch.2 to “simplify scope”.
+- Do not add NA-INDI / LINDI, NMPC or residual-RL as campaign rows without an explicit decision.
+- Build only in a scratch copy, never inside `docs/thesis/` (tracked build files).
 - Do not push the thesis or the citation-audit tag unless asked.

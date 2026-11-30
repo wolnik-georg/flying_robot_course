@@ -3,6 +3,8 @@
 %  Thesis: Comparison of Control Strategies for Interaction-Force Aware Multirotor Teams
 %
 %  DRAFT, 23 August 2026 (writing-track item W.5).
+%  REVISED 2026-11-30 (round 5): tuning route = DiffCoTune; every controller tuned for itself;
+%  precision fixes (Zhang row, Hsieh footnote, Cobo payload range).
 %  REVISED 2026-10-15 (round 3: hybrid "added, not partitioned", D-12 = (a)).
 %  REVISED 2026-10-15 (round 2: the hybrid is in scope; one controller for Strategies 0-3).
 %  REVISED 2026-10-14 (thesis-revision run, Phase 4). Markers: % NEW, % CHANGED, % DECISION,
@@ -519,7 +521,9 @@ removes the hardware prerequisite identified in Section~\ref{sec:rw-reactive} fr
 deployment --- though rotor speeds are still needed to produce the training labels, and NA-INDI
 retains an incremental branch that uses them. Without a payload, residual compensation of any kind
 reduces tracking error by around \SI{40}{\percent} relative to the geometric baseline; with a
-payload the reductions are smaller, in the range of \SIrange{19}{24}{\percent}. The hybrid's own
+payload the reductions computed from their reported means are smaller,
+\SIrange{19}{24}{\percent}.
+% CHANGED (round 5): the 19-24 % is computed from the means of Fig. 6, not stated by the authors. The hybrid's own
 advantage is real but modest: without a payload it gives the best performance, though the authors
 describe the margin as small, and with a payload the authors describe it as remaining
 \emph{similar} to INDI alone. They also observe a slight drop in performance on the circular
@@ -585,7 +589,8 @@ they were obtained.
     Hsieh et al.~\cite{hsieh2025onlineadaptation} & 3, Crazyflie~2.1 & V-stack and I-stack; \SI{0.2}{\metre} and \SIrange{0.3}{0.4}{\metre} vert. & RMSE / max.\ $z$; estimate, prediction and both, in MPC; off-board \\
     Shankar et al.~\cite{shankar2023docking}    & 2, custom (\(\approx\)\SI{0.27}{\metre}) & dock \(\approx\)\SI{0.36}{\metre} & terminal vert.\ error / dock success; onboard Pi, mocap \\
     Cobo-Briesewitz et al.~\cite{cobobriesewitz2026lindi} & 1 (+ payload) & n/a                 & position tracking error \\
-    Zhang et al.~\cite{zhang2024proxfly}        & 2, heterogeneous   & \SI{0.50}{\metre} vert.\ hover/circle; dock to \SI{0.10}{\metre}, release at \SI{0.05}{\metre} & position and attitude error \\
+    Zhang et al.~\cite{zhang2024proxfly}        & 2, heterogeneous   & \SI{0.50}{\metre} vert.\ hover/circle; dock: descent to \SI{0.10}{\metre} above, release when within \SI{0.05}{\metre} horizontally & position and attitude error \\
+    % CHANGED (round 5): ProxFly Sec. III-B2 (descends to 10 cm above, motors off when horizontal distance < 5 cm).
     \bottomrule
   \end{tabular}
 
@@ -595,7 +600,8 @@ they were obtained.
     reports; on the sixteen-robot flight the body gives a factor of about \num{1.5}.
     \textsuperscript{\ddag}~Hardware tracking comparisons are at commanded
     \(\Delta z = \SI{0.3}{\metre}\) and \SI{0.4}{\metre}; the \SIrange{0.2}{0.5}{\metre} range
-    belongs to the simulation and prediction evaluation.
+    belongs to the prediction evaluation in simulation, and the simulated tracking sweep spans
+    \SIrange{0.2}{0.6}{\metre}.
   \end{minipage}
 \end{table}
 
@@ -661,11 +667,11 @@ Its approach to fairness is nonetheless directly relevant. They tune the paramet
 extreme learning machine, the radial-basis-function network and the echo state network --- to their
 own optima by Bayesian optimisation under otherwise consistent conditions, so that each operates
 near its best achievable performance. This thesis answers the same objection --- that an observed
-difference might reflect tuning effort rather than method --- in two ways. Inside one controller,
-its reactive, predictive and hybrid strategies are switch settings, and the learned-model switch
-never changes the gains. Between controller structures, where no gain can be shared, each structure
-is tuned by the same automatic procedure (Sections~\ref{sec:rw-tuning} and~\ref{sec:setup-tuning});
-the gains are frozen before the comparison flights.
+difference might reflect tuning effort rather than method --- by tuning every compared controller,
+each switch setting of the common controller as well as each variant of the second controller
+structure, with the same automatic procedure, rules and budget (Sections~\ref{sec:rw-tuning}
+and~\ref{sec:setup-tuning}); the gains are frozen before the comparison flights.
+% CHANGED (round 5): every controller tuned for itself (decision of 11 Nov 2026).
 Section~\ref{sec:ctrl-fairness} states what that does and does not guarantee.
 % CHANGED (round 2, author decision 6): per-strategy tuning replaced by one shared gain set.
 % CHANGED (round 4): one tuning procedure between controller structures; the learned-model switch keeps the gains.
@@ -684,7 +690,7 @@ that the field lacks the methodology. It is that the specific families defined b
 obtain information about the interaction force}, measure it, predict it, or both, have not been placed under common conditions as switch settings of one onboard controller; the closest study places the three information sources under common conditions inside one off-board model predictive controller~\cite{hsieh2025onlineadaptation}.
 
 Such an experiment has requirements that follow directly from the failure modes above: a single
-airframe; identical trajectories and formations across all methods; gains tuned by one procedure for every controller structure and frozen before data
+airframe; identical trajectories and formations across all methods; gains tuned by one procedure for every compared controller and frozen before data
 collection, so that a difference cannot be a tuning artefact; a single definition
 of the residual, measured identically for every controller
 including those that do not use it; and a null condition in which no interaction is present, to
@@ -762,8 +768,14 @@ flight~\cite{cheng2024difftune}; identifying the model once before tuning is wea
 it on rollouts of the controller being tuned~\cite{krishna2025diffcotune}; and gains tuned on one
 trajectory do not clearly generalise~\cite{vonprittwitz2024diffquad}. Gu et al.\ use automatic
 tuning to compare online estimators in simulation~\cite{gu2025comparative}; here it is applied to
-controller structures that are compared in flight. Section~\ref{sec:setup-tuning} describes how the
-four works are used.
+controllers that are compared in flight. This thesis takes the co-tuning route of Krishna et al.,
+because it uses real flights of the controller being tuned and corrects the model between them,
+together with the tracking cost and the per-round limit on the gain change that Cheng et al.\ used
+on hardware~\cite{krishna2025diffcotune,cheng2024difftune}. Section~\ref{sec:setup-tuning}
+describes the procedure.
+% CHANGED (round 5): DiffCoTune is the tuning method (decision of 11 Nov 2026; protocol v2.1 of
+%   23 Nov 2026, docs/diffcotune_decisions_2026-11-23.md). DiffTune: loss ||p-p_bar||^2 + tr(I-R_bar^T R)/2
+%   and theta_{j+1} in [0.9 theta_j, 1.1 theta_j] (PDF Sec. VI-A).
 
 % -------------------------------------------------------------------------------------
 \section{Summary and gap}
@@ -784,7 +796,9 @@ First, and principally, to the best of our knowledge no study has compared rotor
 but comparable ones, and its reporting conventions --- improvements against each work's own
 baseline, on its own platform, at its own separations --- make the comparison impossible to
 assemble after the fact. This thesis compares the uncompensated baseline, reactive compensation
-(INDI), predictive compensation (geometric+NN) and their hybrid (INDI+NN), and FBL+NN.
+(INDI), predictive compensation (geometric+NN) and their hybrid (INDI+NN), and a
+feedback-linearising controller in three variants.
+% CHANGED (round 5): Strategy 4 in three variants.
 % CHANGED (round 4): FBL+NN implemented ("if it is implemented" removed).
 % CHANGED (round 2, author decision 2): the hybrid is in scope; the gap statement itself is D-03.
 
