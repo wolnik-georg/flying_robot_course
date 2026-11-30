@@ -265,8 +265,8 @@ trajectory demands, without gravity and without the residual) requires
 %
 % NEW (P3-16): the one substitution, and the same sign in the cited literature.
 obtained by setting $\dot v_i = a_{\mathrm{des}}$ in \eqref{eq:model-trans} and solving for the
-thrust vector. The desired-acceleration vector passed to the thrust-and-attitude allocation
-therefore carries $-f_{\mathrm{res},i}/m$. The same sign appears, written in each paper's own frame,
+thrust vector. The desired-acceleration vector passed to the thrust-and-attitude allocation (the step that turns
+a desired acceleration into a collective thrust and a desired attitude) therefore carries $-f_{\mathrm{res},i}/m$. The same sign appears, written in each paper's own frame,
 in the controllers that compensate a learned or measured force: Neural-Swarm and Neural-Swarm2
 subtract the predicted force from the desired
 force~\cite{shi2020neuralswarm,shi2022neuralswarm2}, Tal and Karaman's linear-acceleration INDI

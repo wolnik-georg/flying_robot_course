@@ -397,7 +397,12 @@ A learned correction added to a nominal model can destroy differential flatness,
 applicability of flatness-based planning and control. Yang et al.~\cite{yang2025flatnessresiduals}
 show that residuals with a lower-triangular structure preserve both the local flatness of the system
 and its original flat output for systems whose nominal model admits a pure-feedback form, and give
-a constructive procedure for recovering the diffeomorphism of the augmented system. The residual
+a constructive procedure for recovering the diffeomorphism of the augmented system. In plain terms, the
+nominal model is a chain of equations, each driven by the next state, and lower-triangular means
+that the correction to the $k$-th equation depends only on the first $k$ states; the chain can then
+still be inverted from the flat output downwards, as for the nominal model.
+% NEW (round 8, review S-024): plain-words reading of Yang et al. Definition 2 (Delta_k depends on x_1..x_k) and
+%   the pure-feedback form; Theorem 2 (flatness preserved). The residual
 there is a \emph{structured correction inside the state derivative} rather than a free
 six-degree-of-freedom wrench --- in their worked example it appears only in the velocity equation.
 Their validation is in simulation on a planar, two-dimensional quadrotor; there is no hardware, no
