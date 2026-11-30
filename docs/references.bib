@@ -167,6 +167,9 @@
   file         = {papers/smeur2017cascadedindi.pdf},
 }
 
+% 2026-11-30: arXiv v1 (10 Mar 2010, title of the CDC paper) held as papers/lee2010geometrictracking_arxiv_v1.pdf;
+% exponential stability below 90 deg = Prop. 2, almost-global exponential attractiveness below 180 deg = Prop. 3
+% there (v4 companion: Props. 3-4). Published IEEE version not held.
 @inproceedings{lee2010geometrictracking,
   title        = {Geometric tracking control of a quadrotor {UAV} on {SE(3)}},
   author       = {Taeyoung Lee and Melvin Leok and N. Harris McClamroch},
@@ -174,9 +177,7 @@
   pages        = {5420--5425},
   year         = {2010},
   doi          = {10.1109/cdc.2010.5717652},
-  note         = {PRIMARY reference for the geometric SE(3) controller (Strategy 0). Stability regions (exponential below
-          90 degrees, almost-global attractiveness below 180 degrees) checked against the v4 companion
-          (Propositions 3--4 there); numbering in this paper not checked},
+  note         = {Preprint: arXiv:1003.2005v1},
 }
 
 @misc{lee2010geometricse3,
@@ -187,8 +188,7 @@
   eprint       = {1003.2005},
   archivePrefix= {arXiv},
   primaryClass = {math.OC},
-  note         = {Companion of the CDC 2010 paper; version 4 (2011) held and used for all equation checks
-                  (attitude error function eq. 6, errors eqs. 8--9, torque law eqs. 11/20, Propositions 3--4)},
+  note         = {arXiv:1003.2005v4},
   file         = {papers/lee2010geometricse3.pdf},
 }
 
@@ -266,4 +266,14 @@
   year   = {2026},
   note   = {arXiv:2609.09403v1},
   file   = {papers/stenger2026bo_tuning_review.pdf},
+}
+
+% Added 2026-11-30 (round 6): inertia source of the controller (Ch4). PDF from the ETH Research Collection
+% (open access), papers/foerster2015crazyflie.pdf; Ch4 J = diagonal of I_CF,2, eq. (2.18), p. 33 region.
+@misc{foerster2015crazyflie,
+  title  = {System Identification of the {Crazyflie} 2.0 Nano Quadrocopter},
+  author = {Julian F{\"o}rster},
+  year   = {2015},
+  note   = {Bachelor thesis, ETH Zurich, doi:10.3929/ethz-b-000214143},
+  file   = {papers/foerster2015crazyflie.pdf},
 }

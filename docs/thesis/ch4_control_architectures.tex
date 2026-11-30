@@ -320,13 +320,14 @@ vertical integral; the desired attitude is built from the direction of $a_{\math
 desired heading as above, rather than by the heading projection of the source; and $\omega_{\mathrm{des}}$
 and $\dot\omega_{\mathrm{des}}$ are computed from the trajectory's jerk and snap. The integral terms
 mean that no stability result of the source transfers to the flown law unexamined. The inertia
-used by the controller is the one identified for the earlier Crazyflie~2.0 airframe, not one
-identified for the vehicles flown here; an inertia error affects the feedforward and gyroscopic
-terms of \eqref{eq:ctrl-tau-geo} and, with switch~B, the moment correction.
+used by the controller is the diagonal of the inertia matrix identified for the earlier, 28-gram
+Crazyflie~2.0 airframe~\cite{foerster2015crazyflie}, not one identified for the vehicles flown
+here, and the products of inertia are neglected; an inertia error affects the feedforward and
+gyroscopic terms of \eqref{eq:ctrl-tau-geo} and, with switch~B, the moment correction.
 % CHANGED: code, controller_omar_indi.c L59-62 (comment: Crazyflie 2.0 identification).
-% VERIFY: the inertia source (Foerster, BA thesis, ETH Zurich) is not held; see
-%   round2_proposed_references.md. Whether a Crazyflie 2.1 Brushless identification should replace
-%   it is an author decision (round2_open_items.md).
+% CHANGED (round 6): V10 closed. Foerster 2015 eq. (2.18): I_CF,2 diagonal 16.571710 / 16.655602 /
+%   29.261652 e-6 kg m^2 (= Table tab:ctrl-params), off-diagonal 0.72-1.80 e-6; vehicle mass m_CF = 28.0 g (measured with scales, ibid.).
+%   Inertia kept for all controllers (author decision 2026-11-09).
 
 \paragraph{What the source proves.} Not global asymptotic tracking. With the attitude error
 function $\Psi$, exponential stability is established on $\Psi(0) < 1$, initial attitude errors
@@ -336,8 +337,9 @@ reference condition, not as a certified controller.
 Here $\Psi(R, R_d) = \tfrac{1}{2}\operatorname{tr}(I - R_d^\top R)$, which equals $1 - \cos\theta$
 for a rotation by the angle $\theta$ between $R$ and $R_d$, so $\Psi = 1$ at \SI{90}{\degree} and
 $\Psi = 2$ at \SI{180}{\degree}~\cite{lee2010geometricse3}.
-% VERIFY: the regions are attributed to the CDC paper (no PDF held); they are checked against the
-%   held companion arXiv:1003.2005v4 (Propositions 3 and 4 there).
+% CHANGED (round 6): V1 closed. Checked against arXiv:1003.2005v1 (CDC title, Props. 2 and 3: exponential
+%   stability for Psi < 1, almost-global exponential attractiveness for Psi < 2) and the v4 companion
+%   (Props. 3 and 4). Published IEEE version not held.
 
 % CHANGED (round 2; D-04 resolved): the role, and why training data come from dedicated flights.
 \paragraph{Role.} Strategy~0 is the uncompensated baseline of Table~\ref{tab:ctrl-summary}. It is
