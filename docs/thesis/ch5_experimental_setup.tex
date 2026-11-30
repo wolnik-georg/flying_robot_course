@@ -84,8 +84,13 @@ hardware prerequisite in the setup.
 Section~\ref{sec:setup-logging}.
 
 % CHANGED (round 2): rates of the final controller.
-State estimation uses the on-board extended Kalman filter, fed with external pose from a
-motion-capture (mocap) system at \SI{100}{\hertz}: the poses are broadcast to the vehicles over the
+State estimation uses the on-board extended Kalman filter of the flight software, which is based
+on the filter of Mueller et al.~\cite{mueller2015uwb} and keeps the attitude as a reference attitude
+plus a three-component attitude error; it is fed with external pose from a motion-capture (mocap)
+system at \SI{100}{\hertz}:
+% NEW (round 8): crazyflie-firmware src/modules/src/kalman_core/kalman_core.c header ("based on the papers"
+%   Mueller et al. 2015 and Mueller et al. 2016); Mueller et al. 2015 Sec. on the estimator (reference attitude
+%   plus attitude error delta), read in the reprint, Mueller PhD thesis ETH 2016, Paper P6. the poses are broadcast to the vehicles over the
 radio and fused with the inertial measurements onboard. This is the architecture of
 Crazyswarm~\cite{preiss2017crazyswarm}; the flight framework used here, Crazyswarm2, builds on it
 with ROS~2~\cite{cobobriesewitz2026lindi}.

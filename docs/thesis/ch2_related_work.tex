@@ -114,7 +114,12 @@ companion arXiv paper, of which version~4 is held~\cite{lee2010geometricse3}; th
 
 A second property of the quadrotor is used throughout: differential flatness. Position and yaw,
 together with their derivatives, determine the full state and the inputs, which allows a
-feedforward term to be computed directly from a planned trajectory. Tal and
+feedforward term to be computed directly from a planned trajectory. Mellinger and
+Kumar~\cite{mellinger2011minsnap} showed this for the quadrotor and used it to plan trajectories
+that minimise the integral of the squared snap, the derivative of position to which the inputs are
+algebraically related.
+% NEW (round 8): Mellinger and Kumar Sec. III (flatness, four flat outputs) and Sec. IV / conclusion
+%   (minimum-snap cost "meaningful since the input variables are algebraically related to the snap"). Tal and
 Karaman~\cite{tal2018indi} exploit this to track position and yaw derivatives up to fourth order,
 using flatness-derived feedforward for angular rate and angular acceleration in order to follow
 jerk and snap.
