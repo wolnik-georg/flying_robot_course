@@ -1,18 +1,63 @@
-% Title page and declaration (placeholders). NEW (round 7, 2026-11-30). Replace with the university's
-% template when it is available; the declaration needs the university's exact wording.
+% Title page, declaration and German summary. CHANGED (round 7b, 2026-11-30): TU Berlin rules from
+% "Hinweise zur Erstellung von Bachelor- und Masterarbeiten", Referat Prüfungen, Stand September 2024
+% (www.static.tu.berlin/fileadmin/www/10002461/Pruefungsamt/Formulare_Bescheide/Abschlussarbeit_Hinweise_09_2024_final.pdf):
+%   item 8: the Eigenständigkeitserklärung, wording to be taken over verbatim, attached as the first page;
+%   item 3: a thesis not written in German needs a German summary bound in (unless the StuPO allows English);
+%   item 6: generative AI tools must be named with product, maker, version and purpose.
+% Title-page contents follow the TU Berlin guides for written work (university, faculty, chair, professor,
+% type of thesis, title, supervisor, name, matriculation number, examiners, submission date).
 \begin{titlepage}
   \centering
+  {\large Technische Universität Berlin\par}
+  \vspace{4pt}
+  \todo[inline]{Faculty, chair (Fachgebiet) and professor.}
   \vspace*{2cm}
   {\LARGE\bfseries Comparison of Control Strategies for\\[4pt] Interaction-Force Aware Multirotor Teams\par}
   \vspace{1.5cm}
   {\large Master's thesis\par}
   \vspace{2cm}
-  \todo[inline]{Author, matriculation number, university, faculty, chair, supervisors, examiners and
-    submission date (from the university's template).}
+  \todo[inline]{Author, matriculation number, degree programme, first and second examiner, supervisor,
+    submission date.}
   \vfill
   {\small Draft, \today\par}
 \end{titlepage}
 
-\chapter*{Declaration}
-\todo[inline]{Declaration of independent work in the exact wording required by the university.}
+% Wording verbatim from item 8 of the TU Berlin notes (Stand September 2024); do not edit the text.
+\chapter*{Eigenständigkeitserklärung}
+{\raggedright\setlength{\parskip}{0.8em}
+Hiermit versichere ich, dass ich die vorliegende Arbeit eigenständig ohne Hilfe Dritter und ausschließlich
+unter Verwendung der aufgeführten Quellen und Hilfsmittel angefertigt habe. Alle Stellen die den benutzten
+Quellen und Hilfsmitteln unverändert oder sinngemäß entnommen sind, habe ich als solche kenntlich gemacht.
+
+Sofern generative KI-Tools verwendet wurden, habe ich Produktnamen, Hersteller, die jeweils verwendete
+Softwareversion und die jeweiligen Einsatzzwecke (z.B. sprachliche Überprüfung und Verbesserung der
+Texte, systematische Recherche) benannt. Ich verantworte die Auswahl, die Übernahme und sämtliche
+Ergebnisse des von mir verwendeten KI-generierten Outputs vollumfänglich selbst.
+
+Die Satzung zur Sicherung guter wissenschaftlicher Praxis an der TU Berlin vom 15. Februar 2023.
+\url{https://www.static.tu.berlin/fileadmin/www/10002457/K3-AMBl/Amtsblatt_2023/Amtliches_Mitteilungsblatt_Nr._16_vom_30.05.2023.pdf}
+habe ich zur Kenntnis genommen.
+
+Ich erkläre weiterhin, dass ich die Arbeit in gleicher oder ähnlicher Form noch keiner anderen
+Prüfungsbehörde vorgelegt habe.
+
+\vspace{1.5cm}
+Berlin, den
+
+\vspace{2cm}
+\noindent\rule{7cm}{0.4pt}\\
+Unterschrift
+\par}
+\todo[inline]{Confirm with the Referat Prüfungen whether the declaration goes before or after the title
+  page (the notes say ``als erste Seite'').}
+\clearpage
+
+\chapter*{Use of generative AI tools}
+\todo[inline]{Required by the declaration: product name, maker, software version and purpose of every
+  generative AI tool used for this thesis.}
+\clearpage
+
+\chapter*{Zusammenfassung}
+\todo[inline]{German summary: required if English is not an examination language of the degree
+  programme's StuPO (TU Berlin notes, item 3); check the StuPO. Written after the abstract is final.}
 \clearpage
