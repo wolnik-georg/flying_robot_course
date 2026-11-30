@@ -1,6 +1,9 @@
 % Abstract (stub). NEW (round 6, 2026-11-30). States the question, the design and the method only;
 % the findings sentence is a placeholder until the comparison is flown (author decision 2026-11-30).
-\begin{abstract}
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+% CHANGED (round 7c): a starred chapter instead of the abstract environment, which in the report class
+%   restarts the page number and duplicated the front-matter page anchors.
 When multirotors fly close together, the downwash of an upper vehicle disturbs the one below. A
 controller can obtain information about this interaction force in two ways: it can measure the
 residual force online, from the accelerometer and the rotor speeds, or it can predict it from the
@@ -15,4 +18,4 @@ quadrotors, fly a frozen library of two- and three-vehicle scenarios, and record
 the residual on every flight. Every controller receives its own gains from one automatic tuning
 procedure that alternates real flights with a simulator refitted to them.
 \todo[color=red!25]{PLACEHOLDER: findings (two or three sentences) once the comparison is flown.}
-\end{abstract}
+\clearpage

@@ -2,9 +2,12 @@
 % builds when you want cross-chapter references to resolve.
 \input{preamble_draft}
 \begin{document}
+\pagenumbering{Alph}
 \input{titlepage}
 \input{abstract}
 \tableofcontents
+\cleardoublepage
+\pagenumbering{arabic}
 \input{ch1_introduction}
 \input{ch2_related_work}
 \input{ch3_system_modelling}

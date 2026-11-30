@@ -2,7 +2,7 @@
 % "Hinweise zur Erstellung von Bachelor- und Masterarbeiten", Referat Prüfungen, Stand September 2024
 % (www.static.tu.berlin/fileadmin/www/10002461/Pruefungsamt/Formulare_Bescheide/Abschlussarbeit_Hinweise_09_2024_final.pdf):
 %   item 8: the Eigenständigkeitserklärung, wording to be taken over verbatim, attached as the first page;
-%   item 3: a thesis not written in German needs a German summary bound in (unless the StuPO allows English);
+%   item 3 (German summary): not needed, the thesis is in English (author, 2026-11-30);
 %   item 6: generative AI tools must be named with product, maker, version and purpose.
 % Title-page contents follow the TU Berlin guides for written work (university, faculty, chair, professor,
 % type of thesis, title, supervisor, name, matriculation number, examiners, submission date).
@@ -21,6 +21,7 @@
   \vfill
   {\small Draft, \today\par}
 \end{titlepage}
+\pagenumbering{roman}
 
 % Wording verbatim from item 8 of the TU Berlin notes (Stand September 2024); do not edit the text.
 \chapter*{Eigenständigkeitserklärung}
@@ -53,11 +54,30 @@ Unterschrift
 \clearpage
 
 \chapter*{Use of generative AI tools}
-\todo[inline]{Required by the declaration: product name, maker, software version and purpose of every
-  generative AI tool used for this thesis.}
-\clearpage
+\addcontentsline{toc}{chapter}{Use of generative AI tools}
+As required by the declaration, Table~\ref{tab:ai-tools} lists every generative AI tool used for this
+thesis, with product name, maker, the software or model version and the purpose of its use.
 
-\chapter*{Zusammenfassung}
-\todo[inline]{German summary: required if English is not an examination language of the degree
-  programme's StuPO (TU Berlin notes, item 3); check the StuPO. Written after the abstract is final.}
+\begin{table}[h]
+  \centering
+  \small
+  \begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.13\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\raggedright\arraybackslash}p{0.37\linewidth}@{}}
+    \toprule
+    Product & Maker & Version & Purpose \\
+    \midrule
+    Claude Code (command-line tool) & Anthropic & Model Claude Opus~5.5 (\texttt{claude-opus-5-5}) &
+      Drafting, revising and language editing of the thesis text; typesetting of equations, tables and
+      figures in \LaTeX; literature search and checking of statements against the cited sources \\
+    Cursor (code editor) & Anysphere & \todo[inline]{version and model} &
+      \todo[inline]{purpose, e.g.\ writing of flight, analysis and tuning code} \\
+    \bottomrule
+  \end{tabular}
+  \caption{Generative AI tools used for this thesis.}
+  \label{tab:ai-tools}
+\end{table}
+\todo[inline]{Author: complete and confirm the table (Cursor version and model, earlier Claude models used
+  in previous revision rounds, any other tool), and check each purpose against your own use.}
+% NEW (round 7c, 2026-11-30): required by the TU Berlin declaration (notes of the Referat Prüfungen, Stand
+%   September 2024, items 6 and 8). Row 1 is the tool and model of the thesis-writing sessions of
+%   2026-11-30; Cursor appears in the project workflow (code and analysis); everything else is left to the author.
 \clearpage
