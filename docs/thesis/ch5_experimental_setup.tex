@@ -27,9 +27,10 @@
 \label{ch:setup}
 
 % CHANGED (round 2).
+% CHANGED (round 4): Strategy 4 a separate controller; gain tuning added to the list.
 Chapter~\ref{ch:control} described the strategies: one controller with three switches for
-Strategies~0--3, and Strategy~4 as a reference design. This chapter
-describes the platform, scenarios, measurement chain and protocol. The study has two phases: a
+Strategies~0--3, and Strategy~4 as a separate controller. This chapter
+describes the platform, scenarios, measurement chain, gain tuning and protocol. The study has two phases: a
 two-vehicle campaign first, then the three-vehicle scenarios with the same controllers
 (Section~\ref{sec:setup-campaign}).
 % CHANGED (round 3, D-13 = (b)): the two phases.
@@ -300,6 +301,102 @@ onboard trace against its radio trace additionally gives the offset and the drif
 cross-check. The expected alignment is a few milliseconds, set by the broadcast jitter and the logging period; the measured value is reported for every two-vehicle session.
 
 % -------------------------------------------------------------------------------------
+% NEW (round 4): gain tuning. Sources (comments only): docs/tuning_procedure_frozen_2026-11-01.md
+%   (sections 1-3 and the dated notes up to 2026-11-09), experiments/tuning/ (run_job.py, core.py,
+%   optimize2.py, diff/train_scen.py, diff/train_s1.py, diff/train_fbl_v2o.py, diff/closing_picks.py),
+%   docs/tuning_plant_p4_2026-10-29.md. Papers: Ch2 sec:rw-tuning. No tuned gain and no tuning result
+%   is stated here (author decision, round 4).
+\section{Gain tuning}
+\label{sec:setup-tuning}
+
+Strategies~0--3 share one control law, and the learned-residual switch keeps the gains of the
+setting it is added to (Section~\ref{sec:ctrl-fairness}). Between controller structures, the
+common controller and Strategy~4, no gain can be shared. A difference between them could then
+reflect how carefully each was tuned rather than how it obtains its information about the
+interaction, which is the objection discussed in Section~\ref{sec:rw-tuning}. The gains are
+therefore not tuned by hand but by one automatic procedure, applied in the same way to every
+controller: to the geometric and the INDI setting of the common controller, and to Strategy~4.
+Strategies~2 and~3 are not tuned separately; they fly the gains of Strategies~0 and~1.
+% CONFIRM-AFTER-DECISION (e): geometric and INDI tuned separately (position gains included) is the current
+%   procedure and the expected decision; if shared position gains are decided, reword this paragraph.
+
+\paragraph{Where the gains are tuned.} On the computer. The flight software's own controller code
+runs in closed loop with a model of the vehicle: rigid-body dynamics, motor lag, the delays of the
+command and of the state estimate, sensor noise, and the downwash of the upper vehicle from a
+learned interaction model with a fitted torque term. The model was calibrated once to flights with
+the default gains of Table~\ref{tab:ctrl-params}, and every controller uses the mass and inertia of
+that table. The model ranks candidate gains; it is not used to validate a method
+(Section~\ref{sec:setup-sim}).
+
+\paragraph{Tuning settings and evaluation settings.} The tuning uses its own settings of the
+scenario types: vertical separations, lateral offsets and speeds chosen apart from the settings on
+which the tuned gains are evaluated. The evaluation settings are never used for tuning or
+selection. This follows the
+rule of Stenger et al.\ that no procedural choice may draw on the test instances~\cite{stenger2026bo},
+and it answers the loss of generality that von Prittwitz et al.\ and Cheng et al.\ observed when
+gains were tuned on one trajectory or one speed~\cite{vonprittwitz2024diffquad,cheng2024difftune}.
+One gain set is tuned per controller and scenario type.
+% CONFIRM-AFTER-DECISION (f): the tuning covers the scenario types A1, A4 and A8, with evaluation settings
+%   A1 dz 0.45, A4 dz 0.4 offsets 0.125 / 0.075, A8 dz 0.4 (frozen tuning doc section 1). Table
+%   tab:setup-tier1 still lists A2, A3, A5, A7 and dz 0.25 / 0.5 / 0.75, and its A1 dz 0.75 equals a
+%   tuning setting. Align the tier-1 table and the tuning settings before the campaign.
+
+\paragraph{Robustness inside the objective.} Each candidate is scored over several variants of the
+model --- more sensor noise, an extra delay of the state estimate, slower motors and a weaker
+feedforward --- and a wider set of variants is used when the candidates of a run are compared; a
+crashed simulated flight is scored with a fixed penalty. The model is known to be imperfect, gains
+tuned in simulation alone have crashed a real vehicle~\cite{cheng2024difftune}, and Stenger et al.\
+warn against overfitting a controller to the simulator~\cite{stenger2026bo}.
+
+\paragraph{Methods.} The four works of Section~\ref{sec:rw-tuning} are used as follows.
+\begin{description}
+  \item[Gradient through a differentiable model.] For each controller structure a differentiable
+    copy of the controller code and the model exists, checked against the flight software's code in
+    the model before use. The gains are tuned by gradient descent through the simulated flights, in
+    the simulation form shared by von Prittwitz et al.\ and Cheng et al.: projected steps that change
+    each gain by at most about ten per cent, inside the search ranges~\cite{vonprittwitz2024diffquad,cheng2024difftune}.
+    Two variants are run: fixed pieces of the flight, and a window that starts short and doubles
+    when the loss stops improving, as in von Prittwitz et al.~\cite{vonprittwitz2024diffquad}. Unlike
+    that work, tuning starts from the default gains, and each window continues the simulated flight
+    instead of restarting from the reference.
+  \item[Gradient from flight data.] The distinctive step of Cheng et al., the gradient computed
+    from logged flights by sensitivity propagation~\cite{cheng2024difftune}, is not used: no gains
+    are tuned on the vehicle.
+  \item[Co-tuning of controller and model.] The method of Krishna et al.~\cite{krishna2025diffcotune}
+    is not used. The model is identified once and then used for tuning, which is the ``identify,
+    then tune'' baseline that their method improves on; Section~\ref{sec:setup-validity} states this
+    as a limitation.
+  \item[Bayesian optimisation.] For every controller the gains are also tuned as a black box, by
+    Bayesian optimisation following the recommendations of Stenger et al.~\cite{stenger2026bo}: a
+    Gaussian-process model of the cost over the scaled gains, a space-filling initial design, and a
+    model of crashed trials as a constraint.
+\end{description}
+The search ranges are wide factors around the default gains, not a set proven stable, and the
+controllers contain saturations, which do not meet the requirement of differentiable dynamics and
+controllers that Cheng et al.\ state for their method~\cite{cheng2024difftune}. The methods run alongside the baselines that Stenger et al.\
+recommend for such a comparison~\cite{stenger2026bo}.
+% CHANGED-NOTE (round 4): the extra methods (evolution strategy, Sobol random search, Bayesian
+%   optimisation variants) are not named in the visible text (author decision); they are the baselines
+%   of Stenger et al. Sec. 8.2 and are listed in the frozen tuning doc.
+
+\paragraph{Same effort for every controller.} Every method receives the same budget for every
+controller: \num{240} evaluations of the model per run for the black-box methods, in batches of
+\num{16}, and a fixed number of iterations for the gradient methods, each run repeated with six
+seeds shared between the methods. Each run proposes one gain set. Its \emph{selection error} is
+computed on the tuning settings over the wider set of model variants and several noise
+realisations. Per controller and scenario type, the method with the lowest median selection error
+over its seeds is chosen, and from it the seed with the lowest selection error. Repeats are
+summarised by median and interquartile range, and methods are compared by a Friedman test followed
+by Wilcoxon signed-rank tests with Holm correction~\cite{stenger2026bo}. The procedure was frozen
+in writing before the repeat runs of the method comparison; every later change is recorded with its
+date, and the choices made after results had been seen are listed with it.
+
+\paragraph{From tuned to frozen.} A tuned gain set is a candidate. It is flown in the validation
+flights of the hardware gate (Section~\ref{sec:setup-gate}) before it is frozen. No tuned gain is
+reported in this chapter.
+% CONFIRM-AFTER-LAB (g): validation flights of the tuned gains are planned, not flown.
+
+% -------------------------------------------------------------------------------------
 \section{Protocol}
 \label{sec:setup-protocol}
 
@@ -315,9 +412,11 @@ is the check that nothing is broken, so that what is measured afterwards means s
         read back as configured and fix how the INDI strategies take off and land.
 % CONFIRM-AFTER-LAB (a): an INDI take-off directly from the ground has not been flown; the fallback is
 %   a take-off with switches A and B off and setting them at altitude. Ch4 Sec. ctrl-runtime refers here.
-  \item \textbf{Freeze.} The shared gains of the common controller and the learned model's
-        weights are frozen for the remainder of the campaign; any change before that happens here
-        and only here, and applies to all strategies at once.
+% CHANGED (round 4): the frozen gains are the tuned and flight-confirmed ones.
+  \item \textbf{Freeze.} The gains of every controller and the learned models' weights are frozen
+        for the remainder of the campaign; any change before that happens here and only here. The
+        gains frozen here are the ones selected by the tuning procedure of
+        Section~\ref{sec:setup-tuning} and confirmed in the validation flights of stage~1.
 % CHANGED (round 2): one shared gain set instead of per-strategy tuning (author decision 6).
   \item \textbf{Two vehicles at large separation.} Confirm that the rotor speeds and
         $a_{\mathrm{res}}$ are non-zero on both vehicles; confirm the measured time alignment; and,
@@ -368,11 +467,14 @@ Table~\ref{tab:setup-scenarios}, including the null scenarios C1--C3, and evalua
 the learned model from two to three vehicles (RQ3), with the same controllers, after the first
 phase; its cells and counts are fixed when the first phase is complete.
 
+% CHANGED (round 4): five strategies, 60 cells, 300 clean flights (was four, 48, 240).
+% CONFIRM-AFTER-DECISION (h): Strategy 4 in tier 1 is a protocol decision of the supervisor; the
+%   protocol document and the shakedown card still give 48 cells / 240 clean flights.
 In both phases each strategy flies the same scenario settings. A \emph{cell} is one scenario
 setting under one strategy, and its unit of analysis is one flight. The first tier of the first
-phase comprises twelve two-vehicle settings at a lower-vehicle height of \SI{0.5}{\metre} (Table~\ref{tab:setup-tier1}); with the four
-implemented strategies this gives 48 cells, flown until five clean flights per cell are obtained,
-240 clean flights in all, with at most eight attempts per cell, a cell that does not reach five
+phase comprises twelve two-vehicle settings at a lower-vehicle height of \SI{0.5}{\metre} (Table~\ref{tab:setup-tier1}); with the five
+strategies this gives 60 cells, flown until five clean flights per cell are obtained,
+300 clean flights in all, with at most eight attempts per cell, a cell that does not reach five
 clean flights being reported as not reached. Further two-vehicle tiers are flown only if time
 remains before the second phase.
 Because the strategies are selected at run time (Section~\ref{sec:ctrl-runtime}), they are flown in
@@ -405,8 +507,11 @@ and calibration.
   \end{tabular}
 \end{table}
 
-Strategies~0--3 are compared under identical trajectories, formations, hardware and separations,
-and with one shared set of gains, filters and physical parameters (Section~\ref{sec:ctrl-fairness}).
+% CHANGED (round 4): Strategy 4 included; gains from one tuning procedure.
+Strategies~0--4 are compared under identical trajectories, formations, hardware and separations.
+Strategies~0--3 share one control law, its filters and its physical parameters, and the gains of
+every controller come from one tuning procedure (Sections~\ref{sec:ctrl-fairness}
+and~\ref{sec:setup-tuning}).
 % CHANGED (round 3, D-13 = (b)): three-vehicle scenarios in phase 2 (paragraph above).
 
 % CHANGED (round 2): every flight with switch C off records the prediction.
@@ -414,6 +519,8 @@ For the learned model two kinds of flight are distinguished. On \emph{prediction
 those of Strategies~0 and~1, the prediction is recorded but not used, so predicted and measured
 residuals can be compared without the prediction having moved the vehicle. On
 \emph{prediction-on} flights, those of Strategies~2 and~3, the prediction drives the controller.
+Strategy~4 uses its own prediction on every flight.
+% CHANGED (round 4): Strategy 4.
 
 \subsection{Metrics}
 \label{sec:setup-metrics}
@@ -535,6 +642,10 @@ network's output with another network is a substantially easier problem than lea
 %   produces the commanded geometry under both controllers, and it exposed two defects in flight
 %   code that single-vehicle testing could not have found." (project simulation findings)
 
+% CHANGED (round 4): the second use of simulation, tuning.
+Simulation is used for one other purpose: to tune the gains (Section~\ref{sec:setup-tuning}). A tuned
+gain set is a candidate, not a result; it enters the comparison only after the hardware gate.
+
 No result in the two-robot results chapter or~the multi-robot results chapter rests on simulation.
 
 % -------------------------------------------------------------------------------------
@@ -551,7 +662,9 @@ No result in the two-robot results chapter or~the multi-robot results chapter re
     \toprule
     Threat & Mitigation & Residual risk \\
     \midrule
-    Tuning confound & One controller with one shared gain set for Strategies~0--3, frozen at the hardware gate; runtime selection allows blocks within a session & The shared gains may suit some switch combinations better than others (§\ref{sec:ctrl-fairness}) \\
+% CHANGED (round 4): tuning confound row for one tuning procedure; new row for the model used in tuning.
+    Tuning confound & One automatic tuning procedure for every controller, with the same settings, budget and selection rule; the learned-residual switch keeps the gains of its setting; gains frozen at the hardware gate; runtime selection allows blocks within a session & Gains tuned without the learned residual may suit the setting with it better or worse (§\ref{sec:ctrl-fairness}) \\
+    Gains tuned in an imperfect model & Model variants in the tuning objective; tuning settings separate from evaluation settings; validation flights before the freeze & The model is identified once, on flights with the default gains; where a tuned controller flies differently, the model is less certain~\cite{krishna2025diffcotune} \\
     Measurement floor & Null scenarios C1--C3 bound it under the same pipeline (second phase); provisionally the repeat-to-repeat variation within a cell & First-phase results are read against a provisional floor until the second phase \\
     Model error read as interaction & Hardware-gate flights at large separation (first phase); null scenarios (second phase); airframe constants identified once and frozen & A drift of the thrust constant within a flight is not compensated \\
 % CHANGED (round 3, D-13 = (b), D-14): rows for the two phases.
@@ -590,9 +703,12 @@ generalisation to other platforms is argued rather than shown. And a slow drift 
 Identical brushless quadrotors, each carrying an optical rotor-speed sensor and an SD card, flying
 frozen scenarios inside a tracked volume of roughly \SI{2}{\metre} $\times$ \SI{4}{\metre} $\times$
 \SI{1.7}{\metre}, with the controller at \SI{500}{\hertz} and \num{96} variables recorded onboard at
-\SI{500}{\hertz} independently of team size. Strategies~0--3 are one controller with one shared gain
-set, frozen at the hardware gate and selected at run time in blocks within each session. The study
-has two phases: a two-vehicle campaign, whose first tier comprises 48 cells of five clean flights
+\SI{500}{\hertz} independently of team size. Strategies~0--3 are one controller, selected at run
+time in blocks within each session, and Strategy~4 is a second controller structure. The gains of
+every controller are tuned automatically in simulation by one procedure and frozen at the hardware
+gate after validation flights. The study
+% CHANGED (round 4): summary for tuned gains and Strategy 4; 48 -> 60 cells, CONFIRM-AFTER-DECISION (h).
+has two phases: a two-vehicle campaign, whose first tier comprises 60 cells of five clean flights
 each, and then the three-vehicle scenarios, flown with the same controllers. The learned model is
 trained on dedicated flights that are never part of the comparison, and the null scenarios of the
 second phase establish what a measurement of zero looks like under the same pipeline; until then the
@@ -601,5 +717,6 @@ two-vehicle results are read against the repeat-to-repeat variation within a cel
 
 % CHANGED (P5-22): internal workflow label removed from the todo.
 \todo{Continue revising to past tense for each scenario and controller row as the comparison
-campaign's repetitions are completed. Record any deviation from the shared gain set, frozen
+campaign's repetitions are completed. Record any deviation from the frozen gains, frozen
 after the hardware gate, or from scenario parameters in this chapter.}
+% CHANGED (round 4): "shared gain set" -> "frozen gains".

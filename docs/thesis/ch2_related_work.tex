@@ -51,6 +51,9 @@ Section~\ref{sec:rw-rl} treats learning a corrective action without an explicit 
 Section~\ref{sec:rw-hybrid} treats combining measurement and prediction.
 Section~\ref{sec:rw-eval} examines how these methods are evaluated. The field's reporting
 conventions make the individual results impossible to compose into a comparison.
+% CHANGED (round 4): the tuning section.
+Section~\ref{sec:rw-tuning} treats how controller gains can be tuned automatically, so that a
+comparison does not reward the controller that received the most tuning effort.
 
 Families this thesis does not implement --- direct action learning (Section~\ref{sec:rw-rl}) and
 residuals inside a predictive horizon (Section~\ref{sec:rw-inject}) --- are described briefly.
@@ -658,11 +661,16 @@ Its approach to fairness is nonetheless directly relevant. They tune the paramet
 extreme learning machine, the radial-basis-function network and the echo state network --- to their
 own optima by Bayesian optimisation under otherwise consistent conditions, so that each operates
 near its best achievable performance. This thesis answers the same objection --- that an observed
-difference might reflect tuning effort rather than method --- differently: its reactive,
-predictive and hybrid strategies are switch settings of one controller with one shared gain set,
-frozen before the comparison and the training flights. Section~\ref{sec:ctrl-fairness} states what
-that does and does not guarantee.
+difference might reflect tuning effort rather than method --- in two ways. Inside one controller,
+its reactive, predictive and hybrid strategies are switch settings, and the learned-model switch
+never changes the gains. Between controller structures, where no gain can be shared, each structure
+is tuned by the same automatic procedure (Sections~\ref{sec:rw-tuning} and~\ref{sec:setup-tuning});
+the gains are frozen before the comparison flights.
+Section~\ref{sec:ctrl-fairness} states what that does and does not guarantee.
 % CHANGED (round 2, author decision 6): per-strategy tuning replaced by one shared gain set.
+% CHANGED (round 4): one tuning procedure between controller structures; the learned-model switch keeps the gains.
+%   "and the training flights" dropped: the training flights of the learned model were flown with the default
+%   gains, before tuning (open point for the author, round-4 log).
 
 Hsieh et al.~\cite{hsieh2025onlineadaptation} come closest: they compare an online estimate, a learned
 prediction and both on three vehicles inside one off-board model predictive controller
@@ -670,17 +678,92 @@ prediction and both on three vehicles inside one off-board model predictive cont
 families are not compared as settings of one onboard controller.
 
 % CHANGED (round 2): "per-strategy gains frozen after tuning" -> "gains frozen" in the requirements below.
+% CHANGED (round 4): "gains tuned by one procedure for every controller structure and frozen" in the requirements below.
 Together these delimit the gap precisely. It is not that close-proximity control is uncompared, nor
 that the field lacks the methodology. It is that the specific families defined by \emph{how they
 obtain information about the interaction force}, measure it, predict it, or both, have not been placed under common conditions as switch settings of one onboard controller; the closest study places the three information sources under common conditions inside one off-board model predictive controller~\cite{hsieh2025onlineadaptation}.
 
 Such an experiment has requirements that follow directly from the failure modes above: a single
-airframe; identical trajectories and formations across all methods; gains frozen before data
+airframe; identical trajectories and formations across all methods; gains tuned by one procedure for every controller structure and frozen before data
 collection, so that a difference cannot be a tuning artefact; a single definition
 of the residual, measured identically for every controller
 including those that do not use it; and a null condition in which no interaction is present, to
 establish the measurement floor and so distinguish a real effect from noise. Chapter~\ref{ch:setup}
 describes the resulting design.
+
+% -------------------------------------------------------------------------------------
+% NEW (round 4): automatic controller tuning. Every prior-work sentence checked against the held PDFs
+%   (docs/papers/vonprittwitz2024diffquad.pdf p. 1-2, Alg. 1, Tables I-II; cheng2024difftune.pdf
+%   abstract, Sec. IV, VI, VII, App. C, Tables V-VI; krishna2025diffcotune.pdf p. 1-2, Sec. V-B, Figs. 6-7;
+%   stenger2026bo_tuning_review.pdf Sec. 2-3, 4.2, 6.3, 8.1-8.4, p. 22). Logged in CITATION_EDIT_LOG.md.
+\section{Automatic controller tuning}
+\label{sec:rw-tuning}
+
+A comparison of controllers is only as fair as the tuning of each. Section~\ref{sec:rw-eval} noted
+that baselines are rarely tuned for themselves; where tuning for fairness is explicit, in Gu et
+al.~\cite{gu2025comparative}, it is automatic, by Bayesian optimisation, so that no method depends
+on how much effort an expert spent on it. Manual tuning is, in the words of von Prittwitz et al., ``inefficient and
+expert-dependent''~\cite{vonprittwitz2024diffquad}. Two routes to automatic tuning are relevant
+here. Gradient-based methods differentiate the tracking error with respect to the gains and need a
+differentiable model of the controller and the vehicle; black-box methods need only a cost per
+trial. The four works below cover both routes and the step from simulation to flight.
+
+Von Prittwitz et al.~\cite{vonprittwitz2024diffquad} write a quadrotor and a geometric controller as
+one differentiable simulation and tune its twelve diagonal gains by gradient descent on the tracking
+error. With untuned gains a long simulated rollout diverges within a few steps and the gradient is
+useless. They therefore train on short slices of the trajectory first and double the slice length
+whenever the loss stops improving; the gains are kept positive, and the gradients are clipped to
+within ten per cent of the current gain values. Starting from gains that are all one, the tuned
+gains track the training figure-eight better than hand-tuned gains. On three test trajectories the
+result is mixed, and the position error is larger than with the hand-tuned gains on all three; the
+position and velocity gains of the vertical axis barely moved, because the training trajectory did
+not excite that axis. The work is a three-page note, in simulation only.
+
+Cheng et al.~\cite{cheng2024difftune} pose tuning as the minimisation of a tracking loss over the
+controller parameters, subject to the closed-loop dynamics, and solve it by projected gradient
+descent onto a feasible set chosen to keep the system stable. In simulation the gradient comes from
+automatic differentiation of the unrolled system. On a real vehicle that computational graph is
+broken, because each state is measured rather than computed. Their method, DiffTune, therefore
+propagates the sensitivity of the state to the parameters forward along the measured states, using
+the model's Jacobians, and adds an $\mathcal{L}_1$ adaptive controller so that unmodelled
+uncertainty does not bias the gradient. On a \SI{0.63}{\kilo\gram} quadrotor with a geometric
+controller, not a Crazyflie, ten tuning flights reduced the RMSE on a \SI{3}{\metre\per\second}
+circle by a factor of 3.5 against the initial gains. Gains tuned in simulation only, by contrast,
+crashed the real vehicle on the two faster of the three circles once they had been tuned for longer.
+The authors note that systems with actuation limits, such as saturation in magnitude or rate, do
+not meet the method's requirement of differentiable dynamics and controllers.
+
+Krishna et al.~\cite{krishna2025diffcotune}, two of them authors of DiffTune, address the model
+error behind that failure. Their method, DiffCoTune, alternates two steps around each real rollout:
+the simulator's parameters are fitted so that the simulated closed loop reproduces the rollout, and
+the controller is then tuned in the refitted simulator. With a few real rollouts this
+outperformed both tuning in a fixed, mismatched simulator and identifying the simulator once before
+tuning. The demonstrations are a cart-pole and legged robots, not an aerial vehicle, each result is
+a single run, and the work is a preprint.
+
+Stenger et al.~\cite{stenger2026bo} review Bayesian optimisation for controller tuning. The closed
+loop is treated as a black box that returns one cost per trial; a Gaussian-process model of the
+cost and an acquisition function choose the next parameters. No model of the vehicle and no
+gradient are needed, so the approach applies to any controller, and established controller
+structures leave typically fewer than ten interpretable parameters to tune. Crashed trials are
+treated as constraints; a fixed penalty for them is called a simple heuristic that needs expert care
+to keep the cost smooth at the border between crashed and successful trials. For benchmarks the
+review recommends several seeds, a procedure that does not leak information from the test
+instances, and the median and interquartile range, and it suggests a Friedman test followed by
+Wilcoxon signed-rank tests with Holm's correction. It also notes that simulation studies with high-fidelity models ``can be used to
+fairly compare different controller structures'', and that care is needed not to overfit the
+controller to the simulator. The review is a preprint.
+
+Together these works define what a tuning procedure for a comparison needs. The gradient route
+requires a differentiable copy of each controller and of the vehicle
+model~\cite{vonprittwitz2024diffquad,cheng2024difftune}; the black-box route works for any
+controller~\cite{stenger2026bo}. Gains tuned in simulation must be confirmed in
+flight~\cite{cheng2024difftune}; identifying the model once before tuning is weaker than refitting
+it on rollouts of the controller being tuned~\cite{krishna2025diffcotune}; and gains tuned on one
+trajectory do not clearly generalise~\cite{vonprittwitz2024diffquad}. Gu et al.\ use automatic
+tuning to compare online estimators in simulation~\cite{gu2025comparative}; here it is applied to
+controller structures that are compared in flight. Section~\ref{sec:setup-tuning} describes how the
+four works are used.
 
 % -------------------------------------------------------------------------------------
 \section{Summary and gap}
@@ -701,8 +784,8 @@ First, and principally, to the best of our knowledge no study has compared rotor
 but comparable ones, and its reporting conventions --- improvements against each work's own
 baseline, on its own platform, at its own separations --- make the comparison impossible to
 assemble after the fact. This thesis compares the uncompensated baseline, reactive compensation
-(INDI), predictive compensation (geometric+NN) and their hybrid (INDI+NN), and FBL+NN if it is
-implemented.
+(INDI), predictive compensation (geometric+NN) and their hybrid (INDI+NN), and FBL+NN.
+% CHANGED (round 4): FBL+NN implemented ("if it is implemented" removed).
 % CHANGED (round 2, author decision 2): the hybrid is in scope; the gap statement itself is D-03.
 
 % CHANGED (P2-20): minimal factual correction; restructuring of this gap is part of D-03.

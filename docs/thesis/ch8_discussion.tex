@@ -76,7 +76,8 @@ penalty; tie to Section~\ref{sec:res3-limitation} if only logs exist.}
 RQ4 asks, for each compared strategy, what sensing, onboard compute and training data are required,
 and how those costs sit next to tracking and rejection. Section~\ref{sec:res2-effort} and the
 predictive-path subsection supply performance-side numbers; cost includes the rotor-speed source,
-onboard logging, how the network weights are deployed, the tuning time of the shared gain set
+% CHANGED (round 4): "tuning time of the shared gain set".
+onboard logging, how the network weights are deployed, the tuning effort of each controller structure
 (Table~\ref{tab:setup-threats}), and the training-data collection that Strategies~2 and~3 require.
 % CHANGED (P8-02): internal vocabulary replaced by generic wording.
 
@@ -111,10 +112,12 @@ at design time. After flights, the discussion closes the loop: which mitigations
 which residual risks materialised, and which limitations remain unavoidable.
 
 % CHANGED (round 2, author decision 6).
-\paragraph{Tuning and fairness.} One shared gain set, frozen before the comparison, is necessary for
-RQ1; the discussion will report whether any comparison flight required ad-hoc gain changes and, if
-so, exclude or flag those cells, and whether the shared gains appear to have disadvantaged one
-switch combination.
+% CHANGED (round 4): gains from one tuning procedure.
+\paragraph{Tuning and fairness.} Gains tuned by one procedure and frozen before the comparison are
+necessary for RQ1; the discussion will report whether any comparison flight required ad-hoc gain
+changes and, if so, exclude or flag those cells, whether the gains kept by the learned-residual
+switch appear to have disadvantaged one switch combination, and whether the gains tuned in
+simulation transferred to the vehicle.
 
 \paragraph{Measurement floor and null scenarios.} C1--C3 bound how small a reported improvement can
 be before it is indistinguishable from noise; revisiting this prevents over-interpreting marginal
@@ -163,12 +166,14 @@ to be largest.}
 \label{sec:disc-frozen}
 
 % CHANGED (round 2, author decision 6; Strategy 4 renumbered).
-Strategies~0--3 share one controller and one frozen gain set (Section~\ref{sec:ctrl-fairness}). A
-difference between them is therefore a difference between switch combinations of that controller,
-not between the families in the abstract, and it is read against a gain set that was not chosen for
-any one combination. This section states what that implies for the generality of the ranking, what
-the interaction of the two estimates in Strategy~3 implies (Section~\ref{sec:ctrl-s3}), and what the
-absence of Strategy~4 implies for the predictive family (Section~\ref{sec:ctrl-s4}).
+% CHANGED (round 4): tuned gains; Strategy 4 implemented.
+Strategies~0--3 share one controller, and the learned-residual switch keeps the frozen gains of the
+setting it is added to (Section~\ref{sec:ctrl-fairness}). A difference between them is therefore a
+difference between switch combinations of that controller, not between the families in the
+abstract, and the learned residual is read against gains that were not chosen for it. This section
+states what that implies for the generality of the ranking, what the interaction of the two
+estimates in Strategy~3 implies (Section~\ref{sec:ctrl-s3}), and what the second controller
+structure, Strategy~4, implies for the predictive family (Section~\ref{sec:ctrl-s4}).
 
 \todo[color=red!25]{PLACEHOLDER: Interpretation once the comparison exists; any cell flown with
 changed gains is reported here.}

@@ -26,7 +26,8 @@
 This chapter reports the first phase of the study, the systematic comparison on the two-vehicle
 team. Chapter~\ref{ch:setup}
 fixed the platform, scenarios, metrics and protocol; Chapter~\ref{ch:control}
-defined Strategies~0--4, of which Strategies~0--3 are compared. The sections below follow the analysis
+% CHANGED (round 4): all five strategies compared.
+defined Strategies~0--4, all of which are compared. The sections below follow the analysis
 from aggregate tracking metrics through control effort, the predictive residual path, and the
 attribution of effects to a loop, to a summary of when each strategy is preferable. Research
 questions RQ1, RQ2 and RQ4 (Section~\ref{sec:intro-rq}) are answered primarily here; RQ3 is
@@ -58,9 +59,11 @@ second phase. Each
 (scenario, strategy) cell is intended to be repeated $n$ times under interleaved runtime controller
 selection so session effects do not align with strategy choice (Table~\ref{tab:setup-threats}).
 
+% CHANGED (round 4): Strategy 4 compared; gains from one tuning procedure.
 The compared set follows Chapter~\ref{ch:control}: Strategy~0 (uncompensated geometric baseline),
 Strategy~1 (INDI), Strategy~2 (geometric + learned residual) and Strategy~3 (INDI + learned
-residual), one controller with one shared gain set frozen after the hardware gate.
+residual), one controller, and Strategy~4 (FBL + learned residual), a second controller structure;
+the gains of every controller are tuned by one procedure and frozen after the hardware gate.
 % CHANGED (round 2, author decision 1): strategy list; the rest of this D-05 paragraph is unchanged.
 Indicative single flights and partial training-data collection
 exist; the tables and figures in the following sections are reserved for the completed comparison repeats.
@@ -242,7 +245,7 @@ entered without the statistical support of Section~\ref{sec:setup-stats}.}
     Strategy~1 (INDI) & --- & --- & --- & --- \\
     Strategy~2 (pred.\ + geo) & --- & --- & --- & --- \\
     Strategy~3 (INDI + pred.) & --- & --- & --- & --- \\
-    Strategy~4 (FBL; not impl.) & --- & --- & --- & --- \\
+    Strategy~4 (FBL) & --- & --- & --- & --- \\
     \bottomrule
   \end{tabular}
 \end{table}
