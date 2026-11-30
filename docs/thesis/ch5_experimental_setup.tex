@@ -85,7 +85,13 @@ Section~\ref{sec:setup-logging}.
 
 % CHANGED (round 2): rates of the final controller.
 State estimation uses the on-board extended Kalman filter, fed with external pose from a
-motion-capture (mocap) system at \SI{100}{\hertz}. The controller executes onboard at
+motion-capture (mocap) system at \SI{100}{\hertz}: the poses are broadcast to the vehicles over the
+radio and fused with the inertial measurements onboard. This is the architecture of
+Crazyswarm~\cite{preiss2017crazyswarm}; the flight framework used here, Crazyswarm2, builds on it
+with ROS~2~\cite{cobobriesewitz2026lindi}.
+% NEW (round 7): Preiss et al. Sec. II/IV (poses broadcast with three radios, most computation onboard,
+%   trajectories sent as polynomials), Sec. VI (onboard EKF of mocap and IMU, 500 Hz); Cobo-Briesewitz et al.
+%   Sec. 5.1 ("Crazyswarm2 which is based on Crazyswarm ... but uses ROS 2"). The controller executes onboard at
 \SI{500}{\hertz} within the \SI{1}{\kilo\hertz} main loop of the flight software; the dataset is
 recorded at \SI{500}{\hertz}, and the learned model is evaluated at \SI{100}{\hertz}
 (Chapter~\ref{ch:control}).
@@ -130,8 +136,9 @@ would make later strategies incomparable with earlier ones.
 
 The scenarios are parameterised rather than hard-coded, separations, offsets and speeds are
 arguments, so that a separation sweep is the same scenario at different parameters rather than
-a different scenario. Each is compiled to a per-vehicle polynomial trajectory and uploaded through
-the standard trajectory interface before take-off. The commanded relative geometry between any two vehicles is known in advance from
+a different scenario. Each is compiled to a per-vehicle piecewise-polynomial trajectory, uploaded
+through the standard trajectory interface before take-off and evaluated onboard, as in the
+Crazyswarm architecture~\cite{preiss2017crazyswarm}. The commanded relative geometry between any two vehicles is known in advance from
 the scenario definition, which the analysis uses to define its windows
 (Section~\ref{sec:setup-metrics}).
 
