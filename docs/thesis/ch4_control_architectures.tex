@@ -357,11 +357,12 @@ from the comparison flights, so that the learned model is never evaluated on its
 \eqref{eq:ctrl-ades}. It is formed as in \eqref{eq:model-ares} from two accelerations: the
 acceleration the rotors are producing, computed from the four measured rotor speeds,
 \begin{equation*}
-  a_{\mathrm{rot}} = \frac{1}{m}\Big(\sum_{k=1}^{4} k_t \varpi_k^2\Big) R e_3 - g e_3 ,
+  a_{\mathrm{model}} = \frac{1}{m}\Big(\sum_{k=1}^{4} k_t \varpi_k^2\Big) R e_3 - g e_3 ,
 \end{equation*}
+% CHANGED (round 6): a_rot renamed a_model, the symbol of Chapter 3 (one name per quantity).
 and the measured acceleration $a_{\mathrm{meas}}$, the accelerometer reading rotated into the world
 frame with the estimated attitude and with gravity removed. Both pass identical second-order Butterworth low-pass filters at \SI{30}{\hertz},
-sampled at \SI{500}{\hertz}, and $a_{\mathrm{res},f} = a_{\mathrm{meas},f} - a_{\mathrm{rot},f}$.
+sampled at \SI{500}{\hertz}, and $a_{\mathrm{res},f} = a_{\mathrm{meas},f} - a_{\mathrm{model},f}$.
 Switch~B adds to the torque \eqref{eq:ctrl-tau-geo} the measured-moment correction
 %
 \begin{equation}
@@ -383,7 +384,7 @@ The correction is added to the full geometric torque; it does not replace the to
 \paragraph{Why the terms reject the disturbance.} For the force, substituting
 $a_{\mathrm{res},f}$ into $f R e_3 = m\,a_{\mathrm{cmd}}$ gives
 \begin{equation*}
-  f R e_3 = m\,(a_{\mathrm{des}} + g e_3) - m\,(a_{\mathrm{meas},f} - a_{\mathrm{rot},f})
+  f R e_3 = m\,(a_{\mathrm{des}} + g e_3) - m\,(a_{\mathrm{meas},f} - a_{\mathrm{model},f})
           = f_{\mathrm{cur},f} R e_3 + m\,(a_{\mathrm{des}} - a_{\mathrm{meas},f}),
 \end{equation*}
 with $f_{\mathrm{cur}} = \sum_k k_t \varpi_k^2$ the thrust being produced: the new thrust vector is
@@ -517,7 +518,7 @@ $\hat a_{\mathrm{res}}$, and the two are \emph{added}, not partitioned; in the a
 vertical disturbance, the residual force of the interaction, and the question is how they combine.
 The measured residual is formed from the rotor speeds the vehicle actually has
 (Section~\ref{sec:model-measure}), so it equals the residual force at the current state whatever
-the controller commands: a prediction that raises the thrust raises $a_{\mathrm{rot}}$ and
+the controller commands: a prediction that raises the thrust raises $a_{\mathrm{model}}$ and
 $a_{\mathrm{meas}}$ alike and leaves $a_{\mathrm{res}}$ unchanged. The two terms therefore add.
 The increment form shows what that means. With switch~C, the force increment of
 Section~\ref{sec:ctrl-s1} becomes

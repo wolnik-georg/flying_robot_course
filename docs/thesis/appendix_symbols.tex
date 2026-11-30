@@ -17,7 +17,7 @@
     $f_{\mathrm{res}}$, $\tau_{\mathrm{res}}$ & \si{\newton}, \si{\newton\metre} & residual force and moment (eq.~\eqref{eq:model-trans}) \\
     $a_{\mathrm{res}}$ & \si{\metre\per\second\squared} & measured residual acceleration $f_{\mathrm{res}}/m$ (eq.~\eqref{eq:model-ares}); $a_{\mathrm{res},f}$ after the filters \\
     $a_{\mathrm{meas}}$ & \si{\metre\per\second\squared} & accelerometer reading rotated to the world frame, gravity removed \\
-    $a_{\mathrm{model}}$, $a_{\mathrm{rot}}$ & \si{\metre\per\second\squared} & acceleration the rotors produce by the nominal model (Ch.~\ref{ch:model} and Ch.~\ref{ch:control}, same quantity) \\
+    $a_{\mathrm{model}}$ & \si{\metre\per\second\squared} & acceleration the rotors produce by the nominal model (eq.~\eqref{eq:model-ares}); $a_{\mathrm{model},f}$ after the filters \\
     $\hat a_{\mathrm{res}}$ & \si{\metre\per\second\squared} & learned prediction of the vertical residual (eq.~\eqref{eq:model-deepsets}) \\
     $\phi_S$, $\phi_G$, $\rho$ & -- & neighbour, ground and output networks of the deep set \\
     $\mathcal{N}_i$ & -- & neighbours admitted by the input gate (Sec.~\ref{sec:model-guards}) \\
