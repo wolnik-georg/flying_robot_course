@@ -1,0 +1,34 @@
+% Figure: the deep-set residual model of Strategies 2 and 3 (eq. model-deepsets). NEW (round 7, 2026-11-30).
+% Layer widths and gate as stated in ch3 Sec. model-deepsets / model-guards (code: ns2_residual.c, residual_nn.rs).
+\begin{figure}[t]
+  \centering
+  \resizebox{\linewidth}{!}{%
+  \begin{tikzpicture}[font=\small, >=Stealth,
+      box/.style={draw, rounded corners=2pt, align=center, minimum height=10mm, inner sep=3pt},
+      net/.style={box, fill=gray!10},
+      sum/.style={draw, circle, inner sep=0pt, minimum size=6mm}]
+    \node[box] (n1) at (0,1.2) {neighbour 1\\$p_1 - p_i,\ v_1 - v_i$};
+    \node[box] (n2) at (0,0) {neighbour 2\\$p_2 - p_i,\ v_2 - v_i$};
+    \node[box] (own) at (0,-1.6) {own state\\$-z_i,\ -v_i$};
+    \node[box] (gate) at (3.3,0.6) {input gate\\$\lvert\Delta x\rvert, \lvert\Delta y\rvert < \SI{0.2}{\metre}$\\$\lvert\Delta v_x\rvert < \SI{1.5}{\metre\per\second}$};
+    \node[net] (phs) at (6.9,0.6) {$\phi_S$ (each neighbour)\\$6 \to 25 \to 40 \to 40 \to 20$};
+    \node[net] (phg) at (6.9,-1.6) {$\phi_G$\\$4 \to 25 \to 40 \to 40 \to 20$};
+    \node[sum] (s) at (9.6,-0.5) {$\Sigma$};
+    \node[net] (rho) at (12.1,-0.5) {$\rho$\\$20 \to 40 \to 40 \to 40 \to 1$};
+    \node[box] (out) at (15.3,-0.5) {scale to m/s$^2$,\\bound $\pm\bar a$\\$\Rightarrow \hat a_{\mathrm{res},z}$};
+    \draw[->] (n1.east) -- (gate.west |- n1.east);
+    \draw[->] (n2.east) -- (gate.west |- n2.east);
+    \draw[->] (gate) -- (phs);
+    \draw[->] (own) -- (phg);
+    \draw[->] (phs.east) -| (s.north);
+    \draw[->] (phg.east) -| (s.south);
+    \draw[->] (s) -- node[above]{$\mathbb{R}^{20}$} (rho);
+    \draw[->] (rho) -- (out);
+  \end{tikzpicture}}
+  \caption{The learned residual model of Strategies~2 and~3, eq.~\eqref{eq:model-deepsets}. Each admitted
+    neighbour is embedded by the same network $\phi_S$, the vehicle's own height and velocity by
+    $\phi_G$; the embeddings are summed, and $\rho$ maps the sum to the vertical residual. The sum makes
+    the output independent of the order of the neighbours and defined for any number of them (at most
+    three are considered).}
+  \label{fig:model-deepset}
+\end{figure}

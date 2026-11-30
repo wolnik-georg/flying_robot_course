@@ -580,6 +580,59 @@ all three axes.
 % CHANGED (round 5): variants 4a/4b/4c (Hsieh et al. Sec. 5.2: Nominal-, ROM-, Learned-FBL); ROM
 %   source Hsieh et al. Sec. 4 ("adapted from the pairwise downwash model in Chee et al. (2024)",
 %   airflow velocity after Bauersfeld et al. 2024).
+% NEW (round 7, 2026-11-30): the law as equations. Sources: Hsieh et al. eqs. (10), (13)-(18), (21)-(22) and
+%   Sec. 5.2; Chee et al. eqs. (5)-(6); the authors' code as recorded in docs/fbl/PORT_SPEC.md Sec. 2 and the
+%   2026-11-04 update (thrust projected on the measured body z axis, floor 0.01 N, geometry |dz| and r,
+%   up to three neighbours summed, alpha-beta-gamma acceleration estimate, real tick time).
+In equations, with the position error $p - p_r$ to the reference $p_r$ and diagonal gains
+$\kappa_p$, $\kappa_d$ and $\kappa_i$ (written with $\kappa$ to keep them apart from the gains of the
+common controller), the acceleration and the jerk commands are
+%
+\begin{align}
+  a_c &= a_r - \kappa_p (p - p_r) - \kappa_d (v - v_r) - \kappa_i \!\int\! (p - p_r)\,\mathrm{d}t ,
+  \label{eq:ctrl-fbl-acc}\\
+  j_c &= j_r - \kappa_p (v - v_r) - \kappa_d (\tilde a - a_r) - \kappa_i (p - p_r) ,
+  \label{eq:ctrl-fbl-jerk}
+\end{align}
+%
+where $a_r$ and $j_r$ are the reference acceleration and jerk and $\tilde a$ is the vehicle's
+acceleration estimated from the measured velocity by an $\alpha$-$\beta$-$\gamma$
+filter~\cite{hsieh2026flatness}. With the predicted residual force $\hat f$ and its time derivative
+$\dot{\hat f}$, the collective thrust and the body rates about the $x$ and $y$ axes are
+%
+\begin{align}
+  f &= \max\!\Big( \big(m (a_c + g e_3) - \hat f\big)^{\!\top} R e_3 ,\; f_{\min} \Big) ,
+  \label{eq:ctrl-fbl-thrust}\\
+  \omega_{xy} &= \frac{1}{f}\, e_3 \times R^\top \big( m\, j_c - \dot{\hat f} \big) ,
+  \label{eq:ctrl-fbl-rates}
+\end{align}
+%
+with a floor $f_{\min} = \SI{0.01}{\newton}$, and the yaw rate follows from the reference heading.
+Equations~\eqref{eq:ctrl-fbl-thrust} and~\eqref{eq:ctrl-fbl-rates} are the flatness map of Hsieh et
+al.\ with the residual subtracted~\cite{hsieh2026flatness}; their paper writes the thrust as the norm
+of the bracket, and the code the authors shared projects it on the measured body axis $R e_3$, as
+here. Because $\hat f$ depends only on the positions and velocities of the vehicles, its derivative
+follows from the chain rule, $\dot{\hat f} = (\partial \hat f / \partial \xi)\,\dot\xi$ with $\xi$
+the stacked positions and velocities, and the thrust and the rates remain algebraic functions of the
+flat outputs~\cite{hsieh2026flatness}. The three variants differ only in $\hat f$:
+%
+\begin{equation}
+  \hat f =
+  \begin{cases}
+    0 & \text{Strategy 4a,}\\[2pt]
+    \sum_{j} \hat f_d(h_j) & \text{Strategy 4b,}\\[2pt]
+    \sum_{j} \big( \hat f_d(h_j) + \hat f_\Theta(h_j) \big) & \text{Strategy 4c,}
+  \end{cases}
+  \label{eq:ctrl-fbl-res}
+\end{equation}
+%
+summed over at most three neighbours $j$, with $h_j = (\lvert\Delta z_j\rvert, \Delta r_j)$ the
+vertical and the horizontal distance to neighbour $j$. The physical model $\hat f_d$ integrates the
+drag $C_D \tfrac12 \rho V^2$ of the jet's airflow speed $V(\Delta z, \Delta r)$ over the disc of the
+vehicle~\cite{chee2024knodedwmpc,bauersfeld2024airflow}, with one drag coefficient $C_D$. The network
+$\hat f_\Theta$ maps the two distances through one hidden layer of four units with a smooth
+activation to three outputs, which are rotated from the frame of the airflow into the world
+frame~\cite{hsieh2026flatness}.
 A residual torque is computed and recorded but not applied,
 since the rate controller handles the torques. The law runs on the vehicle at \SI{500}{\hertz}.
 Apart from the parameters of this vehicle --- gains, mass, inertia, drag coefficient and network
