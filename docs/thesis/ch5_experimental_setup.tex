@@ -347,8 +347,14 @@ the gains are then tuned in the refitted simulator. One round consists of four s
   \item \textbf{Tune.} The gains are changed by gradient descent on the tracking cost through the
         fitted simulator. The gradient is obtained from a differentiable copy of the controller and
         of the vehicle model, checked against the flight software's own controller code before use.
-  \item \textbf{Check.} The new gain set is first flown in the fitted simulator as a safety check,
-        and only then on the vehicle, where it becomes the first step of the next round.
+  \item \textbf{Check.} The new gain set is first flown in the fitted simulator on the tuning
+        flights, with the abort rules applied to every simulated flight (a crash, a tilt above
+        \SI{25}{\degree} for \SI{0.5}{\second}, or a descent below \SI{0.25}{\metre}). It passes
+        when it shows no abort event that the best set flown so far does not show in the same flight
+        as well. A set that fails is not flown without a decision of the operator, and the default is
+        to fly the best set again. A set that passes is flown on the vehicle, where it becomes the
+        first step of the next round.
+% CHANGED (round 7): check rule from experiments/diffcotune/lab/preview.py (Stage 8b, docstring and constants).
 \end{enumerate}
 The first round starts from the default gains of Table~\ref{tab:ctrl-params}. Over the rounds, the
 gain set with the lowest cost on the real flights is kept. Figure~\ref{fig:setup-tuning} summarises
@@ -356,11 +362,51 @@ one round.
 % NEW (round 6): Figure fig:setup-tuning.
 \input{fig_tuning}
 
-\paragraph{The cost.} The tracking cost is the squared position error plus the attitude error
-function $\Psi$ of Chapter~\ref{ch:related} between the attitude flown and the desired attitude,
-averaged over each flight and over the tuning flights. It is the loss that Cheng et al.\ used
-for tuning on hardware~\cite{cheng2024difftune}. The attitude term makes the cost sensitive to
-oscillations of the attitude loop, which a position error alone can hide.
+\paragraph{The two objectives.} Let $\theta$ be the gains, $\beta$ the fitted simulator parameters,
+and $k = 1, \dots, K$ the tuning flights of a round, each sampled at instants $t \in T_k$. The fit
+step minimises the mismatch between the recorded states $x^{\mathrm{real}}$ and the states
+$x^{\mathrm{sim}}(\theta_l, \beta)$ that the simulator produces when it flies the same gains
+$\theta_l$ on the same references,
+%
+\begin{equation}
+  J_{\mathrm{fit}}(\beta) = \frac{1}{K} \sum_{k=1}^{K} \frac{1}{\lvert T_k\rvert} \sum_{t \in T_k}
+    \big\lVert x^{\mathrm{sim}}_{k,t}(\theta_l, \beta) - x^{\mathrm{real}}_{k,t} \big\rVert^2 ,
+  \label{eq:setup-jfit}
+\end{equation}
+%
+where $x$ stacks position, velocity, attitude and angular rate, summed without weights. The tune
+step minimises the tracking cost of the simulated flights in the fitted simulator,
+%
+\begin{equation}
+  J_{\mathrm{track}}(\theta) = \frac{1}{K} \sum_{k=1}^{K} \frac{1}{\lvert T_k\rvert} \sum_{t \in T_k}
+    \Big( \big\lVert p_{k,t}(\theta, \beta_{l+1}) - p_{\mathrm{cmd},k,t} \big\rVert^2
+    + \Psi\big(R_{k,t}, R_{\mathrm{des},k,t}\big) \Big) ,
+  \label{eq:setup-jtrack}
+\end{equation}
+%
+with the attitude error function $\Psi$ of Section~\ref{sec:rw-baseline}. This is the loss that
+Cheng et al.\ used for tuning on hardware~\cite{cheng2024difftune}; the attitude term makes the cost
+sensitive to oscillations of the attitude loop, which a position error alone can hide. One round is
+therefore the alternating update of Krishna et al.~\cite{krishna2025diffcotune},
+%
+\begin{equation}
+  \beta_{l+1} = \arg\min_{\beta} J_{\mathrm{fit}}(\beta), \qquad
+  \theta_{l+1} = \arg\min_{\theta \in [0.9\,\theta_l,\; 1.1\,\theta_l]} J_{\mathrm{track}}(\theta),
+  \label{eq:setup-round}
+\end{equation}
+%
+where the box is taken element by element. Both minimisations are carried out approximately, by a
+fixed number of steps of a gradient method (Adam), with the gradient obtained by automatic
+differentiation through the differentiable copy of the controller and the vehicle model; the best
+iterate of each step is kept. The simulator parameters are optimised as logarithms of factors
+relative to the calibrated values, so that they stay positive. The cost of a round on the real
+vehicle is $J_{\mathrm{track}}$ evaluated on the recorded flights instead of the simulated ones, and
+it decides which gain set is kept.
+% NEW (round 7): formalisation. Sources: docs/diffcotune_decisions_2026-11-23.md (decisions 1-4),
+%   experiments/diffcotune/lab/v21/REPORT_round1.md (J_sysId parts p, v, q, w unweighted; cost = pos + att with
+%   att = 2(1 - <q, q*>^2) = 1 - cos(angle) = Psi), branch desk/s1-simulator-gap REPORT_74 (fit: Adam, lr 0.01,
+%   51 evaluations, best iterate), lab/preview.py (beta as log factors). The step count of the tune step and
+%   the noise setting are under CONFIRM-AFTER-DECISION (j).
 
 \paragraph{The fitted simulator parameters.} A thrust factor, the time constant of the motors, and
 the strength of the downwash and of the wake of the upper vehicle are fitted for every controller;
@@ -371,8 +417,8 @@ on a cart-pole and on legged robots, not on an aerial vehicle, and Cheng et al.\
 simulator~\cite{krishna2025diffcotune,cheng2024difftune}. Each controller has its own fitted
 simulator.
 
-\paragraph{The step limit.} In every round each gain may change by at most ten per cent,
-$\theta_{\mathrm{new}} \in [0.9\,\theta, 1.1\,\theta]$. This is the trust region that Cheng et al.\
+\paragraph{The step limit.} The box in~\eqref{eq:setup-round} lets each gain change by at most ten
+per cent in a round. This is the trust region that Cheng et al.\
 used on hardware, where it keeps the gains positive and the change between two flights small; von
 Prittwitz et al.\ clip their gradients to the same ten per cent of the current
 value~\cite{cheng2024difftune,vonprittwitz2024diffquad}. Because the simulator is imperfect, the
@@ -394,7 +440,7 @@ than \SI{25}{\degree} for \SI{0.5}{\second}.
 
 \paragraph{The simulator.} The simulator runs the flight software's own controller code in closed
 loop with a model of the vehicle: rigid-body dynamics, motor lag, the delays of the command and of
-the state estimate, sensor noise, and the downwash of the upper vehicle. Its base is frozen before
+the state estimate, sensor noise, and the downwash of the upper vehicle. Appendix~\ref{app:simulator} describes it. Its base is frozen before
 the tuning of the compared controllers starts and is the same for every controller; only the fitted
 parameters above change from round to round.
 

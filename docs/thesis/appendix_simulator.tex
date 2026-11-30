@@ -1,0 +1,39 @@
+% Appendix: the simulator used for the gain tuning. NEW (round 7, 2026-11-30). Structure from
+% simulator/docs/MODEL.md (package frsim, branch simulator) and the fitted parameters of protocol v2.1;
+% numerical values of the frozen base are not stated until the freeze manifest exists.
+\chapter{The simulator used for tuning}
+\label{app:simulator}
+
+The simulator flies the flight software's own controller code, compiled for the computer, in a
+model of the vehicle; one simulated flight consists of take-off, the scenario and landing. It is
+not used to evaluate any strategy (Section~\ref{sec:setup-sim}); its only role is the tuning of
+Section~\ref{sec:setup-tuning}.
+
+\paragraph{One step.} The model advances in steps of \SI{1}{\milli\second}. In each step, in this
+order: the flight plan gives the reference of the lower vehicle and the position and velocity of
+the upper one; the sensor model produces position and velocity with noise and delay, the gyro with
+vibration noise and, for the common controller, the accelerometer and the rotor-speed telemetry;
+the controller computes force and torque commands at its own rate; the mixer of the flight software
+turns them into four motor commands, which arrive after a command delay; each motor produces a force
+by a quadratic thrust law limited by the available force, followed by a first-order lag; while the
+upper vehicle is above, the downwash adds a vertical force and a torque on the lower vehicle; and an
+explicit Euler step advances position, velocity, attitude and body rates.
+
+\paragraph{The downwash model.} The vertical downwash force is produced by the learned interaction
+model of Strategies~2 and~3, multiplied by a scale factor, and the torque by a model of the lift lost
+by each rotor in the plume of the upper vehicle. The interaction in the simulator is therefore of the
+same family as the model being compared, which is one reason why the simulator is never used to
+validate a strategy.
+
+\paragraph{Calibration and fitted parameters.} The base model was calibrated once on flights with the
+default gains and is frozen before the tuning of the compared controllers. In each round of the
+tuning, five parameters are fitted on top of it (Section~\ref{sec:setup-tuning}): the gain of the
+thrust law, the motor time constant, the scale of the downwash force, the scale of the plume
+amplitude and, for Strategies~1 and~3, the delay of the rotor-speed telemetry. Mass, inertia, the
+force limit of the mixer and the command delay stay fixed.
+
+\paragraph{Known limitation.} The simulator reproduces ordinary flight closely but is too forgiving
+at the edge at which the INDI settings begin to oscillate (Section~\ref{sec:setup-tuning}).
+
+\todo[inline]{After the freeze: the values of the frozen base (thrust law, available force, motor lag,
+delays, noise levels, downwash and plume parameters) with the identifier of the freeze manifest.}
