@@ -252,6 +252,10 @@ Each heading in the .tex files carries a comment `% SOURCE: <file>:<label or hea
 2. Remove the results section Loop attribution (draft sec:res2-attribution) for now.
 3. Vehicle scope two, then three vehicles: remove draft sections sec:res3-n4sketch and sec:res3-limitation, rename Chapter 7 to Three-Robot Results, and remove every mention of larger teams elsewhere in the draft (text, future work).
 
+## One-sentence previews (2026-12-02)
+
+Every chapter and section carries one short sentence (comment line % PREVIEW above it) saying what it will contain. The sentences describe content only, never results. They are replaced by the real text when content is moved.
+
 ## Plain wording (2026-12-02, official version only)
 
 All headings were rewritten in plain words (for example Threats to validity -> Limitations of the study; Regimes -> slow and fast interaction; drones instead of robots or vehicles). The previous wording of each changed heading is in the notes above, so the draft labels can still be matched.
