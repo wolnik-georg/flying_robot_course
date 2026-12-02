@@ -1,0 +1,39 @@
+% OFFICIAL thesis version, shared with the supervisor. Created 2026-12-02 as a skeleton: headings only.
+% Content moves in from the unofficial draft (docs/thesis/) step by step, by author decision;
+% the state of each heading is tracked in OFFICIAL_SYNC.md. This folder never \inputs from docs/thesis/.
+\input{preamble_official}
+\begin{document}
+\pagenumbering{Alph}
+\input{titlepage_official}
+% SOURCE: abstract.tex
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+\clearpage
+% SOURCE: thesis_draft.tex (\tableofcontents)
+\tableofcontents
+% SOURCE: new (not yet in the draft)
+\listoffigures
+% SOURCE: new (not yet in the draft)
+\listoftables
+% SOURCE: appendix_symbols.tex (abbreviations table, moved to the front matter)
+\chapter*{List of abbreviations}
+\addcontentsline{toc}{chapter}{List of abbreviations}
+\cleardoublepage
+\pagenumbering{arabic}
+\input{ch1_introduction}
+\input{ch2_related_work}
+\input{ch3_system_modelling}
+\input{ch4_control_architectures}
+\input{ch5_experimental_setup}
+\input{ch6_results_2robot}
+\input{ch7_results_multirobot}
+\input{ch8_discussion}
+\input{ch9_conclusion}
+\appendix
+\input{appendix_symbols}
+\input{appendix_artefacts}
+\input{appendix_simulator}
+% SOURCE: thesis_draft.tex (\bibliography{../references}); empty until a references.bib copy is added here
+\chapter*{Bibliography}
+\addcontentsline{toc}{chapter}{Bibliography}
+\end{document}

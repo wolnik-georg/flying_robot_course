@@ -1,0 +1,32 @@
+% Preamble of the OFFICIAL thesis version (copied from docs/thesis/preamble_draft.tex on 2026-12-02;
+% kept independent of the draft: edit here, never \input from docs/thesis/).
+\documentclass[11pt,a4paper]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+% siunitx if available; otherwise minimal stand-ins, so a chapter builds on a machine
+% without texlive-science. The real thesis preamble should require siunitx properly.
+\IfFileExists{siunitx.sty}{\usepackage{siunitx}}{%
+  \providecommand{\SI}[2]{##1\,##2}%
+  \providecommand{\si}[1]{##1}%
+  \providecommand{\num}[1]{##1}%
+  \providecommand{\SIrange}[3]{##1--##2\,##3}%
+  \providecommand{\percent}{\%}%
+  \providecommand{\centi}{c}\providecommand{\milli}{m}\providecommand{\kilo}{k}%
+  \providecommand{\metre}{m}\providecommand{\second}{s}\providecommand{\hour}{h}%
+  \providecommand{\gram}{g}\providecommand{\hertz}{Hz}\providecommand{\newton}{N}%
+  \providecommand{\degree}{$^\circ$}\providecommand{\per}{/}\providecommand{\squared}{$^2$}%
+}
+\usepackage{array}
+\usepackage{booktabs}
+\IfFileExists{makecell.sty}{\usepackage{makecell}}{\providecommand{\makecell}[2][]{#2}}
+\usepackage{graphicx}
+\usepackage[margin=3cm]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage[textsize=small]{todonotes}
+\usepackage{tikz}
+\IfFileExists{microtype.sty}{\usepackage{microtype}}{}
+\setlength{\emergencystretch}{2em}
+\usetikzlibrary{arrows.meta,positioning,calc}
+\presetkeys{todonotes}{inline,backgroundcolor=yellow!30}{}
