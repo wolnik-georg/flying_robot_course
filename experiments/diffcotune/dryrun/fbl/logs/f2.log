@@ -64,3 +64,14 @@
 21:16:41 f2.sh start
 21:16:41 start dryF_both (MemAvailable 18.4 GB)
 22:47:57 STOP by fbl agent: noisy A1 J rose 2 rounds in a row (rule B stop rule); exact PIDs 225372 212094 212093 212092 212091 212088 212086 212083 212075 
+15:31:20 PAUSE for lab by user: stopped PIDs 331407 331410 331411 331413 331419 331423 331425 331440-331445 336190 336193-336196 331911 338034 (F2h tests: a regressF2 S0 half-way, b rom r0 half-way: stopped for lab, rerun from scratch)
+01:59:23 --- restart after F2h fit rule (dryF_both from scratch; previous run kept as logs/dryF_both.log.F2g_stopped_r2 and results/loop_FBL_FBLboth_ours_strict_stopped_r2.json)
+01:59:23 f2.sh start
+01:59:23 start dryF_both (MemAvailable 18.3 GB)
+04:23:05 done dryF_both rc 0
+04:23:05 start rtestF_both (MemAvailable 18.6 GB)
+04:55:06 done rtestF_both rc 0
+04:55:06 start gate9F_both (MemAvailable 18.3 GB)
+05:07:46 done gate9F_both rc 1
+05:07:46 gate9F_both rc 1 (FAIL of a gate or regression, or a failed job): queue stopped
+15:43:08 stopped for lab (S0 ref killed by user decision, partial file = PARTIAL_killed2); rerun from scratch
