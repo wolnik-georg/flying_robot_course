@@ -30,34 +30,34 @@ Each heading in the .tex files carries a comment `% SOURCE: <file>:<label or hea
 | 2.2 | section | How the airflow of one drone affects another | ch2_related_work.tex:sec:rw-physics | skeleton |
 | 2.3 | section | Measuring the disturbance during flight | ch2_related_work.tex:sec:rw-reactive | skeleton |
 | 2.4 | section | Predicting the disturbance from the neighbours' positions | ch2_related_work.tex:sec:rw-predictive | skeleton |
-| 2.4.1 | subsection | Adding up the effect of each neighbour | ch2_related_work.tex:sec:rw-superposition (a labelled paragraph in the draft) | skeleton |
+| (in 2.4) | (left out) | Adding up the effect of each neighbour | ch2_related_work.tex:sec:rw-superposition (a labelled paragraph in the draft) | skeleton |
 | 2.5 | section | How the prediction is used by the controller | ch2_related_work.tex:sec:rw-inject | skeleton |
 | 2.6 | section | Learning the correction directly (reinforcement learning) | ch2_related_work.tex:sec:rw-rl | skeleton |
 | 2.7 | section | Combining measurement and prediction | ch2_related_work.tex:sec:rw-hybrid | skeleton |
 | 2.8 | section | How published methods are tested | ch2_related_work.tex:sec:rw-eval | skeleton |
-| 2.8.1 | subsection | Existing comparisons | ch2_related_work.tex:sec:rw-existing-comparisons (a labelled paragraph in the draft) | skeleton |
+| (in 2.8) | (left out) | Existing comparisons | ch2_related_work.tex:sec:rw-existing-comparisons (a labelled paragraph in the draft) | skeleton |
 | 2.9 | section | Automatic tuning of controller gains | ch2_related_work.tex:sec:rw-tuning | skeleton |
 | 2.10 | section | Summary and what is missing | ch2_related_work.tex:sec:rw-gap | skeleton |
 | 3 | chapter | Drone Model and Disturbance Force | ch3_system_modelling.tex:ch:model | skeleton |
 | 3.1 | section | Notation | ch3_system_modelling.tex:sec:model-notation | skeleton |
 | 3.2 | section | Drone motion model with a disturbance term | ch3_system_modelling.tex:sec:model-dynamics | skeleton |
 | 3.3 | section | Measuring the disturbance | ch3_system_modelling.tex:sec:model-measure | skeleton |
-| 3.3.1 | subsection | What the measurement needs and when it fails | ch3_system_modelling.tex:sec:model-measure-fail | skeleton |
-| 3.3.2 | subsection | Sign of the correction in the controller | ch3_system_modelling.tex:sec:model-sign | skeleton |
+| (in 3.3) | (left out) | What the measurement needs and when it fails | ch3_system_modelling.tex:sec:model-measure-fail | skeleton |
+| (in 3.3) | (left out) | Sign of the correction in the controller | ch3_system_modelling.tex:sec:model-sign | skeleton |
 | 3.4 | section | Predicting the disturbance from the neighbours' positions | ch3_system_modelling.tex:sec:model-deepsets | skeleton |
-| 3.4.1 | subsection | The neural network (deep sets) | ch3_system_modelling.tex: subsection "Deep-sets parameterisation" | skeleton |
-| 3.4.2 | subsection | Adding up the effect of each neighbour | ch3_system_modelling.tex:sec:model-superposition | skeleton |
-| 3.4.3 | subsection | Which neighbours enter the network | ch3_system_modelling.tex:sec:model-guards | skeleton |
-| 3.4.4 | subsection | Scaling of the network inputs | ch3_system_modelling.tex: subsection "Normalisation" | skeleton |
+| (in 3.4) | (left out) | The neural network (deep sets) | ch3_system_modelling.tex: subsection "Deep-sets parameterisation" | skeleton |
+| (in 3.4) | (left out) | Adding up the effect of each neighbour | ch3_system_modelling.tex:sec:model-superposition | skeleton |
+| (in 3.4) | (left out) | Which neighbours enter the network | ch3_system_modelling.tex:sec:model-guards | skeleton |
+| (in 3.4) | (left out) | Scaling of the network inputs | ch3_system_modelling.tex: subsection "Normalisation" | skeleton |
 | 3.5 | section | Assumptions and their limits | ch3_system_modelling.tex:sec:model-assumptions | skeleton |
 | 3.6 | section | Summary | ch3_system_modelling.tex:sec:model-summary | skeleton |
 | 4 | chapter | The Compared Controllers | ch4_control_architectures.tex:ch:control | skeleton |
 | 4.1 | section | The shared base controller | ch4_control_architectures.tex:sec:ctrl-common | skeleton |
-| 4.1.1 | subsection | Position control | ch4_control_architectures.tex: subsection "Position loop" | skeleton |
-| 4.1.2 | subsection | Attitude control | ch4_control_architectures.tex: subsection "Attitude loop" | skeleton |
-| 4.1.3 | subsection | Gains and parameters | ch4_control_architectures.tex: subsection "Parameters" | skeleton |
-| 4.1.4 | subsection | Update rates | ch4_control_architectures.tex: subsection "Rates" | skeleton |
-| 4.1.5 | subsection | Choosing the strategy with on/off switches | ch4_control_architectures.tex:sec:ctrl-runtime | skeleton |
+| (in 4.1) | (left out) | Position control | ch4_control_architectures.tex: subsection "Position loop" | skeleton |
+| (in 4.1) | (left out) | Attitude control | ch4_control_architectures.tex: subsection "Attitude loop" | skeleton |
+| (in 4.1) | (left out) | Gains and parameters | ch4_control_architectures.tex: subsection "Parameters" | skeleton |
+| (in 4.1) | (left out) | Update rates | ch4_control_architectures.tex: subsection "Rates" | skeleton |
+| (in 4.1) | (left out) | Choosing the strategy with on/off switches | ch4_control_architectures.tex:sec:ctrl-runtime | skeleton |
 | 4.2 | section | Strategy 0: baseline without correction | ch4_control_architectures.tex:sec:ctrl-s0 | skeleton |
 | 4.3 | section | Strategy 1: correcting with the measured disturbance (INDI) | ch4_control_architectures.tex:sec:ctrl-s1 | skeleton |
 | 4.4 | section | Strategy 2: correcting with a predicted disturbance (neural network) | ch4_control_architectures.tex:sec:ctrl-s2 | skeleton |
@@ -78,18 +78,18 @@ Each heading in the .tex files carries a comment `% SOURCE: <file>:<label or hea
 | 6.1 | section | Drones and hardware | ch5_experimental_setup.tex:sec:setup-platform | skeleton |
 | 6.2 | section | Flight area | ch5_experimental_setup.tex:sec:setup-volume | skeleton |
 | 6.3 | section | The flight scenarios | ch5_experimental_setup.tex:sec:setup-scenarios | skeleton |
-| 6.3.1 | subsection | Reference flights at the same height | ch5_experimental_setup.tex:sec:setup-null | skeleton |
-| 6.3.2 | subsection | Slow and fast interaction covered by the scenarios | ch5_experimental_setup.tex: subsection "Regimes, and why the library spans them" | skeleton |
+| (in 6.3) | (left out) | Reference flights at the same height | ch5_experimental_setup.tex:sec:setup-null | skeleton |
+| (in 6.3) | (left out) | Slow and fast interaction covered by the scenarios | ch5_experimental_setup.tex: subsection "Regimes, and why the library spans them" | skeleton |
 | 6.4 | section | Recording the data | ch5_experimental_setup.tex:sec:setup-logging | skeleton |
-| 6.4.1 | subsection | Why the data are recorded on the drone | ch5_experimental_setup.tex: subsection "Why the dataset is recorded onboard" | skeleton |
-| 6.4.2 | subsection | What is recorded | ch5_experimental_setup.tex:sec:setup-recorded | skeleton |
-| 6.4.3 | subsection | Matching the clocks of the drones | ch5_experimental_setup.tex: subsection "Time alignment across vehicles" | skeleton |
+| (in 6.4) | (left out) | Why the data are recorded on the drone | ch5_experimental_setup.tex: subsection "Why the dataset is recorded onboard" | skeleton |
+| (in 6.4) | (left out) | What is recorded | ch5_experimental_setup.tex:sec:setup-recorded | skeleton |
+| (in 6.4) | (left out) | Matching the clocks of the drones | ch5_experimental_setup.tex: subsection "Time alignment across vehicles" | skeleton |
 | 6.5 | section | Procedure | ch5_experimental_setup.tex:sec:setup-protocol | skeleton |
-| 6.5.1 | subsection | Hardware checks before the study | ch5_experimental_setup.tex:sec:setup-gate | skeleton |
-| 6.5.2 | subsection | Training flights for the neural network | ch5_experimental_setup.tex:sec:setup-collect | skeleton |
-| 6.5.3 | subsection | The comparison flights | ch5_experimental_setup.tex:sec:setup-campaign | skeleton |
-| 6.5.4 | subsection | How performance is measured | ch5_experimental_setup.tex:sec:setup-metrics | skeleton |
-| 6.5.5 | subsection | Statistical analysis | ch5_experimental_setup.tex:sec:setup-stats | skeleton |
+| (in 6.5) | (left out) | Hardware checks before the study | ch5_experimental_setup.tex:sec:setup-gate | skeleton |
+| (in 6.5) | (left out) | Training flights for the neural network | ch5_experimental_setup.tex:sec:setup-collect | skeleton |
+| (in 6.5) | (left out) | The comparison flights | ch5_experimental_setup.tex:sec:setup-campaign | skeleton |
+| (in 6.5) | (left out) | How performance is measured | ch5_experimental_setup.tex:sec:setup-metrics | skeleton |
+| (in 6.5) | (left out) | Statistical analysis | ch5_experimental_setup.tex:sec:setup-stats | skeleton |
 | 6.6 | section | What simulation is used for | ch5_experimental_setup.tex:sec:setup-sim | skeleton |
 | 6.7 | section | Limitations of the study | ch5_experimental_setup.tex:sec:setup-validity | skeleton |
 | 6.8 | section | Summary | ch5_experimental_setup.tex:sec:setup-summary | skeleton |
@@ -139,33 +139,33 @@ Each heading in the .tex files carries a comment `% SOURCE: <file>:<label or hea
 - **2.2 How the airflow of one drone affects another**: PLAIN WORDING (2026-12-02): was "Aerodynamic interaction in multirotor teams".
 - **2.3 Measuring the disturbance during flight**: PLAIN WORDING (2026-12-02): was "Reactive compensation: measuring the residual online".
 - **2.4 Predicting the disturbance from the neighbours' positions**: PLAIN WORDING (2026-12-02): was "Predictive compensation: learning the residual from relative state".
-- **2.4.1 Adding up the effect of each neighbour**: Promoted from a labelled paragraph to a subsection, so it appears in the table of contents; it is cross-referenced like a section. PLAIN WORDING (2026-12-02): was "The superposition assumption".
+- **(in 2.4) Adding up the effect of each neighbour**: Promoted from a labelled paragraph to a subsection, so it appears in the table of contents; it is cross-referenced like a section. PLAIN WORDING (2026-12-02): was "The superposition assumption". LEFT OUT for now (official version only, 2026-12-02): no third-level headings; this content goes into section 2.4 when moved.
 - **2.5 How the prediction is used by the controller**: PLAIN WORDING (2026-12-02): was "Injecting the prediction: the controller matters".
 - **2.6 Learning the correction directly (reinforcement learning)**: PLAIN WORDING (2026-12-02): was "Learning the compensation directly".
 - **2.7 Combining measurement and prediction**: PLAIN WORDING (2026-12-02): was "Hybrid reactive and predictive compensation".
 - **2.8 How published methods are tested**: PLAIN WORDING (2026-12-02): was "How these methods are evaluated".
-- **2.8.1 Existing comparisons**: Promoted from a labelled paragraph to a subsection (same reason as above). PLAIN WORDING (2026-12-02): was "Comparisons that do exist".
+- **(in 2.8) Existing comparisons**: Promoted from a labelled paragraph to a subsection (same reason as above). PLAIN WORDING (2026-12-02): was "Comparisons that do exist". LEFT OUT for now (official version only, 2026-12-02): no third-level headings; this content goes into section 2.8 when moved.
 - **2.9 Automatic tuning of controller gains**: PLAIN WORDING (2026-12-02): was "Automatic controller tuning".
 - **2.10 Summary and what is missing**: PLAIN WORDING (2026-12-02): was "Summary and gap".
 - **3 Drone Model and Disturbance Force**: PLAIN WORDING (2026-12-02): was "System Modelling and Residual-Force Formulation".
 - **3.1 Notation**: PLAIN WORDING (2026-12-02): was "Notation and conventions".
 - **3.2 Drone motion model with a disturbance term**: PLAIN WORDING (2026-12-02): was "Rigid-body model with a residual wrench".
 - **3.3 Measuring the disturbance**: PLAIN WORDING (2026-12-02): was "Measuring the residual".
-- **3.3.1 What the measurement needs and when it fails**: PLAIN WORDING (2026-12-02): was "What this measurement requires, and how it fails".
-- **3.3.2 Sign of the correction in the controller**: PLAIN WORDING (2026-12-02): was "Sign convention in the control law".
+- **(in 3.3) What the measurement needs and when it fails**: PLAIN WORDING (2026-12-02): was "What this measurement requires, and how it fails". LEFT OUT for now (official version only, 2026-12-02): no third-level headings; this content goes into section 3.3 when moved.
+- **(in 3.3) Sign of the correction in the controller**: PLAIN WORDING (2026-12-02): was "Sign convention in the control law". LEFT OUT for now (official version only, 2026-12-02): no third-level headings; this content goes into section 3.3 when moved.
 - **3.4 Predicting the disturbance from the neighbours' positions**: PLAIN WORDING (2026-12-02): was "Predicting the residual from relative state".
-- **3.4.1 The neural network (deep sets)**: PLAIN WORDING (2026-12-02): was "Deep-sets parameterisation".
-- **3.4.2 Adding up the effect of each neighbour**: PLAIN WORDING (2026-12-02): was "The superposition assumption".
-- **3.4.3 Which neighbours enter the network**: PLAIN WORDING (2026-12-02): was "Input conditioning".
-- **3.4.4 Scaling of the network inputs**: PLAIN WORDING (2026-12-02): was "Normalisation".
+- **(in 3.4) The neural network (deep sets)**: PLAIN WORDING (2026-12-02): was "Deep-sets parameterisation". LEFT OUT for now (official version only, 2026-12-02): no third-level headings; this content goes into section 3.4 when moved.
+- **(in 3.4) Adding up the effect of each neighbour**: PLAIN WORDING (2026-12-02): was "The superposition assumption". LEFT OUT for now (official version only, 2026-12-02): no third-level headings; this content goes into section 3.4 when moved.
+- **(in 3.4) Which neighbours enter the network**: PLAIN WORDING (2026-12-02): was "Input conditioning". LEFT OUT for now (official version only, 2026-12-02): no third-level headings; this content goes into section 3.4 when moved.
+- **(in 3.4) Scaling of the network inputs**: PLAIN WORDING (2026-12-02): was "Normalisation". LEFT OUT for now (official version only, 2026-12-02): no third-level headings; this content goes into section 3.4 when moved.
 - **3.5 Assumptions and their limits**: PLAIN WORDING (2026-12-02): was "Assumptions and where they fail".
 - **4 The Compared Controllers**: PLAIN WORDING (2026-12-02): was "Control Architectures".
 - **4.1 The shared base controller**: PLAIN WORDING (2026-12-02): was "The common controller".
-- **4.1.1 Position control**: PLAIN WORDING (2026-12-02): was "Position loop".
-- **4.1.2 Attitude control**: PLAIN WORDING (2026-12-02): was "Attitude loop".
-- **4.1.3 Gains and parameters**: PLAIN WORDING (2026-12-02): was "Parameters".
-- **4.1.4 Update rates**: PLAIN WORDING (2026-12-02): was "Rates".
-- **4.1.5 Choosing the strategy with on/off switches**: PLAIN WORDING (2026-12-02): was "Runtime selection".
+- **(in 4.1) Position control**: PLAIN WORDING (2026-12-02): was "Position loop". LEFT OUT for now (official version only, 2026-12-02): no third-level headings; this content goes into section 4.1 when moved.
+- **(in 4.1) Attitude control**: PLAIN WORDING (2026-12-02): was "Attitude loop". LEFT OUT for now (official version only, 2026-12-02): no third-level headings; this content goes into section 4.1 when moved.
+- **(in 4.1) Gains and parameters**: PLAIN WORDING (2026-12-02): was "Parameters". LEFT OUT for now (official version only, 2026-12-02): no third-level headings; this content goes into section 4.1 when moved.
+- **(in 4.1) Update rates**: PLAIN WORDING (2026-12-02): was "Rates". LEFT OUT for now (official version only, 2026-12-02): no third-level headings; this content goes into section 4.1 when moved.
+- **(in 4.1) Choosing the strategy with on/off switches**: PLAIN WORDING (2026-12-02): was "Runtime selection". LEFT OUT for now (official version only, 2026-12-02): no third-level headings; this content goes into section 4.1 when moved.
 - **4.2 Strategy 0: baseline without correction**: PLAIN WORDING (2026-12-02): was "Strategy 0: uncompensated geometric baseline".
 - **4.3 Strategy 1: correcting with the measured disturbance (INDI)**: PLAIN WORDING (2026-12-02): was "Strategy 1: INDI".
 - **4.4 Strategy 2: correcting with a predicted disturbance (neural network)**: PLAIN WORDING (2026-12-02): was "Strategy 2: geometric with a learned residual".
@@ -185,17 +185,18 @@ Each heading in the .tex files carries a comment `% SOURCE: <file>:<label or hea
 - **6.1 Drones and hardware**: PLAIN WORDING (2026-12-02): was "Platform".
 - **6.2 Flight area**: PLAIN WORDING (2026-12-02): was "Flight volume".
 - **6.3 The flight scenarios**: PLAIN WORDING (2026-12-02): was "The formation library".
-- **6.3.1 Reference flights at the same height**: PLAIN WORDING (2026-12-02): was "The null scenarios".
-- **6.3.2 Slow and fast interaction covered by the scenarios**: PLAIN WORDING (2026-12-02): was "Regimes, and why the library spans them".
+- **(in 6.3) Reference flights at the same height**: PLAIN WORDING (2026-12-02): was "The null scenarios". LEFT OUT for now (official version only, 2026-12-02): no third-level headings; this content goes into section 6.3 when moved.
+- **(in 6.3) Slow and fast interaction covered by the scenarios**: PLAIN WORDING (2026-12-02): was "Regimes, and why the library spans them". LEFT OUT for now (official version only, 2026-12-02): no third-level headings; this content goes into section 6.3 when moved.
 - **6.4 Recording the data**: PLAIN WORDING (2026-12-02): was "Measurement and logging".
-- **6.4.1 Why the data are recorded on the drone**: PLAIN WORDING (2026-12-02): was "Why the dataset is recorded onboard".
-- **6.4.3 Matching the clocks of the drones**: PLAIN WORDING (2026-12-02): was "Time alignment across vehicles".
+- **(in 6.4) Why the data are recorded on the drone**: PLAIN WORDING (2026-12-02): was "Why the dataset is recorded onboard". LEFT OUT for now (official version only, 2026-12-02): no third-level headings; this content goes into section 6.4 when moved.
+- **(in 6.4) What is recorded**: LEFT OUT for now (official version only, 2026-12-02): no third-level headings; this content goes into section 6.4 when moved.
+- **(in 6.4) Matching the clocks of the drones**: PLAIN WORDING (2026-12-02): was "Time alignment across vehicles". LEFT OUT for now (official version only, 2026-12-02): no third-level headings; this content goes into section 6.4 when moved.
 - **6.5 Procedure**: PLAIN WORDING (2026-12-02): was "Protocol".
-- **6.5.1 Hardware checks before the study**: PLAIN WORDING (2026-12-02): was "Hardware gate".
-- **6.5.2 Training flights for the neural network**: PLAIN WORDING (2026-12-02): was "Data collection".
-- **6.5.3 The comparison flights**: PLAIN WORDING (2026-12-02): was "Comparison campaign".
-- **6.5.4 How performance is measured**: PLAIN WORDING (2026-12-02): was "Metrics".
-- **6.5.5 Statistical analysis**: PLAIN WORDING (2026-12-02): was "Statistical treatment".
+- **(in 6.5) Hardware checks before the study**: PLAIN WORDING (2026-12-02): was "Hardware gate". LEFT OUT for now (official version only, 2026-12-02): no third-level headings; this content goes into section 6.5 when moved.
+- **(in 6.5) Training flights for the neural network**: PLAIN WORDING (2026-12-02): was "Data collection". LEFT OUT for now (official version only, 2026-12-02): no third-level headings; this content goes into section 6.5 when moved.
+- **(in 6.5) The comparison flights**: PLAIN WORDING (2026-12-02): was "Comparison campaign". LEFT OUT for now (official version only, 2026-12-02): no third-level headings; this content goes into section 6.5 when moved.
+- **(in 6.5) How performance is measured**: PLAIN WORDING (2026-12-02): was "Metrics". LEFT OUT for now (official version only, 2026-12-02): no third-level headings; this content goes into section 6.5 when moved.
+- **(in 6.5) Statistical analysis**: PLAIN WORDING (2026-12-02): was "Statistical treatment". LEFT OUT for now (official version only, 2026-12-02): no third-level headings; this content goes into section 6.5 when moved.
 - **6.6 What simulation is used for**: PLAIN WORDING (2026-12-02): was "The role of simulation".
 - **6.7 Limitations of the study**: PLAIN WORDING (2026-12-02): was "Threats to validity".
 - **7 Results with Two Drones**: Renumbered 6 -> 7. Section "Loop attribution" (draft sec:res2-attribution) REMOVED for now (decision 2026-12-02). Strategy 4 results section 7.6 restored with the paper's names. PLAIN WORDING (2026-12-02): was "Two-Robot Experimental Results".
@@ -241,6 +242,7 @@ Each heading in the .tex files carries a comment `% SOURCE: <file>:<label or hea
 ## Official-only simplifications (2026-12-02, not decisions for the draft)
 
 - Chapter 5 without subsections (8 sections instead of 10 plus 4 subsections).
+- No third-level headings (x.y.z) anywhere: every former subsection is listed above as (left out) with the section it goes into; the .tex files keep a comment line for each.
 - Simpler headings: 8.3 "Generalisation to unseen three-robot formations" (draft: Transfer penalty for the summed predictor); 4.6 and 7.6 use the FBL names of Hsieh et al.
 - These make the first version for the supervisor simpler; they may come back later.
 
