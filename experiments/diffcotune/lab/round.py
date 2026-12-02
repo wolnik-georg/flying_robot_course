@@ -42,9 +42,16 @@ if _ctrl == 'FBL':          # Stage F2: the FBL variant (base | rom | both) is c
     os.environ['DIFFCOTUNE_FBL_VARIANT'] = FBL_VARIANT
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent)); sys.path.insert(0, str(HERE.parent / 'dryrun'))
+if os.environ.get('F4_SIM'): sys.path.insert(0, os.environ['F4_SIM']); import frsim  # noqa  F4 (opt-in): the frsim with the FBL estimator path (kd_fbl_ekf.patch) is imported before everything else
 import loop_lib as L  # noqa
 import lab_pool as LP  # noqa
 import usd_ingest as U  # noqa
+R33 = os.environ.get('DIFFCOTUNE_PLANT', '') == 'r33'          # F4 (opt-in, default off = every earlier path unchanged; FBL only in this checkout): fit and tuning step on the KD tuning model (lab_pool_r33_fbl, fbl_model_r33)
+FIT_DW_ONLY = '--fit-downwash-only' in sys.argv          # F4, rule RF (same name and behaviour as the audit's S0-S3 flag; audit proposal, opt-in): the per-round beta fit moves only the downwash and plume scales (FBL beta = the same four factors)
+FLIGHT_VOLT = '--flight-voltage' in sys.argv          # F4 (opt-in, r33 plant only): the model row and the preview flight of each tuning scenario use the mean logged battery voltage of that scenario's flight of this round
+OSC_RESTART = '--osc-restart' in sys.argv          # F4, rule RO (same as the audit's S0-S3 flag; opt-in): a round with a tuning flight flagged by the oscillation detector is not eligible for keep-best and its tuning step starts from theta_best
+if R33 or OSC_RESTART: import lab_pool_r33_fbl as LR  # noqa
+if R33: assert _ctrl == 'FBL', 'DIFFCOTUNE_PLANT=r33 in this checkout is the FBL tuning model (lab_pool_r33_fbl); the S0-S3 r33 pool is the audit one'
 import reference as R  # noqa
 from frsim.scenarios import study_cells, tuning_cells  # noqa
 
@@ -61,6 +68,7 @@ ROBOT = 'cf5'          # the study drone (crazyflies.yaml: cf5 = bottom, scored)
 TOP_FROM_LOG = ('A1', 'A8')
 _M = L.METHOD_SETTINGS[L.METHOD]          # Stage 8: ours | paper (DIFFCOTUNE_METHOD)
 SETTINGS = dict(method=L.METHOD, lr=_M['lr'], epochs=50, best_iterate=_M['best'], paper_stop=_M['paper_stop'], noise=_M['noise'], states=list(_M['states']), gain_limit=_M['gain_limit'], noise_seed_base=6000, n_noise_seeds=2, skip_last_fit=True, n_rounds=_M['n_rounds'], grad_mode=os.environ.get('DIFFCOTUNE_GRAD_MODE', 'reverse'), fix_rd=os.environ.get('DIFFCOTUNE_FIX_RD', '0') == '1')
+if os.environ.get('DIFFCOTUNE_EPOCHS_TEST'): SETTINGS['epochs'] = int(os.environ['DIFFCOTUNE_EPOCHS_TEST'])          # F4: test-only override of the epochs for desk smoke tests (default unset = unchanged)
 if L.CTRL == 'FBL': SETTINGS['fbl_variant'] = FBL_VARIANT          # Stage F2: the state records the variant of the block (S0-S3 state files are unchanged)
 
 
@@ -167,25 +175,37 @@ def run_round(l, folder, sd, top='auto', strict=True):
     rep['per_scenario_cm'] = {s: (pick[s]['rms3d_cm'] if pick[s] is not None else None) for s, _ in L.TUNING}
     rep['test_cm'] = {'%s[%d]' % (g['scenario'], g['m']['cell']): g['rms3d_cm'] for g in ing if g['m']['role'] == 'test' and g.get('usable')}
     keep = st['keep']
-    if not r3 and (keep is None or rc['cost'] <= keep['cost']):          # Stage 8d: a set with an R3 scenario is not eligible for keep-best
+    osc = {}
+    if OSC_RESTART:          # rule RO (audit proposal)
+        det = {s: LR.osc_detect(pick[s]['trace'], pick[s]['ref'].scenario_s) for s, _ in L.TUNING if pick[s] is not None}; osc = {s: d for s, d in det.items() if d['flagged']}
+        if osc: rep['eligible'] = False
+        rep['osc_detector'] = det; rep['osc_flagged'] = sorted(osc); rep['ro_version'] = 'RO-2026-12-01 (audit proposal)'
+        say('oscillation detector (2-6 Hz, att deg / rate deg/s): %s; flagged: %s' % ({s: '%.1f / %.0f' % (d['att_deg'], d['rate_dps']) for s, d in det.items()}, sorted(osc) or 'none'))
+    if not r3 and not osc and (keep is None or rc['cost'] <= keep['cost']):          # Stage 8d: a set with an R3 scenario is not eligible for keep-best
         keep = dict(cost=rc['cost'], rms3d_cm=rc['rms3d_cm'], round=l, phi=phi_l.tolist())
     extend = last0 and keep is None and ext < EXT_MAX; last = last0 and not extend          # Stage 8d2 (user decision 16 Nov): no eligible set after the last planned round = extension round (up to 2), the fit and the tuning step are done as in any other round
     if extend: rep['extension_round_added'] = ext + 1; say('no eligible set after round %d: extension round %d of %d (the update after this round is computed as usual)' % (l, ext + 1, EXT_MAX))
     rep['extension_rounds_used'] = ext + (1 if extend else 0)
     # Stage 8e, rule RS (user decision 17 Nov): (a) an R3 round with a theta_best restarts the tuning step from theta_best (box +-25 % around theta_best; the beta fit is unchanged);
     # (b) R3 in this round and in the previous one (state history) with a theta_best: no further tuning, final gains = theta_best, no new gain set
-    prev_r3 = bool(st['history'] and st['history'][-1].get('r3')); rs_restart = bool(r3 and keep is not None); rs_stop = bool(r3 and prev_r3 and keep is not None)
+    prev_r3 = bool(st['history'] and st['history'][-1].get('r3')); rs_restart = bool((r3 or osc) and keep is not None); rs_stop = bool(r3 and prev_r3 and keep is not None)
     rep['rs_version'] = RS_VERSION; rep['prev_r3'] = prev_r3; rep['restart_from_best'] = rs_restart and not rs_stop; rep['rs_stop'] = rs_stop
     if rs_stop:
         last = True; extend = False; rep['extension_round_added'] = None; rep['extension_rounds_used'] = ext
         rep['status'] = 'Tuning stopped: two R3 rounds in a row. Final gains = theta_best (round %d). Fly the test flights with theta_best.' % keep['round']; say(rep['status'])
-    elif rs_restart: say('RS: R3 in this round (%s), the tuning step starts from theta_best (round %d), not from theta_%d' % (r3, keep['round'], l))
+    elif rs_restart: say('RS: %s in this round (%s), the tuning step starts from theta_best (round %d), not from theta_%d' % ('R3' if r3 else 'RO, oscillation flagged', r3 or sorted(osc), keep['round'], l))
     rep['keep_best'] = keep; say('real 3-D RMS %.2f cm (mean of the %d usable tuning flights%s); keep-best %s' % (rc['rms3d_cm'], len(fl), ('; R3 on %s, set NOT eligible' % r3) if r3 else '', ('round %d (%.2f cm)' % (keep['round'], keep['rms3d_cm'])) if keep else 'none yet (no eligible set)'))
     x = np.r_[phi_l, psi]
     traces = {i: [pick[s]['trace']] for i, (s, _) in enumerate(L.TUNING) if pick[s] is not None}
     tops = {i: (pick[s_]['ref'].top_pos, pick[s_]['ref'].top_vel) for i, (s_, _) in enumerate(L.TUNING) if pick[s_] is not None and pick[s_]['ref'].has_top and (top == 'logged' or (top == 'auto' and s_ in TOP_FROM_LOG))}
     rep['top_path'] = {s_: ('logged' if i in tops else 'planned') for i, (s_, _) in enumerate(L.TUNING)}          # R3 scenario: planned top in the tuning step
-    pool = LP.PoolTop(len(L.TUNING), states=tuple(S['states']), tops=tops)
+    volts = {}
+    if R33 and FLIGHT_VOLT:
+        volts = {i: LR.flight_voltage(folder / pick[s_]['m']['file'], pick[s_]['ref'].scenario_s) for i, (s_, _) in enumerate(L.TUNING) if pick[s_] is not None}
+        rep['flight_voltage_v'] = {L.TUNING[i][0]: v for i, v in volts.items()}; say('flight voltage per scenario [V]: %s' % {k: round(v, 2) for k, v in rep['flight_voltage_v'].items()})
+    pool = LR.PoolR33(len(L.TUNING), states=tuple(S['states']), tops=tops, volts=volts) if R33 else LP.PoolTop(len(L.TUNING), states=tuple(S['states']), tops=tops)
+    rep['fit_downwash_only'] = FIT_DW_ONLY
+    if R33: rep['plant'] = dict(model='r33 (FBL, KD)', beta_start=LR.start_values())
     try:
         t1 = time.time()
         if not ((last and S['skip_last_fit']) or rs_stop or not traces):          # Stage 8e3: no trace = no beta fit, beta unchanged
@@ -194,7 +214,7 @@ def run_round(l, folder, sd, top='auto', strict=True):
                 fit_fn = lambda xx: pool.rollouts('sysid', xx, tr_sub, scen_list=[L.TUNING[i] for i in sub])
             else:
                 fit_fn = lambda xx: pool.rollouts('sysid', xx, traces)
-            x, rf = L.adam_inner(fit_fn, x, L.PSI_FIT_IDX, S['lr'], K2=S['epochs'], label='fit beta, round %d' % l, stop=False, best=not S.get('paper_stop', False), paper_stop=S.get('paper_stop', False))
+            x, rf = L.adam_inner(fit_fn, x, (L.NG + np.array([2, 3]) if FIT_DW_ONLY else L.PSI_FIT_IDX), S['lr'], K2=S['epochs'], label='fit beta, round %d' % l, stop=False, best=not S.get('paper_stop', False), paper_stop=S.get('paper_stop', False))
             rep['fit'] = dict(epochs=rf['epochs'], J0=rf['J0'], J_best=rf['J_best'], best_epoch=rf['best_epoch'], J_end=rf.get('J_end'), reason=rf.get('reason')); say('fit beta: J0 %.4g -> %.4g (%s), epochs %d, psi %s' % (rf['J0'], rf['J_best'] if rf['J_best'] is not None else rf['J_end'], ('best epoch %d' % rf['best_epoch']) if rf['best_epoch'] is not None else 'last iterate, stop: %s' % rf['reason'], rf['epochs'], np.round(x[L.NG:], 3).tolist()))
         pool.tops = tops
         rep['seconds_fit'] = time.time() - t1; rep['psi_after_fit'] = x[L.NG:].tolist()
@@ -209,7 +229,7 @@ def run_round(l, folder, sd, top='auto', strict=True):
         rep['seconds_tune'] = time.time() - t2
         if not last and not NO_PREVIEW:          # Stage 8b: safety preview of the new gain set in the existing pool workers (never changes theta)
             import preview as PV
-            pv = PV.run(L, lambda fn, jobs: pool.pool.map(fn, jobs, chunksize=1), x[:L.NG], x[L.NG:], keep['phi'] if keep else [0.0] * L.NG)
+            pv = PV.run(L, lambda fn, jobs: pool.pool.map(fn, jobs, chunksize=1), x[:L.NG], x[L.NG:], keep['phi'] if keep else [0.0] * L.NG, **({'plant': ({'by_scen': {s_: LR.fitted_plant(x[L.NG:], volts.get(i)) for i, (s_, _) in enumerate(L.TUNING)}} if volts else LR.fitted_plant(x[L.NG:]))} if R33 else {}))
             rep['preview'] = dict(verdict=pv['verdict'], passed=pv['passed'], fails=[list(f) for f in pv['fails']], mean_rms_cm=pv['mean_rms_cm'], seconds=pv['seconds'], notes_worse=[list(n) for n in pv['notes_worse']], text=PV.text(pv, L)); say(rep['preview']['text'])
     finally:
         pool.close()
@@ -218,7 +238,7 @@ def run_round(l, folder, sd, top='auto', strict=True):
                theta_factors_vs_default=dict(zip(L.GAIN_NAMES, np.exp(phi_l).round(4).tolist())), last_round=last, recommendation_if_last=(dict(theta_best_round=keep['round'] if keep else None, eligible_set=keep is not None) if last else None))
     rep['seconds_total'] = time.time() - t_start
     st_next = dict(round=l + 1, phi=phi_next.tolist(), psi=psi_next.tolist(), keep=keep, settings=S, controller=L.CTRL, ext=ext + (1 if extend else 0),
-                   history=st['history'] + [dict(round=l, rms3d_cm=rc['rms3d_cm'], phi=phi_l.tolist(), psi_after_fit=rep['psi_after_fit'], **(dict(eligible=False, r3=r3, restart_from_best=bool(rs_restart and not rs_stop)) if r3 else {}))])
+                   history=st['history'] + [dict(round=l, rms3d_cm=rc['rms3d_cm'], phi=phi_l.tolist(), psi_after_fit=rep['psi_after_fit'], **(dict(eligible=False, r3=r3, restart_from_best=bool(rs_restart and not rs_stop)) if r3 else (dict(eligible=False, osc=sorted(osc), restart_from_best=bool(rs_restart)) if osc else {})))])
     rep['seed_info'] = dict(noise_seed_base=S['noise_seed_base'], note='noise seeds of the tuning step of round l: base + 2 l, base + 2 l + 1')
     rd.mkdir(exist_ok=True); json.dump(rep, open(rd / 'report.json', 'w'), indent=1)
     md = ['# Round %d report (%s, method version "A + B")' % (l, L.CTRL), '', 'Real cost (mean of the %d usable tuning flights, 3-D RMS): **%.2f cm**; keep-best: %s.' % (len(fl), rc['rms3d_cm'], ('round %d (%.2f cm)' % (keep['round'], keep['rms3d_cm'])) if keep else 'none yet (no eligible set)')] + (['', '**R3: %s failed 3 attempts; fallback flight(s) with theta_best (round %s) not used for the fit; this set is NOT eligible for keep-best.**' % (r3, keep0['round'] if keep0 else 'n/a, no theta_best yet')] if r3 else []) + ['',
@@ -226,7 +246,7 @@ def run_round(l, folder, sd, top='auto', strict=True):
     for f in flights:
         md.append('| %s | %s | %d | %s | %s | %s | %.2f | %s |' % (f['scenario'], f['file'], f['attempt'], 'ok' if f['gate_ok'] else ';'.join(f['gate_reasons']), f['crashed'], f['floor'], f['rms3d_cm'] or float('nan'), 'yes' if f['used'] else 'no'))
     if rep.get('status'): md += ['', '**%s**' % rep['status']]
-    if rep.get('restart_from_best'): md += ['', '**RS: the tuning step of this round started from theta_best (round %d), not from theta_%d (R3 in this round).**' % (keep['round'], l)]
+    if rep.get('restart_from_best'): md += ['', '**RS: the tuning step of this round started from theta_best (round %d), not from theta_%d (%s in this round).**' % (keep['round'], l, 'R3' if r3 else 'oscillation flagged, rule RO')]
     md += ['', 'Test flights (not used for the update): %s' % rep['test_cm'], '', 'beta (log-factors) after the fit: %s' % np.round(psi_next, 4).tolist(),
            'theta flown (factor to the default gains): %s' % rep['theta_factors_vs_default']]
     if not last:
@@ -257,7 +277,7 @@ def main():
     ap.add_argument('--controller', default='S0'); ap.add_argument('--round', type=int); ap.add_argument('--logs'); ap.add_argument('--init', action='store_true')
     ap.add_argument('--state-dir', default=None); ap.add_argument('--n-rounds', type=int, default=None); ap.add_argument('--grad-mode', choices=['reverse', 'forward', 'mixed', 'mixed2', 'cfwd'], default=None)
     ap.add_argument('--lenient', action='store_true', help='dry / mock tests only: fit floor flights too (as the dry runs do); a real round keeps the strict rule'); ap.add_argument('--method', choices=['paper', 'ours'], default=None, help='Stage 8b: ours (default of the lab, frozen) or paper (tested, not adopted)'); ap.add_argument('--no-preview', action='store_true', help='Stage 8b: skip the frsim safety preview of the new gain set'); ap.add_argument('--fix-rd', action='store_true', help='Stage 5c: keep the RPM delay of S1 / S3 at the calibration'); ap.add_argument('--fit-rd', action='store_true', help='fit the RPM delay (Stage 5c reference runs)')
-    ap.add_argument('--variant', choices=['base', 'rom', 'both'], default=None, help='FBL only (Stage F2): the variant of the block; the state folder is lab/FBL<variant> by default'); ap.add_argument('--top', default='auto', choices=['auto', 'logged', 'planned'], help='peer path of the S0 model: auto = logged for A1 / A8 (default), planned = frsim top path')
+    ap.add_argument('--fit-downwash-only', action='store_true', help='F4, rule RF (opt-in, off by default): the beta fit moves only downwash and plume'); ap.add_argument('--osc-restart', action='store_true', help='F4, rule RO (opt-in, off by default): a round with a tuning flight flagged by the oscillation detector is not eligible for keep-best and its tuning step starts from theta_best'); ap.add_argument('--flight-voltage', action='store_true', help='F4 (opt-in, DIFFCOTUNE_PLANT=r33 only): model row and preview at the mean logged battery voltage of the scenario'); ap.add_argument('--variant', choices=['base', 'rom', 'both'], default=None, help='FBL only (Stage F2): the variant of the block; the state folder is lab/FBL<variant> by default'); ap.add_argument('--top', default='auto', choices=['auto', 'logged', 'planned'], help='peer path of the S0 model: auto = logged for A1 / A8 (default), planned = frsim top path')
     a = ap.parse_args(); a.state_dir = a.state_dir or str(HERE / (a.controller + (FBL_VARIANT or '')))
     assert a.controller == L.CTRL and a.controller in L.MODEL_MODULES, 'controller must be one of S0 S1 S2 S3'
     if a.n_rounds:

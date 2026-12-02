@@ -66,6 +66,7 @@ NN = dict(w1=[[0.869367301, -0.0794358477], [-2.96447873, 0.502544641], [0.36294
           w2=[[-0.278275579, -0.596521318, -0.445636719, -0.226835236], [0.238675922, 0.184005216, -0.162619084, -0.501317501], [-0.832299173, -0.86985296, -0.501201808, 0.467404276]], b2=[-0.35890916, -0.0474214554, -0.237855569])
 
 
+RAW_MIX = False                                                          # F4 opt-in switch, set by fbl_model_r33.py
 _DBG = None                                                               # diagnosis hook (Stage F1): list that fbl_step appends the rate-PID internals to
 
 
@@ -224,6 +225,7 @@ def fbl_step(fst, g, ref, xm, vm, q, gyro_dps, tp, feed, has_top, res_on, rom_on
     if QUANT: mo = _q(mo)
     red = (mo.max(-1).values - U16).clamp(min=0.0)
     cmd = (mo - red[..., None]).clamp(min=IDLE_COUNTS) / U16 * THRUST_MAX_N
+    if RAW_MIX: cmd = mo                                                   # F4 (opt-in, default False = unchanged): the uncapped legacy mixer counts instead of the capped force, for the battery-compensation path of fbl_model_r33.py
     new = torch.cat([vel_est, acc_est, int_err, torch.ones_like(yaw)[..., None], peer_prev, peer_vel, peer_pos, cnt[..., None], yaw_sp[..., None], rint, meas, yint[..., None], yaw[..., None]], -1)
     return new, cmd
 
@@ -366,3 +368,8 @@ def check_finite(ref, rows, where, label=''):
 
 def tilt_deg(q):
     return S0.tilt_deg(q)
+
+
+if os.environ.get('DIFFCOTUNE_PLANT') == 'r33':      # F4 (opt-in, default off = this file unchanged): the KD tuning model (motor, battery mixer, delay, estimator, noise) replaces rollout / beta_from / frsim_noise
+    import fbl_model_r33 as _r33
+    rollout, beta_from, frsim_noise, BETA_START = _r33.rollout, _r33.beta_from33, _r33.frsim_noise_fbl33, _r33.BETA_START33

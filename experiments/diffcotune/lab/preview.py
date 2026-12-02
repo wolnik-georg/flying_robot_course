@@ -40,11 +40,12 @@ def abort_events(L, trace, stable, scenario_s):
     return ev
 
 
-def run(L, mapper, phi_new, psi, phi_best, seeds=PREVIEW_SEEDS):
+def run(L, mapper, phi_new, psi, phi_best, seeds=PREVIEW_SEEDS, plant=None):
     """Preview of phi_new (and phi_best) on the tuning scenarios of loop_lib at the plant of the fitted beta psi. mapper(fn, jobs) as Pool.map (or the builtin map)."""
     import reference as R
-    t0 = time.time(); plant = fitted_plant(L, psi); sets = {'new': np.asarray(phi_new, float), 'best': np.asarray(phi_best, float)}
-    jobs = [(s, c, L.gains_of(ph), plant, seed) for nm, ph in sets.items() for s, c in L.TUNING for seed in seeds]
+    t0 = time.time(); plant = plant or fitted_plant(L, psi)          # AUDIT 2026-12-01: plant given by the caller for the r33m base (default None = unchanged)
+    sets = {'new': np.asarray(phi_new, float), 'best': np.asarray(phi_best, float)}
+    jobs = [(s, c, L.gains_of(ph), plant['by_scen'][s] if 'by_scen' in plant else plant, seed) for nm, ph in sets.items() for s, c in L.TUNING for seed in seeds]          # AUDIT 2026-12-02: optional plant per scenario (flight voltage)
     res = list(mapper(L.worker_fly, jobs)); out = {nm: {} for nm in sets}; k = 0
     for nm in sets:
         for s, c in L.TUNING:
