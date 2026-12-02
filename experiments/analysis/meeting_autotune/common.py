@@ -1,4 +1,4 @@
-"""Shared paths, style and the flight table for the auto-tuning meeting doc (DRAFT_autotuning).
+"""Shared paths, style and the flight table for the auto-tuning meeting doc (docs/meetings/2026-12-03.md).
 
 Data and the lab pipeline are READ from the main folder (the uSD logs, the simulator package and the round states are not in git);
 everything this package writes goes into the worktree it lives in.
@@ -23,7 +23,7 @@ LAB = MAIN / 'experiments/diffcotune/lab'
 MERGED = MAIN / 'experiments/logs/usd_merged'
 RAW = MAIN / 'experiments/logs/usd_raw'
 OUT = HERE / 'out'
-ASSETS = WT / 'docs/meetings/assets/DRAFT_autotuning'
+ASSETS = WT / 'docs/meetings/assets/2026-12-03'
 
 os.environ.setdefault('CUDA_VISIBLE_DEVICES', '-1')
 os.environ['DIFFCOTUNE_METHOD'] = 'ours21'                       # so that usd_ingest also returns the stored position + attitude parts

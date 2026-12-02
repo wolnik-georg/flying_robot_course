@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""One command for every number and plot of docs/meetings/DRAFT_autotuning.md and DRAFT_autotuning_backup.md.
+"""One command for every number and plot of docs/meetings/2026-12-03.md and out/ledger_and_tables.md.
 
   ~/.pyenv/versions/flying_robots/bin/python experiments/analysis/meeting_autotune/build.py            # build
   ~/.pyenv/versions/flying_robots/bin/python experiments/analysis/meeting_autotune/build.py --check    # build twice, compare the hashes
@@ -8,7 +8,7 @@ Steps (each a script in this folder, run in a fresh interpreter, 1 process, CPU 
   s1_flights.py      merged uSD logs of all tuning rounds -> cost per flight, compared with the value stored by round.py   -> out/flights.json
   s2_ladder_raw.py   raw uSD: ladder 30 Nov, round 5 of 22 Nov, gains logged on 28 Nov, 2-6 Hz detector on the real flights -> out/raw_checks.json
   s3_analysis.py     tables, statistics (bootstrap seed fixed), plots                                                       -> out/numbers.json, out/tables.md, assets
-  s4_backup.py       docs/meetings/DRAFT_autotuning_backup.md from ledger.md, the tables and the sha256 lists
+  s4_backup.py       out/ledger_and_tables.md from ledger.md, the tables and the sha256 lists
 Not rerun here: s0_replay_kd.py (the one small replay in the frozen simulator, 3 episodes; its result out/replay_kd.npz is an input with a sha256).
 Reads the main folder, the audit worktree and nothing else; writes only inside this worktree. Prints the sha256 of every output."""
 import hashlib
@@ -21,7 +21,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 WT = HERE.parents[2]
 PY = sys.executable
-ASSETS = WT / 'docs/meetings/assets/DRAFT_autotuning'
+ASSETS = WT / 'docs/meetings/assets/2026-12-03'
 
 
 def sha(p):
@@ -36,7 +36,7 @@ def run_once():
         open(HERE / 'out' / (s[:-3] + '.log'), 'w').write('\n'.join(l for l in (r.stdout + r.stderr).splitlines() if 'Warning' not in l and 'warn' not in l and 'CUDA' not in l) + '\n')
         if r.returncode:
             print(r.stderr[-3000:]); sys.exit('step %s failed' % s)
-    outs = [HERE / 'out' / n for n in ('flights.json', 'raw_checks.json', 'numbers.json', 'tables.md')] + sorted(ASSETS.glob('*.png')) + [WT / 'docs/meetings/DRAFT_autotuning_backup.md']
+    outs = [HERE / 'out' / n for n in ('flights.json', 'raw_checks.json', 'numbers.json', 'tables.md')] + sorted(ASSETS.glob('*.png')) + [HERE / 'out/ledger_and_tables.md']
     return {str(p.relative_to(WT)): sha(p) for p in outs}
 
 

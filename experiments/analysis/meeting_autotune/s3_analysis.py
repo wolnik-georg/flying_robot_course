@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Step 3: every number, table and plot of docs/meetings/DRAFT_autotuning.md and its backup file.
+"""Step 3: every number, table and plot of docs/meetings/2026-12-03.md and its backup file.
 Inputs: out/flights.json (s1), out/raw_checks.json + out/round5_traces.npz (s2), out/replay_kd.npz (s0, one small frozen-simulator replay),
 the round states (lab/S*_v1, lab/v2, lab/v21), the freeze-check outputs of the frozen simulator KD (audit worktree, read only).
-Outputs: out/numbers.json, out/tables.md, docs/meetings/assets/DRAFT_autotuning/*.png. Deterministic (fixed bootstrap seed)."""
+Outputs: out/numbers.json, out/tables.md, out/plots_first_version/*.png. Deterministic (fixed bootstrap seed)."""
 import json
 import re
 from collections import defaultdict
@@ -11,6 +11,7 @@ import numpy as np
 
 import common as K
 
+K.ASSETS = K.OUT / 'plots_first_version'          # the plots of the first, long version of the doc are no longer part of the meeting doc
 plt = K.style()
 F = json.load(open(K.OUT / 'flights.json'))
 RAWC = json.load(open(K.OUT / 'raw_checks.json'))
