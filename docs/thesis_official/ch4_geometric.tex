@@ -1,14 +1,14 @@
 % Official version, skeleton only (headings, no body text). Generated 2026-12-02.
-% SOURCE: ch4_control_architectures.tex:ch:control
-\chapter{The Compared Controllers}
+% SOURCE: ch4_control_architectures.tex:ch:control (Strategies 0-3)
+\chapter{Strategies 0 to 3: Geometric Controller with Corrections}
 \label{ch:control}
 % PREVIEW: one-sentence summary of what this chapter will contain
-This chapter describes the compared controllers.
+This chapter describes Strategies~0 to 3, which share one geometric controller and differ only in their corrections.
 
-% SOURCE: ch4_control_architectures.tex:sec:ctrl-common
-\section{The shared base controller}
+% SOURCE: ch4_control_architectures.tex:sec:ctrl-common + sec:ctrl-s0
+\section{Strategy~0: geometric controller without correction}
 % PREVIEW: one-sentence summary of what this section will contain
-This section describes the base controller that Strategies~0 to 3 share.
+Strategy~0 is the geometric controller with no correction for the disturbance; this section describes that controller.
 
 % LEFT OUT (no third-level headings for now): "Position control"; SOURCE: ch4_control_architectures.tex: subsection "Position loop"; content goes into this section
 
@@ -20,37 +20,17 @@ This section describes the base controller that Strategies~0 to 3 share.
 
 % LEFT OUT (no third-level headings for now): "Choosing the strategy with on/off switches"; SOURCE: ch4_control_architectures.tex:sec:ctrl-runtime; content goes into this section
 
-% SOURCE: ch4_control_architectures.tex:sec:ctrl-s0
-\section{Strategy~0: baseline without correction}
-% PREVIEW: one-sentence summary of what this section will contain
-Strategy~0 is the base controller with no correction for the disturbance.
-
 % SOURCE: ch4_control_architectures.tex:sec:ctrl-s1
 \section{Strategy~1: correcting with the measured disturbance (INDI)}
 % PREVIEW: one-sentence summary of what this section will contain
-Strategy~1 corrects with the measured disturbance, using incremental nonlinear dynamic inversion (INDI).
+Strategy~1 adds a correction with the measured disturbance, using incremental nonlinear dynamic inversion (INDI).
 
 % SOURCE: ch4_control_architectures.tex:sec:ctrl-s2
 \section{Strategy~2: correcting with a predicted disturbance (neural network)}
 % PREVIEW: one-sentence summary of what this section will contain
-Strategy~2 corrects with the disturbance predicted by the neural network.
+Strategy~2 adds a correction with the disturbance predicted by the neural network.
 
 % SOURCE: ch4_control_architectures.tex:sec:ctrl-s3
 \section{Strategy~3: measurement and prediction combined}
 % PREVIEW: one-sentence summary of what this section will contain
 Strategy~3 uses the measured and the predicted disturbance together.
-
-% SOURCE: ch4_control_architectures.tex:sec:ctrl-s4
-\section{Strategy~4: feedback linearisation (FBL)}
-% PREVIEW: one-sentence summary of what this section will contain
-Strategy~4 is a second, separate controller based on feedback linearisation, flown in three variants.
-
-% SOURCE: ch4_control_architectures.tex:sec:ctrl-fairness
-\section{What keeps the comparison fair, and its limits}
-% PREVIEW: one-sentence summary of what this section will contain
-This section states what is the same for all strategies and what the comparison cannot guarantee.
-
-% SOURCE: ch4_control_architectures.tex:sec:ctrl-summary
-\section{Summary}
-% PREVIEW: one-sentence summary of what this section will contain
-This section summarises the strategies and what each one needs.
