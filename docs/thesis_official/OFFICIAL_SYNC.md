@@ -62,7 +62,7 @@ Each heading in the .tex files carries a comment `% SOURCE: <file>:<label or hea
 | 4.3 | section | Strategy 1: INDI | ch4_control_architectures.tex:sec:ctrl-s1 | skeleton |
 | 4.4 | section | Strategy 2: geometric with a learned residual | ch4_control_architectures.tex:sec:ctrl-s2 | skeleton |
 | 4.5 | section | Strategy 3: INDI with a learned residual | ch4_control_architectures.tex:sec:ctrl-s3 | skeleton |
-| 4.6 | section | Strategy 4: feedback linearisation with a flatness-preserving residual | ch4_control_architectures.tex:sec:ctrl-s4 | skeleton |
+| 4.6 | section | Strategy 4: feedback linearisation (FBL) with flatness-preserving residual learning | ch4_control_architectures.tex:sec:ctrl-s4 | skeleton |
 | 4.7 | section | What makes the comparison fair, and what it does not guarantee | ch4_control_architectures.tex:sec:ctrl-fairness | skeleton |
 | 4.8 | section | Summary | ch4_control_architectures.tex:sec:ctrl-summary | skeleton |
 | 5 | chapter | Gain Tuning with a Common Simulator | new chapter (draft: ch5_experimental_setup.tex:sec:setup-tuning + appendix_simulator.tex) | skeleton |
@@ -99,11 +99,13 @@ Each heading in the .tex files carries a comment `% SOURCE: <file>:<label or hea
 | 7.3 | section | Control effort and safety | ch6_results_2robot.tex:sec:res2-effort | skeleton |
 | 7.4 | section | Predictive strategy (Strategy 2) | ch6_results_2robot.tex:sec:res2-nn | skeleton |
 | 7.5 | section | Hybrid strategy (Strategy 3) | ch6_results_2robot.tex:sec:res2-hybrid | skeleton |
-| 7.6 | section | Summary --- when which strategy | ch6_results_2robot.tex:sec:res2-summary | skeleton |
+| 7.6 | section | Feedback linearisation: Nominal-, ROM- and Learned-FBL (Strategy 4) | new (not yet in the draft) | skeleton |
+| 7.7 | section | Summary --- when which strategy | ch6_results_2robot.tex:sec:res2-summary | skeleton |
 | 8 | chapter | Three-Robot Results | ch7_results_multirobot.tex:ch:results3 | skeleton |
 | 8.1 | section | Three-robot comparison campaign | ch7_results_multirobot.tex:sec:res3-campaign | skeleton |
 | 8.2 | section | Null scenarios and the measurement floor | ch7_results_multirobot.tex:sec:res3-null | skeleton |
-| 8.3 | section | Chapter summary | ch7_results_multirobot.tex:sec:res3-summary | skeleton |
+| 8.3 | section | Generalisation to unseen three-robot formations | ch7_results_multirobot.tex:sec:res3-transfer | skeleton |
+| 8.4 | section | Chapter summary | ch7_results_multirobot.tex:sec:res3-summary | skeleton |
 | 9 | chapter | Discussion | ch8_discussion.tex:ch:discussion | skeleton |
 | 9.1 | section | RQ1 --- Reactive versus predictive compensation under identical conditions | ch8_discussion.tex:sec:disc-rq1 | skeleton |
 | 9.2 | section | RQ2 --- Regime dependence | ch8_discussion.tex:sec:disc-rq2 | skeleton |
@@ -133,6 +135,7 @@ Each heading in the .tex files carries a comment `% SOURCE: <file>:<label or hea
 - **- List of abbreviations**: MOVED to the front matter from Appendix A.
 - **2.4.1 The superposition assumption**: Promoted from a labelled paragraph to a subsection, so it appears in the table of contents; it is cross-referenced like a section.
 - **2.8.1 Comparisons that do exist**: Promoted from a labelled paragraph to a subsection (same reason as above).
+- **4.6 Strategy 4: feedback linearisation (FBL) with flatness-preserving residual learning**: RENAMED (official version, 2026-12-02): draft "Strategy 4: feedback linearisation with a flatness-preserving residual". Names as in Hsieh et al. 2026 (hsieh2026flatness.pdf, Sec. 3.3 and Sec. 5.2): 'feedback linearization (FBL) controller'; hardware variants Nominal-FBL, ROM-FBL, Learned-FBL (= draft Strategies 4a, 4b, 4c). British spelling 'linearisation' kept as in the rest of the thesis.
 - **5 Gain Tuning with a Common Simulator**: NEW CHAPTER (decision 2026-12-02): auto-tuning gets its own chapter after Control Architectures; built from draft 5.5 (Gain tuning, removed from Experimental Setup) and Appendix C. Later chapters shift by one.
 - **5.1 Why automatic tuning**: NEW CHAPTER (decision 2026-12-02); from the opening paragraph of draft 5.5.
 - **5.2 The tuning method (DiffCoTune)**: From draft 5.5.1. SIMPLIFIED (official version only, 2026-12-02): "split-alternate" dropped from the heading.
@@ -143,14 +146,16 @@ Each heading in the .tex files carries a comment `% SOURCE: <file>:<label or hea
 - **5.7 Tuning flights and frozen gains**: SIMPLIFIED (official version only, 2026-12-02): draft 5.5.5 and 5.5.7 merged.
 - **5.8 Summary**: NEW: chapter summary, as in the other chapters.
 - **6 Experimental Setup and Protocol**: Renumbered 5 -> 6. Section 5.5 Gain tuning REMOVED (not replaced by a pointer heading: an empty one-line section would break the flow; the chapter order already puts tuning just before it).
-- **7 Two-Robot Experimental Results**: Renumbered 6 -> 7. Section "Loop attribution" (draft sec:res2-attribution) REMOVED for now (decision 2026-12-02). The planned Strategy 4 results section REMOVED (official version only, 2026-12-02); Strategy 4 stays defined in 4.6.
-- **8 Three-Robot Results**: Renumbered 7 -> 8 and RENAMED from "Multi-Robot and Scaling Results" (vehicle scope: two, then three vehicles; decision 2026-12-02). Draft sections sec:res3-n4sketch and sec:res3-limitation REMOVED (out of scope). Draft section sec:res3-transfer (Transfer penalty for the summed predictor) REMOVED (official version only, 2026-12-02; simpler first version).
+- **7 Two-Robot Experimental Results**: Renumbered 6 -> 7. Section "Loop attribution" (draft sec:res2-attribution) REMOVED for now (decision 2026-12-02). Strategy 4 results section 7.6 restored with the paper's names.
+- **7.6 Feedback linearisation: Nominal-, ROM- and Learned-FBL (Strategy 4)**: RESTORED (author, 2026-12-02): the draft compares Strategies 0-4 in this chapter but has no Strategy 4 section. Names as in Hsieh et al. 2026 (hsieh2026flatness.pdf, Sec. 3.3 and Sec. 5.2): 'feedback linearization (FBL) controller'; hardware variants Nominal-FBL, ROM-FBL, Learned-FBL (= draft Strategies 4a, 4b, 4c). British spelling 'linearisation' kept as in the rest of the thesis.
+- **8 Three-Robot Results**: Renumbered 7 -> 8 and RENAMED from "Multi-Robot and Scaling Results" (vehicle scope: two, then three vehicles; decision 2026-12-02). Draft sections sec:res3-n4sketch and sec:res3-limitation REMOVED (out of scope). Draft section sec:res3-transfer kept as 8.3 under a simpler heading.
+- **8.3 Generalisation to unseen three-robot formations**: RESTORED and RENAMED (official version, 2026-12-02): draft "Transfer penalty for the summed predictor". Same content (RQ3): how much the prediction error grows when the model trained only on two-robot flights is used on three-robot formations it has not seen in training.
 - **9 Discussion**: Renumbered 8 -> 9.
 - **10 Conclusion**: Renumbered 9 -> 10.
 - **A List of symbols**: Renamed from "List of symbols and abbreviations": the abbreviations get their own front-matter list ("List of abbreviations") next to the lists of figures and tables, as asked for the official version.
 - **- Bibliography**: Empty heading; no references.bib copied yet.
 - **Removed (decision 2026-12-02):** draft 5.5 Gain tuning (moved into the new Chapter 5); draft 6.5 Loop attribution; draft sections sec:res3-n4sketch and sec:res3-limitation of the three-robot chapter (vehicle scope).
-- **Renumbering:** new Chapter 5; old Chapters 5-9 are now 6-10; Chapter 7 now ends Hybrid 7.5, Summary 7.6; Chapter 8 has three sections.
+- **Renumbering:** new Chapter 5; old Chapters 5-9 are now 6-10; Chapter 7: Hybrid 7.5, Strategy 4 7.6, Summary 7.7; Chapter 8: four sections.
 - **Vehicle scope check:** every heading of the official version was checked; none refers to more than three vehicles.
 - **Not included as headings:** the draft's other `\paragraph` headings (for example "The law", "Reference", "Deviations" in the strategy sections); they stay paragraphs inside their sections.
 
@@ -163,8 +168,7 @@ Each heading in the .tex files carries a comment `% SOURCE: <file>:<label or hea
 ## Official-only simplifications (2026-12-02, not decisions for the draft)
 
 - Chapter 5 without subsections (8 sections instead of 10 plus 4 subsections).
-- No separate Strategy 4 results section in Chapter 7 (Strategy 4 still defined in 4.6).
-- No transfer-penalty section in Chapter 8 (draft sec:res3-transfer); RQ3 headings stay in 9.3 and 10.2.
+- Simpler headings: 8.3 "Generalisation to unseen three-robot formations" (draft: Transfer penalty for the summed predictor); 4.6 and 7.6 use the FBL names of Hsieh et al.
 - These make the first version for the supervisor simpler; they may come back later.
 
 ## Decisions to apply later to the unofficial draft (not applied to docs/thesis/ yet)
