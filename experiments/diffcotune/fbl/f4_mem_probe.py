@@ -10,9 +10,11 @@ import numpy as np, torch
 from frsim import config
 import reference as R, costs as C, fbl_model as F
 from frsim.scenarios import study_cells, tuning_cells
-scen, hz = sys.argv[1], float(sys.argv[2]); comp = '--no-compile' not in sys.argv
+scen, hz = sys.argv[1], float(sys.argv[2]); comp = '--no-compile' not in sys.argv; rows = int(sys.argv[sys.argv.index('--rows') + 1]) if '--rows' in sys.argv else 1
 cell = study_cells('A4')[0] if scen == 'A4' else tuning_cells(scen)[0]; ref = R.build(scen, cell)
 nb = (int(np.searchsorted(ref.time_s, config.SCORE_AFTER_S + hz)) // 2 + 1) if hz > 0 else None
 t0 = time.time(); z = torch.zeros(1, 10, dtype=torch.float64, requires_grad=True)
-out = F.rollout(ref, z[:, :6], z[:, 6:], compile=comp, n_blocks=nb); J = C.j_task(out, ref.scenario_s).sum(); t1 = time.time(); J.backward()
-print('%s horizon %.1f s blocks %s: forward %.0f s, backward %.0f s, peak RSS %.2f GB, J %.3e' % (scen, hz, nb, t1 - t0, time.time() - t1, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, float(J)), flush=True)
+import fbl_model_r33 as M
+nz = [M.frsim_noise_fbl33(6000 + k, ref.n_ticks, bool(ref.has_top)) for k in range(rows)] if rows > 1 else None
+out = F.rollout(ref, z[:, :6].expand(rows, 6), z[:, 6:].expand(rows, 4), compile=comp, n_blocks=nb, noise=nz); J = C.j_task(out, ref.scenario_s).mean(); t1 = time.time(); J.backward()
+print('%s rows %d horizon %.1f s blocks %s: forward %.0f s, backward %.0f s, peak RSS %.2f GB, J %.3e' % (scen, rows, hz, nb, t1 - t0, time.time() - t1, resource.getrusage(resource.RUSAGE_SELF).ru_maxrss / 1e6, float(J)), flush=True)

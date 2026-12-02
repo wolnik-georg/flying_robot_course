@@ -1,0 +1,32 @@
+{
+ "h": 1e-08,
+ "tol": 0.001,
+ "horizon_s": 0.0,
+ "compile": true,
+ "rows": [
+  {
+   "scenario": "A1",
+   "cost": "task",
+   "J": 0.000925087772061773,
+   "grad_norm": 0.006088473375651602,
+   "directional_reverse": 0.006088473375651603,
+   "directional_fd": 0.006088473741014747,
+   "rel": 6.000898729747904e-08,
+   "passed": true,
+   "seconds": 83.38679695129395,
+   "rss_gb": 2.13646
+  },
+  {
+   "scenario": "A1",
+   "cost": "sysid",
+   "J": 1.1234762955582444e-05,
+   "grad_norm": 0.0024517245417229687,
+   "directional_reverse": 0.002451724541722969,
+   "directional_fd": 0.0024517238643800517,
+   "rel": 2.762721068519872e-07,
+   "passed": true,
+   "seconds": 76.85326910018921,
+   "rss_gb": 2.275268
+  }
+ ]
+}
