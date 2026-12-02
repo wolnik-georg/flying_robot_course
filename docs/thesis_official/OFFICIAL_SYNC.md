@@ -114,7 +114,6 @@ Each heading in the .tex files carries a comment `% SOURCE: <file>:<label or hea
 | 10.4 | section | RQ4: Cost versus benefit | ch8_discussion.tex:sec:disc-rq4 | skeleton |
 | 10.5 | section | What this thesis contributes | ch8_discussion.tex:sec:disc-contrib | skeleton |
 | 10.6 | section | Limitations | ch8_discussion.tex:sec:disc-validity | skeleton |
-| 10.7 | section | How well the model assumptions held | ch8_discussion.tex:sec:disc-assumptions | skeleton |
 | 11 | chapter | Conclusion | ch9_conclusion.tex:ch:conclusion | skeleton |
 | 11.1 | section | Summary | ch9_conclusion.tex:sec:conclusion-summary | skeleton |
 | 11.2 | section | Answers to the research questions | ch9_conclusion.tex:sec:conclusion-rq | skeleton |
@@ -217,7 +216,6 @@ Each heading in the .tex files carries a comment `% SOURCE: <file>:<label or hea
 - **10.4 RQ4: Cost versus benefit**: PLAIN WORDING (2026-12-02): was "RQ4 --- Cost versus performance".
 - **10.5 What this thesis contributes**: PLAIN WORDING (2026-12-02): was "Contributions revisited".
 - **10.6 Limitations**: PLAIN WORDING (2026-12-02): was "Threats to validity, revisited".
-- **10.7 How well the model assumptions held**: PLAIN WORDING (2026-12-02): was "The modelling assumptions, revisited".
 - **11 Conclusion**: Renumbered 9 -> 10.
 - **11.3 Practical advice**: PLAIN WORDING (2026-12-02): was "Engineering takeaway".
 - **11.5 Final remark**: PLAIN WORDING (2026-12-02): was "Closing remark".
@@ -239,7 +237,7 @@ Each heading in the .tex files carries a comment `% SOURCE: <file>:<label or hea
 
 ## Official-only simplifications (2026-12-02, not decisions for the draft)
 
-- Discussion without the draft sections sec:disc-moment (uncompensated moment residual) and sec:disc-frozen (frozen gains and scope); removed for now (author, 2026-12-02).
+- Discussion without the draft sections sec:disc-moment (uncompensated moment residual) sec:disc-frozen (frozen gains and scope) and sec:disc-assumptions (modelling assumptions revisited); removed for now (author, 2026-12-02).
 - Tuning chapter without subsections (8 sections instead of 10 plus 4 subsections).
 - No third-level headings (x.y.z) anywhere: every former subsection is listed above as (left out) with the section it goes into; the .tex files keep a comment line for each.
 - Simpler headings: 8.3 "Generalisation to unseen three-robot formations" (draft: Transfer penalty for the summed predictor); 4.6 and 7.6 use the FBL names of Hsieh et al.
