@@ -1,50 +1,50 @@
 % Official version, skeleton only (headings, no body text). Generated 2026-12-02.
 % SOURCE: ch3_system_modelling.tex:ch:model
-\chapter{System Modelling and Residual-Force Formulation}
+\chapter{Drone Model and Disturbance Force}
 \label{ch:model}
 
 % SOURCE: ch3_system_modelling.tex:sec:model-notation
-\section{Notation and conventions}
+\section{Notation}
 \leavevmode % empty line: lets a page break between consecutive empty headings
 
 % SOURCE: ch3_system_modelling.tex:sec:model-dynamics
-\section{Rigid-body model with a residual wrench}
+\section{Drone motion model with a disturbance term}
 \leavevmode % empty line: lets a page break between consecutive empty headings
 
 % SOURCE: ch3_system_modelling.tex:sec:model-measure
-\section{Measuring the residual}
+\section{Measuring the disturbance}
 \leavevmode % empty line: lets a page break between consecutive empty headings
 
 % SOURCE: ch3_system_modelling.tex:sec:model-measure-fail
-\subsection{What this measurement requires, and how it fails}
+\subsection{What the measurement needs and when it fails}
 \leavevmode % empty line: lets a page break between consecutive empty headings
 
 % SOURCE: ch3_system_modelling.tex:sec:model-sign
-\subsection{Sign convention in the control law}
+\subsection{Sign of the correction in the controller}
 \leavevmode % empty line: lets a page break between consecutive empty headings
 
 % SOURCE: ch3_system_modelling.tex:sec:model-deepsets
-\section{Predicting the residual from relative state}
+\section{Predicting the disturbance from the neighbours' positions}
 \leavevmode % empty line: lets a page break between consecutive empty headings
 
 % SOURCE: ch3_system_modelling.tex: subsection "Deep-sets parameterisation"
-\subsection{Deep-sets parameterisation}
+\subsection{The neural network (deep sets)}
 \leavevmode % empty line: lets a page break between consecutive empty headings
 
 % SOURCE: ch3_system_modelling.tex:sec:model-superposition
-\subsection{The superposition assumption}
+\subsection{Adding up the effect of each neighbour}
 \leavevmode % empty line: lets a page break between consecutive empty headings
 
 % SOURCE: ch3_system_modelling.tex:sec:model-guards
-\subsection{Input conditioning}
+\subsection{Which neighbours enter the network}
 \leavevmode % empty line: lets a page break between consecutive empty headings
 
 % SOURCE: ch3_system_modelling.tex: subsection "Normalisation"
-\subsection{Normalisation}
+\subsection{Scaling of the network inputs}
 \leavevmode % empty line: lets a page break between consecutive empty headings
 
 % SOURCE: ch3_system_modelling.tex:sec:model-assumptions
-\section{Assumptions and where they fail}
+\section{Assumptions and their limits}
 \leavevmode % empty line: lets a page break between consecutive empty headings
 
 % SOURCE: ch3_system_modelling.tex:sec:model-summary

@@ -1,54 +1,54 @@
 % Official version, skeleton only (headings, no body text). Generated 2026-12-02.
 % SOURCE: ch4_control_architectures.tex:ch:control
-\chapter{Control Architectures}
+\chapter{The Compared Controllers}
 \label{ch:control}
 
 % SOURCE: ch4_control_architectures.tex:sec:ctrl-common
-\section{The common controller}
+\section{The shared base controller}
 \leavevmode % empty line: lets a page break between consecutive empty headings
 
 % SOURCE: ch4_control_architectures.tex: subsection "Position loop"
-\subsection{Position loop}
+\subsection{Position control}
 \leavevmode % empty line: lets a page break between consecutive empty headings
 
 % SOURCE: ch4_control_architectures.tex: subsection "Attitude loop"
-\subsection{Attitude loop}
+\subsection{Attitude control}
 \leavevmode % empty line: lets a page break between consecutive empty headings
 
 % SOURCE: ch4_control_architectures.tex: subsection "Parameters"
-\subsection{Parameters}
+\subsection{Gains and parameters}
 \leavevmode % empty line: lets a page break between consecutive empty headings
 
 % SOURCE: ch4_control_architectures.tex: subsection "Rates"
-\subsection{Rates}
+\subsection{Update rates}
 \leavevmode % empty line: lets a page break between consecutive empty headings
 
 % SOURCE: ch4_control_architectures.tex:sec:ctrl-runtime
-\subsection{Runtime selection}
+\subsection{Choosing the strategy with on/off switches}
 \leavevmode % empty line: lets a page break between consecutive empty headings
 
 % SOURCE: ch4_control_architectures.tex:sec:ctrl-s0
-\section{Strategy~0: uncompensated geometric baseline}
+\section{Strategy~0: baseline without correction}
 \leavevmode % empty line: lets a page break between consecutive empty headings
 
 % SOURCE: ch4_control_architectures.tex:sec:ctrl-s1
-\section{Strategy~1: INDI}
+\section{Strategy~1: correcting with the measured disturbance (INDI)}
 \leavevmode % empty line: lets a page break between consecutive empty headings
 
 % SOURCE: ch4_control_architectures.tex:sec:ctrl-s2
-\section{Strategy~2: geometric with a learned residual}
+\section{Strategy~2: correcting with a predicted disturbance (neural network)}
 \leavevmode % empty line: lets a page break between consecutive empty headings
 
 % SOURCE: ch4_control_architectures.tex:sec:ctrl-s3
-\section{Strategy~3: INDI with a learned residual}
+\section{Strategy~3: measurement and prediction combined}
 \leavevmode % empty line: lets a page break between consecutive empty headings
 
 % SOURCE: ch4_control_architectures.tex:sec:ctrl-s4
-\section{Strategy~4: feedback linearisation (FBL) with flatness-preserving residual learning}
+\section{Strategy~4: feedback linearisation (FBL)}
 \leavevmode % empty line: lets a page break between consecutive empty headings
 
 % SOURCE: ch4_control_architectures.tex:sec:ctrl-fairness
-\section{What makes the comparison fair, and what it does not guarantee}
+\section{What keeps the comparison fair, and its limits}
 \leavevmode % empty line: lets a page break between consecutive empty headings
 
 % SOURCE: ch4_control_architectures.tex:sec:ctrl-summary
