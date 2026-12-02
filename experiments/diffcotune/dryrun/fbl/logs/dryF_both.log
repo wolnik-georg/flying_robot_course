@@ -1,170 +1,413 @@
-21:16:41 method ours, controller FBL, lr 0.01, states pvq, gain limit 0.25, noise in tuning True, paper stop False, grad mode cfwd, tuning set ['A1', 'A8', 'CIRCLE', 'FIG8', 'A4'], rounds 6
+01:59:23 method ours, controller FBL, lr 0.01, states pvq, gain limit 0.25, noise in tuning True, paper stop False, grad mode cfwd, tuning set ['A1', 'A8', 'CIRCLE', 'FIG8', 'A4'], rounds 6
 rule B active: cells ['A1']
-21:16:49 [nominal cotune lr 0.01] round 0  real 3-D RMS 7.15 cm  z 1.34 cm  crashes 0  psi err [0.223, -0.405, -0.262, 0.357]
+01:59:30 [nominal cotune lr 0.01] round 0  real 3-D RMS 7.15 cm  z 1.34 cm  crashes 0  psi err [0.223, -0.405, -0.262, 0.357]
+No CUDA runtime is found, using CUDA_HOME='/usr'
+01:59:41     F2h fit: A4 excluded (model A4 max tilt 64.3 deg)
 No CUDA runtime is found, using CUDA_HOME='/usr'
 No CUDA runtime is found, using CUDA_HOME='/usr'
-No CUDA runtime is found, using CUDA_HOME='/usr'
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 64.3 deg onset 14.06 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 72.7 deg onset 14.01 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 72.2 deg onset 13.97 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 103.6 deg onset 13.94 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 69.8 deg onset 13.90 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 80.7 deg onset 13.88 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 77.6 deg onset 13.86 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 101.7 deg onset 13.86 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 73.9 deg onset 13.86 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 75.2 deg onset 13.86 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 74.9 deg onset 13.86 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 75.4 deg onset 13.87 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 75.7 deg onset 13.87 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 76.0 deg onset 13.87 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 75.9 deg onset 13.88 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 76.9 deg onset 13.88 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 76.9 deg onset 13.89 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 117.9 deg onset 13.89 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 100.2 deg onset 13.92 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 97.4 deg onset 13.92 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 81.5 deg onset 13.94 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 77.1 deg onset 13.95 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 75.3 deg onset 13.98 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 68.7 deg onset 14.03 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 67.9 deg onset 14.10 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 93.3 deg onset 14.08 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 80.1 deg onset 14.15 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 105.4 deg onset 14.12 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 46.4 deg onset 14.18 s
-21:31:58     guard fit: {"calls": 51, "dropped": [{"scenario": "A4", "cell": {"dz": 0.4, "offset": 0.125, "speed": 0.35, "axis": "y", "motion": "line"}, "calls_dropped": 29, "max_tilt": 117.92464883677259, "first_onset_s": 14.059999999999999}]}
-21:31:58     fit: 51 epochs, max epochs, Jn at the last epoch 19.370, at the best iterate 0.303 (epoch 23), psi err [0.027, -0.432, -0.048, 0.302] (909 s)
-    model crash guard (task): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 71.7 deg onset 14.07 s
-    model crash guard (task): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 99.0 deg onset 14.07 s
-    model crash guard (task): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 71.2 deg onset 14.08 s
-    model crash guard (task): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 73.7 deg onset 14.07 s
-    model crash guard (task): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 74.9 deg onset 14.07 s
-    model crash guard (task): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 72.2 deg onset 14.09 s
-    model crash guard (task): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 73.7 deg onset 14.09 s
-    model crash guard (task): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 68.7 deg onset 14.10 s
-    model crash guard (task): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 65.1 deg onset 14.12 s
-    model crash guard (task): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 60.2 deg onset 14.16 s
-    model crash guard (task): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 66.9 deg onset 14.00 s
-21:49:35     rule B monitoring (noisy J of ['A1'], value only): before {'A1': 0.0006864686918464295} after {'A1': 8.65564657494572e-05} after@fixed seeds {'A1': 8.65564657494572e-05}
-21:49:35     guard tune: {"calls": 51, "dropped": [{"scenario": "A4", "cell": {"dz": 0.4, "offset": 0.125, "speed": 0.35, "axis": "y", "motion": "line"}, "calls_dropped": 11, "max_tilt": 99.02326966341164, "first_onset_s": 14.07}]}
-21:49:35     tune: 51 epochs, max epochs, Jn at the last epoch 28.779, at the best iterate 0.871 (epoch 18) (1020 s)
-21:49:42 [nominal cotune lr 0.01] round 1  real 3-D RMS 7.74 cm  z 1.19 cm  crashes 0  psi err [0.027, -0.432, -0.048, 0.302]
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 96.1 deg onset 13.96 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 78.9 deg onset 13.88 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 82.1 deg onset 13.85 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 117.7 deg onset 13.83 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 105.8 deg onset 13.85 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 105.0 deg onset 13.82 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 87.6 deg onset 13.82 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 122.8 deg onset 13.80 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 101.9 deg onset 13.78 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 117.1 deg onset 13.77 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 120.5 deg onset 13.75 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 94.8 deg onset 13.73 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 92.7 deg onset 13.74 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 147.4 deg onset 13.70 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 152.9 deg onset 13.68 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 92.2 deg onset 13.75 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 112.6 deg onset 13.70 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 136.4 deg onset 13.69 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 97.9 deg onset 13.68 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 94.3 deg onset 13.71 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 130.2 deg onset 13.69 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 97.6 deg onset 13.66 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 133.3 deg onset 13.67 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 97.0 deg onset 13.68 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 98.5 deg onset 13.65 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 110.5 deg onset 13.68 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 128.4 deg onset 13.68 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 155.7 deg onset 13.68 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 96.2 deg onset 13.68 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 137.5 deg onset 13.69 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 117.1 deg onset 13.69 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 96.2 deg onset 13.68 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 128.2 deg onset 13.69 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 95.6 deg onset 13.69 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 123.4 deg onset 13.69 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 131.0 deg onset 13.68 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 97.6 deg onset 13.68 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 117.6 deg onset 13.68 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 129.4 deg onset 13.68 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 136.4 deg onset 13.68 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 101.3 deg onset 13.66 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 151.3 deg onset 13.66 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 125.1 deg onset 13.66 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 127.6 deg onset 13.66 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 113.7 deg onset 13.66 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 102.6 deg onset 13.68 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 104.8 deg onset 13.67 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 123.4 deg onset 13.66 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 98.5 deg onset 13.67 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 146.2 deg onset 13.66 s
-22:03:30     guard fit: {"calls": 51, "dropped": [{"scenario": "A4", "cell": {"dz": 0.4, "offset": 0.125, "speed": 0.35, "axis": "y", "motion": "line"}, "calls_dropped": 50, "max_tilt": 155.6976505118642, "first_onset_s": 13.96}]}
-22:03:30     fit: 51 epochs, max epochs, Jn at the last epoch 0.020, at the best iterate 0.012 (epoch 1), psi err [0.017, -0.422, -0.058, 0.312] (828 s)
-    model crash guard (task): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 93.0 deg onset 14.01 s
-    model crash guard (task): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 70.0 deg onset 14.04 s
-    model crash guard (task): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 68.4 deg onset 14.02 s
-    model crash guard (task): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 62.7 deg onset 14.09 s
-    model crash guard (task): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 60.9 deg onset 14.05 s
-    model crash guard (task): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 45.3 deg onset 14.15 s
-22:18:45     rule B monitoring (noisy J of ['A1'], value only): before {'A1': 5.4761050427983376e-05} after {'A1': 0.00010244253134913489} after@fixed seeds {'A1': 0.00012871801995609512}
-22:18:45     guard tune: {"calls": 51, "dropped": [{"scenario": "A4", "cell": {"dz": 0.4, "offset": 0.125, "speed": 0.35, "axis": "y", "motion": "line"}, "calls_dropped": 6, "max_tilt": 92.99056402154808, "first_onset_s": 14.010000000000002}]}
-22:18:45     tune: 51 epochs, max epochs, Jn at the last epoch 12.819, at the best iterate 0.698 (epoch 5) (895 s)
-22:18:51 [nominal cotune lr 0.01] round 2  real 3-D RMS 7.69 cm  z 1.15 cm  crashes 0  psi err [0.017, -0.422, -0.058, 0.312]
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 81.4 deg onset 14.04 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 118.4 deg onset 13.89 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 76.5 deg onset 13.86 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 79.1 deg onset 13.83 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 81.3 deg onset 13.79 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 80.8 deg onset 13.81 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 81.5 deg onset 13.81 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 83.8 deg onset 13.78 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 82.8 deg onset 13.80 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 85.5 deg onset 13.76 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 112.4 deg onset 13.76 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 85.3 deg onset 13.77 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 103.3 deg onset 13.76 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 109.8 deg onset 13.75 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 87.9 deg onset 13.74 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 93.3 deg onset 13.74 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 93.2 deg onset 13.73 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 126.4 deg onset 13.70 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 95.2 deg onset 13.71 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 106.6 deg onset 13.72 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 89.0 deg onset 13.72 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 92.1 deg onset 13.67 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 125.3 deg onset 13.70 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 89.3 deg onset 13.71 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 89.2 deg onset 13.72 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 97.7 deg onset 13.71 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 90.4 deg onset 13.69 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 172.6 deg onset 13.70 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 89.4 deg onset 13.70 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 89.9 deg onset 13.70 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 141.7 deg onset 13.70 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 115.3 deg onset 13.71 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 128.3 deg onset 13.67 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 90.1 deg onset 13.69 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 89.3 deg onset 13.71 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 120.0 deg onset 13.70 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 149.8 deg onset 13.70 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 90.3 deg onset 13.69 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 168.4 deg onset 13.64 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 124.6 deg onset 13.67 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 131.7 deg onset 13.70 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 122.2 deg onset 13.70 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 89.5 deg onset 13.70 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 89.5 deg onset 13.71 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 89.3 deg onset 13.71 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 122.5 deg onset 13.71 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 122.0 deg onset 13.70 s
-    model crash guard (sysid): dropped A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 102.7 deg onset 13.71 s
-22:32:35     guard fit: {"calls": 51, "dropped": [{"scenario": "A4", "cell": {"dz": 0.4, "offset": 0.125, "speed": 0.35, "axis": "y", "motion": "line"}, "calls_dropped": 48, "max_tilt": 172.64492680938434, "first_onset_s": 14.04}]}
-22:32:35     fit: 51 epochs, max epochs, Jn at the last epoch 2.228, at the best iterate 1.000 (epoch 0), psi err [0.017, -0.422, -0.058, 0.312] (823 s)
-22:47:22     rule B monitoring (noisy J of ['A1'], value only): before {'A1': 6.795560522577314e-05} after {'A1': 0.000848392916344398} after@fixed seeds {'A1': 0.0007600428329910139}
-22:47:22     guard tune: {"calls": 51, "dropped": []}
-22:47:22     tune: 51 epochs, max epochs, Jn at the last epoch 0.352, at the best iterate 0.352 (epoch 50) (873 s)
-22:47:28 [nominal cotune lr 0.01] round 3  real 3-D RMS 7.33 cm  z 1.78 cm  crashes 0  psi err [0.017, -0.422, -0.058, 0.312]
-/usr/lib/python3.10/multiprocessing/resource_tracker.py:224: UserWarning: resource_tracker: There appear to be 9 leaked semaphore objects to clean up at shutdown
-  warnings.warn('resource_tracker: There appear to be %d '
+02:09:55     guard fit: {"calls": 51, "dropped": []}
+02:09:55     fit: 51 epochs, max epochs, Jn at the last epoch 0.242, at the best iterate 0.242 (epoch 50), psi err [-0.011, -0.302, 0.025, 0.205] (625 s)
+02:28:02     rule B monitoring (noisy J of ['A1'], value only): before {'A1': 0.00028258432035187014} after {'A1': 0.001210492653507502} after@fixed seeds {'A1': 0.001210492653507502}
+02:28:02     guard tune: {"calls": 51, "dropped": []}
+02:28:02     tune: 51 epochs, max epochs, Jn at the last epoch 0.854, at the best iterate 0.854 (epoch 50) (1044 s)
+02:28:08 [nominal cotune lr 0.01] round 1  real 3-D RMS 6.96 cm  z 1.15 cm  crashes 0  psi err [-0.011, -0.302, 0.025, 0.205]
+02:28:11     F2h fit: A4 included (model A4 max tilt 13.8 deg)
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 87.0 deg onset 15.61 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 112.8 deg onset 15.40 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 93.2 deg onset 7.61 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 112.5 deg onset 7.41 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 87.5 deg onset 7.22 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 92.1 deg onset 7.13 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 147.8 deg onset 7.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 103.3 deg onset 7.06 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.8 deg onset 14.06 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 47.3 deg onset 14.06 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 47.0 deg onset 14.06 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.4 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 45.8 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 45.6 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.0 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 47.6 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 50.5 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 53.8 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 57.3 deg onset 6.06 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 60.5 deg onset 6.06 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 118.5 deg onset 0.60 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 63.5 deg onset 6.05 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 52.8 deg onset 2.75 s
+02:41:54     guard fit: {"calls": 51, "dropped": [{"scenario": "A8", "cell": {"dz": 0.375, "span": 1.0, "duration": 8.0, "settle": 2.0, "passes": 2}, "calls_dropped": 21, "max_tilt": 147.80150071854607, "first_onset_s": 15.61}, {"scenario": "A4", "cell": {"dz": 0.4, "offset": 0.125, "speed": 0.35, "axis": "y", "motion": "line"}, "calls_dropped": 2, "max_tilt": 118.50649717792295, "first_onset_s": 0.6000000000000005}]}
+02:41:54     fit: 51 epochs, max epochs, Jn at the last epoch 0.050, at the best iterate 0.050 (epoch 49), psi err [-0.224, -0.095, -0.179, 0.418] (826 s)
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 72.8 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 59.0 deg onset 0.92 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 72.9 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 75.0 deg onset 14.93 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.0 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 139.8 deg onset 0.70 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.2 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 113.7 deg onset 1.06 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.3 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.2 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.3 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.2 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 158.1 deg onset 0.66 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.3 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 101.3 deg onset 0.67 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.3 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.2 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 172.1 deg onset 0.87 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.2 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 60.6 deg onset 14.97 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.3 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.3 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.2 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 54.3 deg onset 0.75 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.2 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 155.6 deg onset 0.79 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.2 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.2 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 54.0 deg onset 14.98 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.2 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.2 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 122.7 deg onset 0.76 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.2 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 48.6 deg onset 1.08 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.2 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 51.1 deg onset 14.92 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.2 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 166.0 deg onset 0.84 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.2 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.2 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 176.9 deg onset 0.95 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.1 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.1 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.2 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.6 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 87.0 deg onset 1.95 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 73.8 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 68.2 deg onset 1.81 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 74.0 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 74.2 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 100.9 deg onset 0.87 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 74.3 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 74.4 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 147.4 deg onset 0.75 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 102.0 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 96.0 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 111.5 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 93.5 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 94.1 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 125.1 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 169.3 deg onset 0.78 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 125.1 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 118.1 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 169.3 deg onset 1.04 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 119.8 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 124.0 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 159.6 deg onset 0.61 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 131.3 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 76.4 deg onset 0.68 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 122.6 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 90.9 deg onset 0.81 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 116.1 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 160.1 deg onset 0.84 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 75.3 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 169.2 deg onset 0.85 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 75.3 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 146.6 deg onset 0.94 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 75.3 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 75.3 deg onset 6.02 s
+02:56:53     rule B monitoring (noisy J of ['A1'], value only): before {'A1': 0.5848136190671456} after {'A1': 0.3009996966962841} after@fixed seeds {'A1': 0.5264308117565466}
+02:56:53     guard tune: {"calls": 51, "dropped": [{"scenario": "A8", "cell": {"dz": 0.375, "span": 1.0, "duration": 8.0, "settle": 2.0, "passes": 2}, "calls_dropped": 51, "max_tilt": 131.3286766534223, "first_onset_s": 6.02}, {"scenario": "A4", "cell": {"dz": 0.4, "offset": 0.125, "speed": 0.35, "axis": "y", "motion": "line"}, "calls_dropped": 28, "max_tilt": 176.9238384850354, "first_onset_s": 0.9199999999999999}]}
+02:56:53     tune: 51 epochs, max epochs, Jn at the last epoch 35.468, at the best iterate 0.865 (epoch 48) (866 s)
+02:57:00 [nominal cotune lr 0.01] round 2  real 3-D RMS 6.84 cm  z 0.99 cm  crashes 0  psi err [-0.224, -0.095, -0.179, 0.418]
+02:57:02     F2h fit: A4 included (model A4 max tilt 27.4 deg)
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 49.6 deg onset 6.05 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 49.6 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 58.1 deg onset 6.06 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 50.8 deg onset 1.22 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 65.4 deg onset 6.04 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 110.0 deg onset 0.69 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 112.7 deg onset 6.04 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 71.8 deg onset 6.03 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 72.5 deg onset 6.02 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 90.8 deg onset 6.02 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 122.1 deg onset 6.02 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 149.1 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 59.9 deg onset 13.39 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 136.3 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 68.1 deg onset 13.36 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 125.5 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 68.4 deg onset 13.36 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 152.0 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 145.8 deg onset 1.40 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 159.3 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 69.0 deg onset 13.36 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 126.7 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 58.5 deg onset 13.37 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 143.1 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 77.6 deg onset 0.01 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 163.0 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 162.1 deg onset 0.61 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 128.8 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 149.9 deg onset 1.41 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 137.8 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 75.4 deg onset 13.35 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 144.6 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 67.7 deg onset 13.35 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 176.3 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 161.1 deg onset 1.66 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 118.4 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 71.6 deg onset 13.35 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 136.7 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 126.0 deg onset 0.01 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 113.8 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 75.5 deg onset 13.34 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 157.5 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 67.8 deg onset 13.35 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 165.5 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 78.3 deg onset 13.34 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 120.1 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 77.8 deg onset 13.34 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 139.1 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 162.9 deg onset 1.56 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 132.1 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 86.2 deg onset 13.34 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 149.7 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 80.0 deg onset 13.34 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 132.3 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 106.3 deg onset 2.86 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 138.8 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 84.4 deg onset 13.34 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 174.7 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 82.4 deg onset 13.34 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 158.5 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 108.8 deg onset 0.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 152.8 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 84.0 deg onset 13.34 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 150.4 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 174.5 deg onset 0.44 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 155.1 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 176.3 deg onset 0.01 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 170.3 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 167.5 deg onset 0.01 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 175.1 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 85.0 deg onset 13.34 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 176.9 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 85.5 deg onset 13.34 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 175.6 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 85.2 deg onset 13.34 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 174.6 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 86.1 deg onset 13.34 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 158.9 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 86.9 deg onset 13.33 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 158.0 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 104.2 deg onset 2.85 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 152.1 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 86.9 deg onset 13.33 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 144.6 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 84.8 deg onset 13.34 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 136.8 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 143.7 deg onset 2.49 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 137.2 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 82.9 deg onset 13.34 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 138.9 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 86.8 deg onset 13.34 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 141.0 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 85.9 deg onset 13.34 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 141.1 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 86.8 deg onset 13.34 s
+03:10:50     guard fit: {"calls": 51, "dropped": [{"scenario": "A8", "cell": {"dz": 0.375, "span": 1.0, "duration": 8.0, "settle": 2.0, "passes": 2}, "calls_dropped": 51, "max_tilt": 176.9175482193396, "first_onset_s": 6.050000000000001}, {"scenario": "A4", "cell": {"dz": 0.4, "offset": 0.125, "speed": 0.35, "axis": "y", "motion": "line"}, "calls_dropped": 44, "max_tilt": 176.31112499690576, "first_onset_s": 1.2199999999999998}]}
+03:10:50     fit: 51 epochs, max epochs, Jn at the last epoch 0.006, at the best iterate 0.004 (epoch 2), psi err [-0.222, -0.098, -0.182, 0.416] (830 s)
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 100.7 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 119.2 deg onset 0.82 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 84.8 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 57.0 deg onset 0.88 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 85.0 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 88.4 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 61.7 deg onset 0.59 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 85.2 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 128.9 deg onset 0.69 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 84.7 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 85.4 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 85.5 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 103.3 deg onset 1.85 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 101.6 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 129.5 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 175.1 deg onset 0.77 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 88.6 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 103.6 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 171.1 deg onset 1.06 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 104.8 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 169.3 deg onset 1.54 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 106.7 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 91.4 deg onset 0.59 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 124.3 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 113.0 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 170.9 deg onset 1.35 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 120.7 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 153.4 deg onset 0.50 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 117.7 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 113.7 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 158.7 deg onset 1.37 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 94.7 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 168.9 deg onset 0.82 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 101.2 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 80.5 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 173.1 deg onset 0.78 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 79.8 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 79.8 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 177.4 deg onset 0.47 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 79.8 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 144.0 deg onset 0.41 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 79.7 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 167.0 deg onset 1.24 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 90.8 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 106.3 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 98.3 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 178.8 deg onset 0.58 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 86.9 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 129.7 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 57.2 deg onset 14.98 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 110.5 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 45.2 deg onset 0.90 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 102.1 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 148.8 deg onset 0.48 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 98.1 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 47.5 deg onset 0.82 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 124.0 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 109.8 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 107.7 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 109.2 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 112.4 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 122.6 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 148.5 deg onset 0.85 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 115.5 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 68.4 deg onset 0.64 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 118.7 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 128.1 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 115.9 deg onset 1.82 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 128.0 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 128.0 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 174.3 deg onset 1.14 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 128.9 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 47.7 deg onset 0.67 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 128.5 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 69.4 deg onset 0.66 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 128.1 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 149.4 deg onset 1.84 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 127.7 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 129.4 deg onset 6.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 128.9 deg onset 6.02 s
+03:25:35     rule B monitoring (noisy J of ['A1'], value only): before {'A1': 0.4612327110077572} after {'A1': 0.34495235084469017} after@fixed seeds {'A1': 0.23501833710863462}
+03:25:35     guard tune: {"calls": 51, "dropped": [{"scenario": "A8", "cell": {"dz": 0.375, "span": 1.0, "duration": 8.0, "settle": 2.0, "passes": 2}, "calls_dropped": 51, "max_tilt": 129.74777874502533, "first_onset_s": 6.02}, {"scenario": "A4", "cell": {"dz": 0.4, "offset": 0.125, "speed": 0.35, "axis": "y", "motion": "line"}, "calls_dropped": 29, "max_tilt": 178.8182043612533, "first_onset_s": 0.8200000000000003}]}
+03:25:35     tune: 51 epochs, max epochs, Jn at the last epoch 22.460, at the best iterate 0.893 (epoch 11) (870 s)
+03:25:41 [nominal cotune lr 0.01] round 3  real 3-D RMS 6.69 cm  z 0.93 cm  crashes 0  psi err [-0.222, -0.098, -0.182, 0.416]
+03:25:47     F2h fit: A4 included (model A4 max tilt 33.7 deg)
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 58.0 deg onset 6.06 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 109.1 deg onset 6.04 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 64.1 deg onset 6.05 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 53.8 deg onset 6.06 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 47.1 deg onset 6.07 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 94.7 deg onset 2.15 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.3 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.9 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 47.6 deg onset 6.07 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 97.4 deg onset 3.36 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 47.8 deg onset 14.06 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 47.8 deg onset 14.06 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 47.5 deg onset 14.06 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.9 deg onset 14.06 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 45.9 deg onset 14.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 45.6 deg onset 14.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 45.6 deg onset 14.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 45.6 deg onset 14.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 45.6 deg onset 14.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.5 deg onset 14.06 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 47.3 deg onset 14.06 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 47.6 deg onset 14.06 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 47.4 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 47.0 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.8 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.6 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.4 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.4 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.3 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.3 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.3 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.3 deg onset 6.07 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 45.1 deg onset 1.34 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.3 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.3 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.3 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.3 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.3 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.3 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.3 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.3 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.3 deg onset 6.07 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 58.6 deg onset 2.11 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.3 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.3 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.3 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.3 deg onset 6.07 s
+03:39:26     guard fit: {"calls": 51, "dropped": [{"scenario": "A8", "cell": {"dz": 0.375, "span": 1.0, "duration": 8.0, "settle": 2.0, "passes": 2}, "calls_dropped": 43, "max_tilt": 109.08628066172356, "first_onset_s": 6.0600000000000005}, {"scenario": "A4", "cell": {"dz": 0.4, "offset": 0.125, "speed": 0.35, "axis": "y", "motion": "line"}, "calls_dropped": 4, "max_tilt": 97.3597645581072, "first_onset_s": 2.1500000000000004}]}
+03:39:26     fit: 51 epochs, max epochs, Jn at the last epoch 0.976, at the best iterate 0.003 (epoch 7), psi err [-0.191, -0.118, -0.16, 0.386] (824 s)
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 51.4 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 51.5 deg onset 14.03 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 105.2 deg onset 1.14 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 51.4 deg onset 14.03 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 100.0 deg onset 0.55 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 51.2 deg onset 6.08 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 96.1 deg onset 0.50 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 51.0 deg onset 6.08 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 45.6 deg onset 0.44 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 50.7 deg onset 6.08 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 50.1 deg onset 6.08 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 49.9 deg onset 6.08 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 49.7 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 49.5 deg onset 14.03 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 62.1 deg onset 1.89 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 49.4 deg onset 14.03 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 85.2 deg onset 0.48 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 49.3 deg onset 14.03 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 62.5 deg onset 0.54 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 49.1 deg onset 14.03 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 86.1 deg onset 0.59 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 49.0 deg onset 14.03 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 95.9 deg onset 0.62 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.9 deg onset 14.03 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 101.1 deg onset 0.70 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.8 deg onset 14.03 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 110.8 deg onset 0.93 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.8 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.7 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.6 deg onset 14.03 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 115.0 deg onset 1.91 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.6 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.5 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.5 deg onset 14.03 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 87.3 deg onset 2.70 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.4 deg onset 14.03 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 71.1 deg onset 1.58 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.4 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.3 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.3 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.3 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.3 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.2 deg onset 14.03 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 160.0 deg onset 1.98 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.2 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.2 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.2 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.2 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.1 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.1 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.1 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.1 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.1 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.3 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.5 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 48.7 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 49.0 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 49.2 deg onset 14.03 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 85.5 deg onset 2.32 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 49.4 deg onset 14.03 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 102.2 deg onset 2.70 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 49.6 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 49.8 deg onset 14.03 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 62.5 deg onset 0.72 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 49.9 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 50.0 deg onset 14.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 50.1 deg onset 14.03 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 83.9 deg onset 2.67 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 50.2 deg onset 14.03 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 89.0 deg onset 1.27 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 50.2 deg onset 14.03 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 81.4 deg onset 1.02 s
+03:54:07     rule B monitoring (noisy J of ['A1'], value only): before {'A1': 0.5978519818903228} after {'A1': 0.2639233614037998} after@fixed seeds {'A1': 0.26327100527666686}
+03:54:07     guard tune: {"calls": 51, "dropped": [{"scenario": "A8", "cell": {"dz": 0.375, "span": 1.0, "duration": 8.0, "settle": 2.0, "passes": 2}, "calls_dropped": 51, "max_tilt": 51.498912403748236, "first_onset_s": 14.030000000000001}, {"scenario": "A4", "cell": {"dz": 0.4, "offset": 0.125, "speed": 0.35, "axis": "y", "motion": "line"}, "calls_dropped": 21, "max_tilt": 159.9565292875345, "first_onset_s": 1.1399999999999997}]}
+03:54:07     tune: 51 epochs, max epochs, Jn at the last epoch 0.041, at the best iterate 0.032 (epoch 1) (867 s)
+03:54:13 [nominal cotune lr 0.01] round 4  real 3-D RMS 6.61 cm  z 0.94 cm  crashes 0  psi err [-0.191, -0.118, -0.16, 0.386]
+03:54:16     F2h fit: A4 included (model A4 max tilt 23.1 deg)
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 47.3 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 46.1 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 47.2 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 52.5 deg onset 6.07 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 60.2 deg onset 6.06 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 110.7 deg onset 6.04 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 67.7 deg onset 14.95 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 142.5 deg onset 6.03 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 78.9 deg onset 6.02 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 116.3 deg onset 0.50 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 74.1 deg onset 6.02 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 93.3 deg onset 6.02 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 167.5 deg onset 6.02 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 145.7 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 56.3 deg onset 13.38 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 132.0 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 49.5 deg onset 13.40 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 120.3 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 71.4 deg onset 13.37 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 133.1 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 61.0 deg onset 13.37 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 170.6 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 76.2 deg onset 13.36 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 111.9 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 129.4 deg onset 0.61 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 108.7 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 147.5 deg onset 0.29 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 154.8 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 174.1 deg onset 0.29 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 133.5 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 138.3 deg onset 0.73 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 179.2 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 157.3 deg onset 1.33 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 161.1 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 153.9 deg onset 0.56 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 117.1 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 75.1 deg onset 13.35 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 133.4 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 131.3 deg onset 0.41 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 119.3 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 79.3 deg onset 13.35 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 156.3 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 78.4 deg onset 13.35 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 136.6 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 119.6 deg onset 1.40 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 126.9 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 96.3 deg onset 0.01 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 178.6 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 113.3 deg onset 0.65 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 136.7 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 152.5 deg onset 0.70 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 174.1 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 69.0 deg onset 13.36 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 176.8 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 91.4 deg onset 13.35 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 158.6 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 120.2 deg onset 1.21 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 170.3 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 177.3 deg onset 0.01 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 172.7 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 177.7 deg onset 0.06 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 177.6 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 170.8 deg onset 0.85 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 157.6 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 95.9 deg onset 13.24 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 135.4 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 85.9 deg onset 13.34 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 139.5 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 69.3 deg onset 0.01 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 141.5 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 88.6 deg onset 13.34 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 132.4 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 93.2 deg onset 13.34 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 136.5 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 129.3 deg onset 1.23 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 137.6 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 105.9 deg onset 0.74 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 172.6 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 91.4 deg onset 13.34 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 171.0 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 149.6 deg onset 0.58 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 160.9 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 85.5 deg onset 13.34 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 176.4 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 168.7 deg onset 0.04 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 169.7 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 88.8 deg onset 13.34 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 174.0 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 91.3 deg onset 1.15 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 171.6 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 150.4 deg onset 13.24 s
+    model crash guard (sysid): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 170.2 deg onset 6.00 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 111.4 deg onset 0.01 s
+04:07:58     guard fit: {"calls": 51, "dropped": [{"scenario": "A8", "cell": {"dz": 0.375, "span": 1.0, "duration": 8.0, "settle": 2.0, "passes": 2}, "calls_dropped": 51, "max_tilt": 179.1842171156272, "first_onset_s": 6.07}, {"scenario": "A4", "cell": {"dz": 0.4, "offset": 0.125, "speed": 0.35, "axis": "y", "motion": "line"}, "calls_dropped": 42, "max_tilt": 177.6624304281209, "first_onset_s": 14.95}]}
+04:07:58     fit: 51 epochs, max epochs, Jn at the last epoch 0.010, at the best iterate 0.008 (epoch 5), psi err [-0.229, -0.099, -0.19, 0.426] (825 s)
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 123.7 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 98.0 deg onset 0.59 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 148.5 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 78.5 deg onset 0.55 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 171.3 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 165.7 deg onset 0.47 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 112.6 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 178.2 deg onset 0.59 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 112.0 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 172.5 deg onset 0.43 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 91.6 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 45.8 deg onset 2.57 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 99.8 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 64.2 deg onset 0.44 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 153.8 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 100.1 deg onset 0.36 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 133.3 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 133.0 deg onset 0.31 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 172.8 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 112.4 deg onset 0.35 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 150.6 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 127.7 deg onset 0.35 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 127.1 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 120.8 deg onset 0.65 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 113.5 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 103.7 deg onset 0.34 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 115.8 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 122.6 deg onset 0.37 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 136.6 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 91.2 deg onset 1.67 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 131.3 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 58.0 deg onset 13.74 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 101.3 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 58.7 deg onset 13.74 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 106.3 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 60.7 deg onset 13.73 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 130.9 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 135.3 deg onset 1.12 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 122.3 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 56.4 deg onset 1.19 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 117.8 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 105.0 deg onset 1.40 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 163.7 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 161.2 deg onset 1.14 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 108.4 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 52.2 deg onset 13.76 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 109.9 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 144.9 deg onset 1.13 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 111.6 deg onset 6.01 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 169.2 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 168.9 deg onset 1.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 131.9 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 156.1 deg onset 1.03 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 130.6 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 137.8 deg onset 1.08 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 106.2 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 48.6 deg onset 13.77 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 120.3 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 134.0 deg onset 1.51 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 127.7 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 114.5 deg onset 1.08 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 132.8 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 164.4 deg onset 0.98 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 108.9 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 85.8 deg onset 1.02 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 151.6 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 62.9 deg onset 13.72 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 95.5 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 69.7 deg onset 1.15 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 143.9 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 83.7 deg onset 1.24 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 132.1 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 143.1 deg onset 1.18 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 134.9 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 178.3 deg onset 1.01 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 124.7 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 158.4 deg onset 0.96 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 125.8 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 169.8 deg onset 0.97 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 116.6 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 153.8 deg onset 0.94 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 117.5 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 176.5 deg onset 1.29 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 118.2 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 166.5 deg onset 1.24 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 138.9 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 117.4 deg onset 1.31 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 132.1 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 157.3 deg onset 1.12 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 130.7 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 147.4 deg onset 0.27 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 126.6 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 156.2 deg onset 1.16 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 106.7 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 108.9 deg onset 1.26 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 108.2 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 173.7 deg onset 1.33 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 114.3 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 136.6 deg onset 1.31 s
+    model crash guard (task): dropped A8 {'dz': 0.375, 'span': 1.0, 'duration': 8.0, 'settle': 2.0, 'passes': 2} max tilt 156.2 deg onset 6.01 s; A4 {'dz': 0.4, 'offset': 0.125, 'speed': 0.35, 'axis': 'y', 'motion': 'line'} max tilt 160.2 deg onset 1.38 s
+04:22:39     rule B monitoring (noisy J of ['A1'], value only): before {'A1': 0.4145029871918309} after {'A1': 0.0002773190890846867} after@fixed seeds {'A1': 0.012662176250973576}
+04:22:39     guard tune: {"calls": 51, "dropped": [{"scenario": "A8", "cell": {"dz": 0.375, "span": 1.0, "duration": 8.0, "settle": 2.0, "passes": 2}, "calls_dropped": 51, "max_tilt": 172.8334431043119, "first_onset_s": 6.01}, {"scenario": "A4", "cell": {"dz": 0.4, "offset": 0.125, "speed": 0.35, "axis": "y", "motion": "line"}, "calls_dropped": 50, "max_tilt": 178.33541224739486, "first_onset_s": 0.5899999999999999}]}
+04:22:39     tune: 51 epochs, max epochs, Jn at the last epoch 0.590, at the best iterate 0.565 (epoch 25) (866 s)
+04:22:45 [nominal cotune lr 0.01] round 5  real 3-D RMS 5.32 cm  z 0.79 cm  crashes 0  psi err [-0.229, -0.099, -0.19, 0.426]
+04:22:45 halt reason: None ; largest gain change per round (relative): [0.123, 0.141, 0.068, 0.01, 0.25]
+04:22:45 FBL done; total 143 min
