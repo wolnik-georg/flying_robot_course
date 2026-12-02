@@ -67,19 +67,13 @@ Each heading in the .tex files carries a comment `% SOURCE: <file>:<label or hea
 | 4.8 | section | Summary | ch4_control_architectures.tex:sec:ctrl-summary | skeleton |
 | 5 | chapter | Gain Tuning with a Common Simulator | new chapter (draft: ch5_experimental_setup.tex:sec:setup-tuning + appendix_simulator.tex) | skeleton |
 | 5.1 | section | Why automatic tuning | ch5_experimental_setup.tex:sec:setup-tuning (opening paragraph); ch2_related_work.tex:sec:rw-tuning | skeleton |
-| 5.2 | section | The method (DiffCoTune, split-alternate) | ch5_experimental_setup.tex: paragraph "The method"; AUDIT/10_method_for_thesis.md (frc_desk_audit), "What is the same" | skeleton |
+| 5.2 | section | The tuning method (DiffCoTune) | ch5_experimental_setup.tex: paragraph "The method"; AUDIT/10_method_for_thesis.md (frc_desk_audit), "What is the same" | skeleton |
 | 5.3 | section | Differences from the original method | new (not yet in the draft); AUDIT/10_method_for_thesis.md (frc_desk_audit), deviations 1-11 | skeleton |
-| 5.4 | section | The common simulator | ch5_experimental_setup.tex: paragraph "The simulator"; appendix_simulator.tex | skeleton |
-| 5.4.1 | subsection | Two simulators: firmware simulator and differentiable copy | new (not yet in the draft); AUDIT/10_method_for_thesis.md (frc_desk_audit), deviation 11 | skeleton |
-| 5.4.2 | subsection | Physical parameters and their sources | appendix_simulator.tex: paragraph "Calibration and fitted parameters"; FREEZE_PACKAGE_KD.json (frc_desk_audit, desk_s1_gap), simulator_frsim | skeleton |
-| 5.4.3 | subsection | Validation against real flights | new (not yet in the draft); FREEZE_PACKAGE_KD.json (frc_desk_audit, desk_s1_gap), checks and forward_gates | skeleton |
-| 5.4.4 | subsection | Known limitations | ch5_experimental_setup.tex: paragraph "A known limitation"; appendix_simulator.tex: paragraph "Known limitation"; FREEZE_PACKAGE_KD.json (frc_desk_audit, desk_s1_gap), known_limits | skeleton |
-| 5.5 | section | The two objectives | ch5_experimental_setup.tex: paragraph "The two objectives" | skeleton |
-| 5.6 | section | The per-round simulator fit | ch5_experimental_setup.tex: paragraph "The fitted simulator parameters"; AUDIT/10_method_for_thesis.md (frc_desk_audit), deviation 1 (rule RF) | skeleton |
-| 5.7 | section | Step limit and safety rules | ch5_experimental_setup.tex: paragraph "The step limit" + step Check of paragraph "The method"; AUDIT/10_method_for_thesis.md (frc_desk_audit), deviations 2 and 9 | skeleton |
-| 5.8 | section | Tuning flights and tuned gains | ch5_experimental_setup.tex: paragraph "Tuning flights and tuned gains" | skeleton |
-| 5.9 | section | From tuned to frozen gains | ch5_experimental_setup.tex: paragraph "From tuned to frozen" | skeleton |
-| 5.10 | section | Summary | new (not yet in the draft) | skeleton |
+| 5.4 | section | The common simulator | ch5_experimental_setup.tex: paragraph "The simulator" + paragraph "A known limitation"; appendix_simulator.tex; FREEZE_PACKAGE_KD.json (frc_desk_audit, desk_s1_gap) (simulator_frsim, checks, known_limits) | skeleton |
+| 5.5 | section | Objectives and the per-round simulator fit | ch5_experimental_setup.tex: paragraph "The two objectives" + paragraph "The fitted simulator parameters"; AUDIT/10_method_for_thesis.md (frc_desk_audit), deviation 1 (rule RF) | skeleton |
+| 5.6 | section | Step limit and safety rules | ch5_experimental_setup.tex: paragraph "The step limit" + step Check of paragraph "The method"; AUDIT/10_method_for_thesis.md (frc_desk_audit), deviations 2 and 9 | skeleton |
+| 5.7 | section | Tuning flights and frozen gains | ch5_experimental_setup.tex: paragraph "Tuning flights and tuned gains" + paragraph "From tuned to frozen" | skeleton |
+| 5.8 | section | Summary | new (not yet in the draft) | skeleton |
 | 6 | chapter | Experimental Setup and Protocol | ch5_experimental_setup.tex:ch:setup | skeleton |
 | 6.1 | section | Platform | ch5_experimental_setup.tex:sec:setup-platform | skeleton |
 | 6.2 | section | Flight volume | ch5_experimental_setup.tex:sec:setup-volume | skeleton |
@@ -105,13 +99,11 @@ Each heading in the .tex files carries a comment `% SOURCE: <file>:<label or hea
 | 7.3 | section | Control effort and safety | ch6_results_2robot.tex:sec:res2-effort | skeleton |
 | 7.4 | section | Predictive strategy (Strategy 2) | ch6_results_2robot.tex:sec:res2-nn | skeleton |
 | 7.5 | section | Hybrid strategy (Strategy 3) | ch6_results_2robot.tex:sec:res2-hybrid | skeleton |
-| 7.6 | section | Feedback linearisation (Strategy 4) | new (not yet in the draft) | skeleton |
-| 7.7 | section | Summary --- when which strategy | ch6_results_2robot.tex:sec:res2-summary | skeleton |
+| 7.6 | section | Summary --- when which strategy | ch6_results_2robot.tex:sec:res2-summary | skeleton |
 | 8 | chapter | Three-Robot Results | ch7_results_multirobot.tex:ch:results3 | skeleton |
 | 8.1 | section | Three-robot comparison campaign | ch7_results_multirobot.tex:sec:res3-campaign | skeleton |
 | 8.2 | section | Null scenarios and the measurement floor | ch7_results_multirobot.tex:sec:res3-null | skeleton |
-| 8.3 | section | Transfer penalty for the summed predictor | ch7_results_multirobot.tex:sec:res3-transfer | skeleton |
-| 8.4 | section | Chapter summary | ch7_results_multirobot.tex:sec:res3-summary | skeleton |
+| 8.3 | section | Chapter summary | ch7_results_multirobot.tex:sec:res3-summary | skeleton |
 | 9 | chapter | Discussion | ch8_discussion.tex:ch:discussion | skeleton |
 | 9.1 | section | RQ1 --- Reactive versus predictive compensation under identical conditions | ch8_discussion.tex:sec:disc-rq1 | skeleton |
 | 9.2 | section | RQ2 --- Regime dependence | ch8_discussion.tex:sec:disc-rq2 | skeleton |
@@ -143,29 +135,22 @@ Each heading in the .tex files carries a comment `% SOURCE: <file>:<label or hea
 - **2.8.1 Comparisons that do exist**: Promoted from a labelled paragraph to a subsection (same reason as above).
 - **5 Gain Tuning with a Common Simulator**: NEW CHAPTER (decision 2026-12-02): auto-tuning gets its own chapter after Control Architectures; built from draft 5.5 (Gain tuning, removed from Experimental Setup) and Appendix C. Later chapters shift by one.
 - **5.1 Why automatic tuning**: NEW CHAPTER (decision 2026-12-02); from the opening paragraph of draft 5.5.
-- **5.2 The method (DiffCoTune, split-alternate)**: From draft 5.5.1; name follows the audit's method statement (Split-Alternate).
+- **5.2 The tuning method (DiffCoTune)**: From draft 5.5.1. SIMPLIFIED (official version only, 2026-12-02): "split-alternate" dropped from the heading.
 - **5.3 Differences from the original method**: NEW: the draft has no deviation list; the audit lists eleven deviations from Krishna et al.
-- **5.4 The common simulator**: From draft 5.5.6 (first half); Appendix C keeps the details.
-- **5.4.1 Two simulators: firmware simulator and differentiable copy**: ADDED beyond the suggested headings: the audit states a firmware-running simulator for previews and checks and a differentiable copy for the gradients (deviation 11).
-- **5.4.2 Physical parameters and their sources**: NEW subsection (suggested heading).
-- **5.4.3 Validation against real flights**: NEW subsection (suggested heading).
-- **5.4.4 Known limitations**: From draft 5.5.6 (second half); plural because the freeze package lists several.
-- **5.5 The two objectives**: From draft 5.5.2.
-- **5.6 The per-round simulator fit**: From draft 5.5.3, renamed. Content must be updated when moved: since rule RF (2026-12-02) only the downwash and plume strengths are refitted, the draft still lists thrust factor, motor time constant and rpm delay.
-- **5.7 Step limit and safety rules**: From draft 5.5.4, extended by the safety rules (preview, R3/RS, RO).
-- **5.8 Tuning flights and tuned gains**: From draft 5.5.5.
-- **5.9 From tuned to frozen gains**: From draft 5.5.7.
-- **5.10 Summary**: NEW: chapter summary, as in the other chapters.
+- **5.4 The common simulator**: SIMPLIFIED (official version only, 2026-12-02): one section without subsections; covers the two simulators (firmware and differentiable copy, audit deviation 11), the parameters and their sources, the validation against real flights and the known limitations. Details stay in Appendix C.
+- **5.5 Objectives and the per-round simulator fit**: SIMPLIFIED (official version only, 2026-12-02): draft 5.5.2 and 5.5.3 merged. When moved: since rule RF (2026-12-02) only the downwash and plume strengths are refitted; the draft still lists thrust factor, motor time constant and rpm delay.
+- **5.6 Step limit and safety rules**: From draft 5.5.4, extended by the safety rules (preview, R3/RS, RO).
+- **5.7 Tuning flights and frozen gains**: SIMPLIFIED (official version only, 2026-12-02): draft 5.5.5 and 5.5.7 merged.
+- **5.8 Summary**: NEW: chapter summary, as in the other chapters.
 - **6 Experimental Setup and Protocol**: Renumbered 5 -> 6. Section 5.5 Gain tuning REMOVED (not replaced by a pointer heading: an empty one-line section would break the flow; the chapter order already puts tuning just before it).
-- **7 Two-Robot Experimental Results**: Renumbered 6 -> 7. Section "Loop attribution" (draft sec:res2-attribution) REMOVED for now (decision 2026-12-02). Section 7.6 Feedback linearisation (Strategy 4) KEPT (decision 2026-12-02).
-- **7.6 Feedback linearisation (Strategy 4)**: NEW. The draft compares Strategies 0-4 in this chapter (ch6 introduction and campaign overview; Strategy 4 row in the summary table) but has no section for Strategy 4 while Strategies 2 and 3 have one. Kept as its own section (decision 2026-12-02).
-- **8 Three-Robot Results**: Renumbered 7 -> 8 and RENAMED from "Multi-Robot and Scaling Results" (vehicle scope: two, then three vehicles; decision 2026-12-02). Draft sections sec:res3-n4sketch and sec:res3-limitation REMOVED (out of scope).
+- **7 Two-Robot Experimental Results**: Renumbered 6 -> 7. Section "Loop attribution" (draft sec:res2-attribution) REMOVED for now (decision 2026-12-02). The planned Strategy 4 results section REMOVED (official version only, 2026-12-02); Strategy 4 stays defined in 4.6.
+- **8 Three-Robot Results**: Renumbered 7 -> 8 and RENAMED from "Multi-Robot and Scaling Results" (vehicle scope: two, then three vehicles; decision 2026-12-02). Draft sections sec:res3-n4sketch and sec:res3-limitation REMOVED (out of scope). Draft section sec:res3-transfer (Transfer penalty for the summed predictor) REMOVED (official version only, 2026-12-02; simpler first version).
 - **9 Discussion**: Renumbered 8 -> 9.
 - **10 Conclusion**: Renumbered 9 -> 10.
 - **A List of symbols**: Renamed from "List of symbols and abbreviations": the abbreviations get their own front-matter list ("List of abbreviations") next to the lists of figures and tables, as asked for the official version.
 - **- Bibliography**: Empty heading; no references.bib copied yet.
 - **Removed (decision 2026-12-02):** draft 5.5 Gain tuning (moved into the new Chapter 5); draft 6.5 Loop attribution; draft sections sec:res3-n4sketch and sec:res3-limitation of the three-robot chapter (vehicle scope).
-- **Renumbering:** new Chapter 5; old Chapters 5-9 are now 6-10; in Chapter 7 the sections after 7.4 move up by one (Hybrid 7.5, Strategy 4 7.6, Summary 7.7).
+- **Renumbering:** new Chapter 5; old Chapters 5-9 are now 6-10; Chapter 7 now ends Hybrid 7.5, Summary 7.6; Chapter 8 has three sections.
 - **Vehicle scope check:** every heading of the official version was checked; none refers to more than three vehicles.
 - **Not included as headings:** the draft's other `\paragraph` headings (for example "The law", "Reference", "Deviations" in the strategy sections); they stay paragraphs inside their sections.
 
@@ -174,6 +159,13 @@ Each heading in the .tex files carries a comment `% SOURCE: <file>:<label or hea
 - The common simulator (candidate KD) is a proposal awaiting the author's sign-off (freeze package of 2026-12-03); 5.4 states parameters only once it is frozen.
 - 5.6: the draft's list of fitted parameters predates rule RF (2026-12-02); use the audit's method statement.
 - Rules RF, RO and the flight voltage are adopted for S0-S3; for Strategy 4 the tuning branch does not yet have them (audit, 2026-12-02), so "identical procedure" holds for S0-S3 only until that is decided.
+
+## Official-only simplifications (2026-12-02, not decisions for the draft)
+
+- Chapter 5 without subsections (8 sections instead of 10 plus 4 subsections).
+- No separate Strategy 4 results section in Chapter 7 (Strategy 4 still defined in 4.6).
+- No transfer-penalty section in Chapter 8 (draft sec:res3-transfer); RQ3 headings stay in 9.3 and 10.2.
+- These make the first version for the supervisor simpler; they may come back later.
 
 ## Decisions to apply later to the unofficial draft (not applied to docs/thesis/ yet)
 
