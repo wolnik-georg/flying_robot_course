@@ -1,0 +1,45 @@
+# F4 step 1: why is FBL on KD far too calm in A1 hover? (2026-12-02) — STOP after step 1: the cause is not FBL-only
+
+Diagnosis only. Nothing written in the audit worktree. The one opt-in simulator change (FBL on the S0-S3 estimator path) is `kd_fbl_ekf.patch` (against `simulator/frsim/episode.py` of `desk/s1-audit`); it was tested in a scratch copy via `F4_SIM`, default off (env `FRSIM_FBL_EKF=1` switches it on). Default path identical: bitwise equal state traces, audit frsim against the patched copy with the env unset, 7 episodes (S0 A1 and FBL A1 / A4 on the old plant and on KD without `ekf_on`, plus S0 A1 on KD with the estimator). The audit's `eq_check.py` was not run (it hard-codes the audit path, audit finding 7). Scripts `f4_a1.py`, `f4_real_a1.py`, `kd_replay.py f4`; results in `kd_replay/` (`f4_cells_estimator.csv`, `f4_chain_a1.csv`, `f4_probe_mocap_noise.csv`, `real_a1_levels.csv`). Workers 3, `systemd-run MemoryMax=20G`, CPU only.
+
+## 1. A1 table (10-26 flights; sim = 3 seeds)
+| | pos rms cm | attitude rms deg | tilt max deg |
+|---|---|---|---|
+| real FBL A1 (4 flights: 3.04 / 3.65 / 3.13 / 3.78) | **3.40** | **3.65** (2.5 / 3.0 / 4.7 / 4.5) | 6.4-9.3 |
+| KD, FBL as before (true state + white noise) | 0.45 | 0.15 | 0.38 |
+| KD, FBL on the S0-S3 estimator path (`ekf_on`, mocap 1.8e-4, accelerometer, lever arm) | 0.80 | 0.38 | 1.9 |
+| probe: estimator mocap noise x 1 / 3 / 5 / 8 (velocity noise 0.33 / 0.79 / 1.32 / 2.11 mm/s; real 1.5) | 1.13 / 1.03 / 1.09 / 1.07 | 0.45 / 0.60 / 0.57 / 0.54 | 2.1 / 2.7 / 2.2 / 2.1 |
+Other 10-26 cells with the estimator path (KDe) against KD without it and real: A4 off 0.075 pos 9.77 / 9.68 / 8.52, att 2.05 / 1.98 / 2.22; A4 off 0.125 pos 9.39 / 9.44 / 10.48, att 1.80 / 1.61 / 2.03; **A8 pos 3.53 / 2.15 / 5.78, att 1.71 / 1.50 / 1.74** (the estimator path moves A8 toward real); no crash, no flag in any seed.
+
+## 2. What was tested, what was found
+1. **Sensing chain difference found and tested.** S0-S3 on KD read the compiled Kalman filter (`episode.py:127-139` init, `301-306` step; gyro + accelerometer + mocap 1.8e-4 at 100 Hz); FBL reads the true state plus white noise 0.5 mm / 5 mm/s per ms (`episode.py:251`, `sensors.py:80-89`, `config.py:49-50`), the true quaternion, and has no accelerometer (tree-only, `episode.py:290-295`) and no estimator (`episode.py:130` raises). On the drone FBL reads the same estimator as S0-S3 (the firmware state). Putting FBL on the estimator path (opt-in) is the S0-S3 structure; it does **not** explain A1 (0.38 deg vs 3.65 real), but it improves A8.
+2. **Velocity noise.** The estimator velocity is 4-7 times too clean for every controller: real logged velocity 8-40 Hz std 1.5-1.6 mm/s (FBL), 3.4 (S1), 2.0 (S3) against sim 0.33 (FBL), 0.49 (S1), 0.54 (S3). FBL differentiates the velocity (alpha-beta-gamma), so it was the obvious suspect. The probe (labelled sensitivity only, nothing adopted or tuned) raises the estimator noise until the velocity noise matches real (x5, 1.32 mm/s): FBL A1 stays at 0.57 deg. Velocity noise is not the cause.
+3. **The calm level is not FBL-specific.** Real A1 hover wobble exists for every controller: attitude rms real S1 7.0 deg (4.7-8.7), S3 7.1 deg (6.7-7.3), FBL 2.5-4.7 deg (S1 / S3 are the 10-23 flights on the older image, S0 / S2 flights of that bank were not usable as hover references: window / oscillation, not analysed). In the simulation S1 / S3 on KD (default gains, estimator path, 3 seeds) give 1.7 / 1.9 deg with noise and 1.3 / 1.5 deg noise-free, FBL 0.15-0.45 deg. All sim values are well below the real wobble; the sim S1 / S3 wobble is mostly deterministic (noise-free almost the same), not driven by the sensor noise. So the real A1 wobble (2-8 deg, dominant roll frequency 1.1-1.4 Hz in all banks, `real_a1_levels.csv`) has a source the plant does not contain; FBL, which uses no accelerometer and no rpm, has no noise path that could imitate it in the simulation.
+Caveat: S1 / S3 sim runs use default gains and the 10-23 flights another image; the planning agent's statement that S0-S3 on KD match their real calm level was not re-derived here (S0 / S2 default gains oscillate in A1 in the simulation, 32 deg). Please compare the real A1 attitude level of S1 / S3 with their KD simulation using the same gains.
+
+**Conclusion (rule: plant cause, not FBL-specific, so STOP):** the structural FBL-only differences (estimator, velocity noise) were removed or matched and do not change FBL's A1 level. The missing real A1 wobble (about 1.1-1.4 Hz, 2.5-8 deg) is a plant-level feature (candidates, none tested: aerodynamic disturbance of the top vehicle's wake on the bottom vehicle in A1 only, which the sim has as a mean field without turbulence; the sim-side `dist_tq` band-limited torque option exists but is off in KD and was not touched). It would change KD for all controllers, so steps 2 and 3 are not started.
+
+## 3. Battery / mixer path (your addition)
+FBL's commands go through the same motor, mixer and battery path as S0-S3, in frsim and on the drone. frsim: one call for every controller, `vehicle.mixer_forces(fw, control)` (`episode.py:318,320`) -> `mixer_forces_battery` (`vehicle.py:35-47`: `powerDistribution` -> battery compensation at the supply voltage -> `powerDistributionCap` -> thrust curve at the voltage), then the same command delay / motor lag chain (`episode.py:326ff`). Drone: `power_distribution_quadrotor.c:144-149` (mode switch: FBL inner 1 = legacy roll / pitch / yaw / thrust, S0-S3 = force-torque), `208-217` (battery compensation, supply voltage low-passed), `256-258` (distribute -> compensate -> cap) in `fbl_v2b_firmware`. The only difference is the output form of the controller law (legacy PID mix vs force-torque), which is the controller (fine). So voltage acts on FBL in frsim exactly as on S0-S3; earlier "no voltage effect" was empirical: with compensation the voltage matters only where the motors reach the ceiling, and FBL stays near hover thrust in A1 / A4 / A8 (KDv = KD in all cells, 3.2-3.8 V). **`--flight-voltage` therefore applies to FBL physically and in frsim; only `fbl_model.py` lacks a voltage input (to port in step 3). I did not check the 0.259 N cap against FBL's peak per-motor force.** My F3 report sentence "FBL has no voltage input" is correct only for `fbl_model.py`.
+
+## 4. S0-S3 vs FBL in frsim: every block of the chain
+| block | S0-S3 | FBL | verdict |
+|---|---|---|---|
+| plant: rigid body, mass, inertia (KD x1.8), downwash and plume of the top vehicle | shared (`episode.py:118-126,159ff`, `config.py`) | same | same |
+| motor: asymmetric lag, level exponent, ratios, thrust curve, knee | shared (`episode.py:330-370`) | same | same |
+| command delay (2.4 ms KD) and queue | `episode.py:326` | same | same |
+| mixer / battery / cap | `vehicle.py:35-83`, `episode.py:318,320` | same call; FBL inner 1 uses the legacy mode of `powerDistribution` | same path; mode = controller law (fine) |
+| gyro (bandwidth, lpf, noise 1.87 deg/s) | `sen.gyro`, `episode.py:288` | same | same |
+| accelerometer, lever arm | generated `episode.py:290-295`, used by INDI and the estimator | not generated; FBL law does not read `sensors->acc` (`fbl_integration.patch`, `fbl_stock_inner_loop.patch`) | law (fine): lever arm has no direct effect on FBL; via the estimator it can (see estimator) |
+| rpm sensor and noise (303) | generated for INDI (`episode.py:299`) | not generated; FBL law does not use rpm | law (fine) |
+| position / velocity source | estimator (KD `ekf_on`) | true state + white noise (`episode.py:251`) | **simulator**: fixed opt-in by `kd_fbl_ekf.patch` (tested, see 1) |
+| estimator (Kalman, mocap 1.8e-4, latency, attitude estimate) | `ekf_on` | none (raises) | **simulator**: same fix |
+| attitude given to the controller | estimator quaternion | true quaternion | **simulator**: same fix |
+| peer (top vehicle) position feed | `oot_set_peer_count(1)`; NS2 for S2 / S3 | `controllers.py:122`; ROM + 4-neuron net | law (fine); peer noise `peer_pos_noise_m` shared (`episode.py:224`, KD 6e-5) |
+| controller call rate | 500 Hz (`episode.py:309-310`) | 1 kHz call, state advances on even ticks (`fbl_model.py:11-13`, cause not traced) | open, untraced; effect on A1 not tested |
+| battery voltage | `plant.battery_voltage_v` | same | same (effect only at the cap) |
+| round rules RF / RO / flight-voltage | `lab/round.py` of the audit | not wired (FBL rounds run through `loop_lib` + `fbl_model`) | open: step 3 |
+| tuning model | `s0_model_r33.py` with KD terms | `fbl_model.py` without the KD terms (motor, delay 4 ms, knee, inertia x1.8, voltage) | open: step 2 |
+
+## 5. Decision needed
+The A1 gap is not an FBL-only structural problem. Options for the planning agent: (a) ask the audit to look at the real A1 hover wobble (1.1-1.4 Hz, 2-8 deg in S1 / S3 / FBL) as a plant-level feature, with S1 / S3 compared at identical gains; (b) accept KD for FBL as is (A4 good, A8 better with the estimator path, A1 too calm) and decide whether the estimator path `kd_fbl_ekf.patch` goes into the common simulator (it is the S0-S3 structure and improves A8). Steps 2 and 3 are not started.

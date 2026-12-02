@@ -15,7 +15,7 @@ AUD = Path('/home/georg/Desktop/frc_desk_audit')
 FBLC = Path('/home/georg/Desktop/flying_robot_course_fbl')
 REPO = Path('/home/georg/Desktop/flying_robot_course')
 os.environ['FRSIM_FIRMWARE_BUILD'] = str(FBLC / 'simulator/_build/crazyflie-firmware/build')
-for p in (str(AUD / 'simulator'), str(AUD / 'experiments/desk_s1_gap')):
+for p in (os.environ.get('F4_SIM', str(AUD / 'simulator')), str(AUD / 'experiments/desk_s1_gap')):   # F4_SIM = scratch copy of the audit frsim with the opt-in FBL estimator path (kd_fbl_ekf.patch)
     if p not in sys.path: sys.path.insert(0, p)
 import numpy as np, pandas as pd
 HERE = Path(__file__).resolve().parent
@@ -82,7 +82,15 @@ def block_of(stamp):
     return 'preset1' if m < 14 * 60 + 40 else 'kr05' if m < 14 * 60 + 52 else 'xy07'
 
 
+def _prio():     # hold_out -> common.py inserts the unpatched audit simulator at sys.path[0]; with F4_SIM set the patched copy must stay first
+    p = os.environ.get('F4_SIM')
+    if p and 'frsim' not in sys.modules:
+        while p in sys.path: sys.path.remove(p)
+        sys.path.insert(0, p)
+
+
 def sim_job(a):
+    _prio()
     fl, cfg, seed, vb = a
     asflown = fl['fw'].startswith('10-24') and cfg.endswith('_af')
     cfg = cfg[:-3] if asflown else cfg
@@ -99,7 +107,8 @@ def sim_job(a):
     from frsim import config
     from frsim.episode import EpisodeConfig, run_episode
     ovr = {} if cfg in ('OLD', 'OLDj') else json.load(open(KD_OVR))
-    ovr.pop('ekf_on', None)   # the frsim EKF model runs only for S0-S3 (episode.py:130 raises for FBL): KD for FBL = KD without the estimator model
+    if cfg == 'KDe': os.environ['FRSIM_FBL_EKF'] = '1'   # F4: FBL on the S0-S3 estimator path (needs F4_SIM)
+    else: ovr.pop('ekf_on', None)   # the frsim EKF model runs only for S0-S3 (episode.py:130 raises for FBL): KD for FBL = KD without the estimator model
     if cfg in ('KDv', 'KDj'): ovr = dict(ovr, battery_voltage_v=vb)
     if cfg == 'KDj': ovr['inertia_scale'] = 2.395e-5 / 1.6571710e-5   # diagnostic: plant inertia = Busetto 2.395e-5 instead of 1.8 x the controller's
     plant = config.CALIBRATED_PLANT if cfg == 'OLD' else config.plant_with(dict(ovr, inertia_scale=2.395e-5 / 1.6571710e-5)) if cfg == 'OLDj' else config.plant_with(ovr)
@@ -108,6 +117,15 @@ def sim_job(a):
     o = metrics(t, s[:, 1:4], s[:, 14:17], s[:, 7:11], np.degrees(s[:, 11]), np.degrees(s[:, 12]), sc)
     o.update(frsim_stable=bool(r.stable), crash_time_s=r.crash_time_s, frsim_xrms=r.x_rms_cm, frsim_yrms=r.y_rms_cm, frsim_zrms=r.z_rms_cm)
     return dict(folder=fl['folder'], cfg=cfg + ('_af' if asflown else ''), seed=seed, **o)
+
+
+def run_f4(procs, cfgs, name):
+    import multiprocessing as mp
+    OUT.mkdir(exist_ok=True); fls = [f for f in flights() if f['fw'] == '10-26 final']; real_ = {f['folder']: real(f) for f in fls}
+    jobs = [(fl, c, s, real_[fl['folder']]['vbat_mean']) for fl in fls for c in cfgs for s in SEEDS]; res = []
+    with mp.get_context('spawn').Pool(procs, maxtasksperchild=20) as pool:
+        for r in pool.imap_unordered(sim_job, jobs, chunksize=1): res.append(r)
+    json.dump(dict(real=real_, sim=res), open(OUT / name, 'w'), indent=1); print('done', len(res))
 
 
 def run(procs, af_only=False):
@@ -130,6 +148,7 @@ def run(procs, af_only=False):
 if __name__ == '__main__':
     ap = argparse.ArgumentParser(); ap.add_argument('cmd'); ap.add_argument('--procs', type=int, default=3); ap.add_argument('--af-only', action='store_true'); a = ap.parse_args()
     if a.cmd == 'run': run(a.procs, a.af_only)
+    if a.cmd == 'f4': run_f4(a.procs, ('KD', 'KDe'), 'replay_f4_estimator.json')
 
 
 def table():

@@ -1,0 +1,32 @@
+--- a/simulator/frsim/episode.py	2026-12-01 22:02:31.829699587 +0100
++++ b/simulator/frsim/episode.py	2026-12-02 15:29:55.906072385 +0100
+@@ -10,6 +10,7 @@
+ from dataclasses import dataclass, field
+ from typing import Optional
+ 
++import os
+ import numpy as np
+ from scipy.spatial.transform import Rotation
+ 
+@@ -127,7 +128,7 @@
+     ekf_on = float(getattr(plant, 'ekf_on', 0.0)) > 0   # REPORT_30: flown Kalman estimator (compiled firmware C + task glue)
+     if ekf_on:
+         from . import ekf as _ekf
+-        if not controller.tree: raise ValueError('ekf_on needs the Omar tree controllers (S0-S3)')
++        if not controller.tree and os.environ.get('FRSIM_FBL_EKF') != '1': raise ValueError('ekf_on needs the Omar tree controllers (S0-S3)')   # F4 (opt-in, default off): env FRSIM_FBL_EKF=1 lets FBL read the same estimator path as S0-S3
+         if getattr(plant, 'att_est_model', 0.0) > 0 or getattr(plant, 'att_delay_ms', 0.0) > 0 or getattr(plant, 'state_delay_ms', 0.0) > 0 or getattr(plant, 'acc_world_est_att', 0.0) > 0 or variant.state_delay_ms > 0:
+             raise ValueError('ekf_on replaces att_est_model, att_delay_ms, state_delay_ms and acc_world_est_att (set them to 0): no double delay')
+         _erng = np.random.default_rng(int(cfg.seed) + 104729)
+@@ -298,6 +299,12 @@
+             _set_xyz(state.acc, rot_acc @ specific_force - np.array([0, 0, 1.0]))  # world frame, gravity excluded [g]
+             _rpm_tel = sen.rpm(body.forces); fw.oot_set_rpm(*_rpm_tel)
+             if rp is not None and i % 2 == 0 and 0 <= rk < len(rp['pwm']): rp_out.append([rk, *gyro_deg, *_rpm_tel, *body.forces, *body.w])
++        if ekf_on and not controller.tree:   # F4 (opt-in, only with FRSIM_FBL_EKF=1; FBL otherwise never reaches this line with ekf_on): the accelerometer the estimator needs, same code as the tree branch
++            _sf_true = rotation.T @ (body.previous_acceleration + np.array([0, 0, g])) / g
++            if imu_rz != 0.0:
++                _al = (body.w - imu_w_prev) / dt; _r = np.array([0.0, 0.0, imu_rz]); _sf_true = _sf_true + (np.cross(_al, _r) + np.cross(body.w, np.cross(body.w, _r))) / g
++            imu_w_prev = body.w.copy()
++            specific_force = sen.accelerometer(_sf_true)
+         if ekf_on:   # REPORT_30: the controller reads what the flown estimator task published at the end of the previous step (estimator_kalman.c:285-296)
+             if float(np.max(commanded)) > 0.03: flying_last = i   # supervisor isFlyingCheck: a motor above idle, held 2 s (supervisor.c:191-212)
+             s_e = est.step(gyro_deg, specific_force, body.x, body.q, flying=(i - flying_last) < 2000)
