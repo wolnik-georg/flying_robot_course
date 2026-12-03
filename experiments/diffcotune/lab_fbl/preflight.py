@@ -173,10 +173,10 @@ def fbl_checks(a, res):
             res(f.get('en') == 1 and f.get('inner') == 1 and abs(float(f.get('cd', 0)) - 0.55) < 1e-9, '8c yaml of branch study_FBL_stock', 'cf5 ctrlFbl en %s, inner %s, cd %s (read only); the yaml values nn_en %s / dw_en %s are replaced by the fragment of the variant' % (f.get('en'), f.get('inner'), f.get('cd'), f.get('nn_en'), f.get('dw_en')))
         else: res(False, '8c yaml of branch study_FBL_stock', 'git show failed: ' + r.stderr.strip()[:100], note=True)
     else: res(False, '8c yaml of branch study_FBL_stock', 'crazyswarm2 repo not found at %s' % repo, note=True)
-    root = Path.home() / 'Desktop' / 'flying_robot_course'; art = root / 'flying_drone_stack' / 'firmware_app' / 'build_artifacts'; img = art / 'study_tree_v2_fbl_stockinner_nn4_full_candidate.bin'; shaf = art / 'study_tree_v2_fbl_stockinner_nn4_full_candidate.sha256'
+    root = Path.home() / 'Desktop' / 'flying_robot_course'; art = root / 'flying_drone_stack' / 'firmware_app' / 'build_artifacts'; img = art / 'fbl_v2b_dshot_usd128_candidate.bin'; shaf = art / 'fbl_v2b_dshot_usd128_candidate.sha256'; IMG_SHA = 'a152c92219fc15f2d6bb12532714248eb27c293dcf07b4680b54c19eb4f86d06'          # image on both drones (planning agent 3 Dec): fbl_v2b + DShot + usd128
     if img.exists() and shaf.exists():
         h = hashlib.sha256(img.read_bytes()).hexdigest(); want = shaf.read_text().split()[0]
-        res(h == want, '8d candidate image (LAB_PLAN.md:10)', 'sha256 %s %s the .sha256 file; which image the drones run: not checkable offline (check_active_controller.py / fbl_bench_check.py in the lab)' % (h[:12], '=' if h == want else '!='))
+        res(h == want == IMG_SHA, '8d image on the drones (a152c922, fbl_v2b_dshot_usd128_candidate.bin)', 'sha256 %s %s the .sha256 file and %s the expected a152c922...; which image the drones run is confirmed in the lab by fbl_bench_check_v2.py (t_us_max)' % (h[:12], '=' if h == want else '!=', '=' if h == IMG_SHA else '!='))
     else: res(False, '8d candidate image', 'file not found in %s' % art, note=True)
     cfg = root / 'flying_drone_stack' / 'tools' / 'usd_fbl_config.txt'; sys.path.insert(0, str(root / 'flying_drone_stack' / 'tools'))
     try:

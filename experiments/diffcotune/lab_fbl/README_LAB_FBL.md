@@ -59,7 +59,7 @@ Without `simulator/` (a plain checkout of `origin/feature/auto-tuning`) `round.p
 | `fbl_model.py` | `10d63466584f7a09690d962b027a1bb4a30da26a95f463b952577e2e5839fa4e` |
 | `lab_pool.py` | `4a0b18f6ceefd3dcb887c9e6b65abc3e51eca0f09ab22e9861786b7bc5cfd95e` |
 | `loop_lib.py` | `99bc6617ef1323265f1d2d43f6a0503ec4f3d8a59ef82846cb46b45b0ac18e97` |
-| `preflight.py` | `e1840dc7c05378a25081386727034845abcd5d1ef36e47e8f32d88d4b55342f4` |
+| `preflight.py` | `2b084f7928459419c6aba39618548220423c0d9151e4f4a836cdd073451d7436` |
 | `preview.py` | `b0e2228defb1ddfa557adeae09a4fe9be624d60eed98cd30ba8b6f813b3bc638` |
 | `reference.py` | `26141f87f1b8711818b70245e72766e412da65ab6126bff0bbca965297b3c3db` |
 | `round.py` | `2076c439a88c950e36744de753ff079490577ab8094cde596b6501cbfd0cbbf8` |
