@@ -49,7 +49,7 @@ Without `simulator/` (a plain checkout of `origin/feature/auto-tuning`) `round.p
 |---|---|
 | `FBL_FLASH_CARD.md` | `f8d1468b3f3e4bd3d6dcebad0435a23994654f26bbd56fd09c3b0a620409de8e` |
 | `FBL_LAB_CARD.md` | `6bf27fc273e0bc5f1e3d2795f9310c640ee1bcd8e236d755d85d733d66404414` |
-| `FBL_TESTFLIGHT_CARD.md` | `cdc2789c76c86fb5693de82b38852a6f2b43f5b8690f6902056d6d7f71519d7b` |
+| `FBL_TESTFLIGHT_CARD.md` | `f1a01e0c5a999be9704a7af58dca371a6234f85cde35fa0b96f8249a27056d42` |
 | `FBLboth/round_0/gains.yaml` | `22f79a9d6dfa60c253f13be5ec3206388394fff2252d42b60b22cf4c77b61933` |
 | `FBLboth/round_0/state.json` | `f77cec9cd52de1ffb85bf2a22ce8d6ec4e37fc0d3109339bc8f7f09a0f12f475` |
 | `apply_gains_fbl.py` | `2b2c7e42812a2443f7d5459bfef098bfd2171b3318bd3b353274d3fd3b7bbd61` |

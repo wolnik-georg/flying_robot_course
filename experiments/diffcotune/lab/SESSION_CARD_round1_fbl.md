@@ -33,6 +33,7 @@ FBL bundle: the 19 files of `experiments/diffcotune/lab_fbl/` (commit `d696375e`
 | 5 | uSD config v3 stays (115 variables, image `a152c922...` on both drones; nothing to change). `python3 flying_drone_stack/tools/check_usd_deck.py <cf5 uri>` and `<cf_second uri>` (CS2 stopped; `canLog 1`; `usd.bcUSD` MISSING is the known harmless case) |
 | 6 | **FRESH batteries** (rest >= 4.1 V; swap if either drone < 4.0 V) and **swap after every 2 flights**; after every swap on cf5 the readback again (`python3 experiments/diffcotune/lab/apply_gains.py readback --uri <cf5 uri> --fragment $GAINS_ROOT/<C>/round_<n>/gains.yaml --strategy <C>`, CS2 stopped) |
 | 7 | Pad check: `python3 experiments/diffcotune/lab/fly_file.py --cell CIRCLE --check --pad <x> <y> --yaml $YAML`, same for `FIG8`; mocap calibrated; hand on the abort |
+| 8 | **Output folder of this session: `experiments/logs/usd_merged/rounds_kd/<C>/round_N` (new root, N = 1 for the round-1 flights, round_0 for the defaults baseline). NEVER `experiments/logs/usd_merged/rounds/` or `rounds_v2` / `rounds_v21`: they hold old v1/v2 flights (11-21/24) and must not be written to or mixed with.** `lab_run.sh` writes nothing there; the folder is chosen only by the `-o/--out` argument of `flying_drone_stack/tools/merge_usd_logs.py` and by the `<logs folder>` argument of the desk step (`audit_round_adopted.sh <C> <round> <logs folder> <state dir>`). Raw copies of the cards go to `experiments/logs/usd_raw/<date>/` with a new tag (e.g. `kd1S1r1`), not the old tags |
 
 ## 2. Block 1: S0-S3 round 1. ORDER S1, S3, S0, S2
 Per controller `<C>` (repeat the whole table for each, in this order):
@@ -70,3 +71,4 @@ Known notes (dry test): `apply_gains_fbl.py merge` writes `en/inner/dw_en/nn_en`
 
 ## 5. After the session
 Per flight: number, controller, scenario, time, ok/stop (section 4). Check the uSD file sizes on both cards (a 0-byte file = not closed). The user brings the cards to the desk PC; copy byte-verified with `copy_usd_log.py` to `experiments/logs/usd_raw/<date>/` (uSD only, never radio CSVs). Commit only the session note, explicit paths, no trailer. The lab lock is removed only by the user.
+Output folder, again: merge the files of each controller and round only into `experiments/logs/usd_merged/rounds_kd/<C>/round_N` (`merge_usd_logs.py ... -o experiments/logs/usd_merged/rounds_kd/<C>/round_N/<scenario>.csv`), check first that the target folder does not exist yet (`ls experiments/logs/usd_merged/rounds_kd/<C>`); the old `usd_merged/rounds/<C>/round_1` etc. stay untouched.
