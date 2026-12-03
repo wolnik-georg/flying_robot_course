@@ -1,0 +1,67 @@
+# lab_fbl: self-contained FBL lab bundle (prepared 2 Dec 2026 by the lab agent; nothing flown, flashed or pushed)
+
+Purpose: everything Block 2 of `FBL_TESTFLIGHT_CARD.md` (copy of `FBL_TESTFLIGHT_CARD_DRAFT.md`, FBL commit `9ab4c355`) needs, in ONE folder, so it can sit next to the S0-S3 scripts of `feature/auto-tuning` without replacing or changing any file outside `lab_fbl/`.
+Source: committed files (`git show HEAD:...`) of branch `feature/diffcotune-fbl` at `9ab4c355`. Destination in a checkout of `feature/auto-tuning`: `experiments/diffcotune/lab_fbl/` (same depth as `experiments/diffcotune/dryrun/`, so `HERE.parent` is still `experiments/diffcotune`).
+
+## 1. Files and the edits made to the copies (all other lines byte-identical to the source)
+| bundle file | source on `feature/diffcotune-fbl` | edit |
+|---|---|---|
+| `round.py` | `experiments/diffcotune/lab/round.py` | +1 line: `sys.path.insert(0, HERE)` and `sys.path.append(../lab)` so this folder's modules win and the unchanged shared `lab/` files are found last |
+| `session.py` | `.../lab/session.py` | printed commands: `apply_gains_fbl.py` path -> `lab_fbl/`; default root -> `experiments/diffcotune/lab_fbl`; the prime line now prints `session_helpers/fbl_prime_v2b.py prime --uri <uri> --fragment <fragment>` (the source printed `fbl_prime_controller.py`, which fails on this image at `ctrlFbl.z_on`) |
+| `preflight.py` | `.../lab/preflight.py` | path order as `round.py`; `fly_file.py` and the lab-script path scan are read from `experiments/diffcotune/lab/` when not in this folder |
+| `lab_pool.py`, `preview.py`, `loop_lib.py` | `.../lab/lab_pool.py`, `.../lab/preview.py`, `.../dryrun/loop_lib.py` | `sys.path` order only (this folder first, so the FBL `reference` / `costs` / `usd_ingest` win over the shared ones) |
+| `reference.py` | `.../reference.py` | `SIMULATOR` = `parents[3]/'simulator'` (one directory deeper), `CACHE` = `parents[1]/'cache'` |
+| `costs.py`, `usd_ingest.py`, `fbl_model.py`, `apply_gains_fbl.py`, `apply_gains_fbl_shim.py`, `FBL_FLASH_CARD.md`, `FBL_LAB_CARD.md` | `.../costs.py`, `.../usd_ingest.py`, `.../fbl_model.py`, `.../fbl/apply_gains_fbl.py`, `.../lab/apply_gains_fbl_shim.py`, `.../lab/FBL_FLASH_CARD.md`, `.../lab/FBL_LAB_CARD.md` | none (byte-identical) |
+| `session_helpers/fbl_prime_v2b.py` | `.../lab/session_helpers/fbl_prime_v2b.py` | one `sys.path` line (the unchanged shared `lab/apply_gains.py`) |
+| `FBL_TESTFLIGHT_CARD.md` | `.../lab/FBL_TESTFLIGHT_CARD_DRAFT.md` | paths changed to `lab_fbl/` (round.py, preflight.py, session.py, apply_gains_fbl.py, fbl_prime_v2b.py, FBLboth); 3-line header with the dry-test findings; the card's other content unchanged. `FBL_FLASH_CARD.md` and `FBL_LAB_CARD.md` are copied unchanged and still name the old paths inside |
+| `FBLboth/round_0/gains.yaml`, `state.json` | written by `round.py --init --controller FBL --variant both` (the bundle's `round.py`, in the scratch checkout, with the same output as the FBL tree's `round.py`: `cmp` identical for both files) | none |
+
+## 2. Shared files the bundle imports without changing them (byte-identical on `origin/feature/auto-tuning` `ebcf16fa` and on `feature/diffcotune-fbl` `9ab4c355`; sha256 checked 2 Dec)
+| file | sha256 |
+|---|---|
+| `experiments/diffcotune/lab/apply_gains.py` | `691fb6741e98f26f422aa9de61a6afd8e022b016aedc0d083bc6ff41b8281715` |
+| `experiments/diffcotune/lab/fly_file.py` | `4d86143aa90f1f88c0255369030570f3ecdd96b5bc3e30e2e5fae8937fdac74d` |
+| `experiments/diffcotune/lab/flights_template.py` | `1d1a3f674c661e6f76581e0f4db21009d4ecd3cbb3edf6611091edf0a4d1c370` |
+| `experiments/diffcotune/ingest.py` | `3ad8ef93520995701f72023f66a334b27def9bc6d17d9f735495c7e0a7c8e5b8` |
+| `experiments/diffcotune/s0_model.py` | `b5c25e56ae8513b61be9d13a84704c2af9058ab7fd01135216ae2f2051340ce0` |
+| `experiments/diffcotune/s0_torch.py` | `9d7c5d08eb000a6018ecb0ac33acf9fa1e74d5e86d092241550542e373689cab` |
+| `experiments/diffcotune/ns2_torch.py` | `2631d399608af92bb4ab8c60290c261c6028cde2c9ad3da234c5d727efc629fb` |
+| `flying_drone_stack/tools/lab_check_strategy.py` | `239ef414508e` (prefix; identical on both branches) |
+| `flying_drone_stack/tools/fbl_prime_controller.py` | `408f9611882d` (prefix; identical; NOT used on this image) |
+Not used from the S0-S3 side and not bundled (only `feature/auto-tuning`): `flying_drone_stack/tools/fbl_bench_check_v2.py`, `usd_fbl_v2_config.txt`, `check_usd_deck.py`, `check_active_controller.py`, `fbl_v2b_candidate.bin` (git-ignored, sha256 `87bd963e8299ff6a4bda7dd190355651df7da4e905d90c505bd4cd663b299be4`).
+
+## 3. What the bundle does NOT contain (needed only by the desk tools, not by the lab-day steps)
+`simulator/` (frsim, `_cffirmware`; it is not in `origin/feature/auto-tuning`), `experiments/diffcotune/fbl/fsens_fbl.py`, `ekf_torch.py`, `fbl_model_r33.py`, `lab_pool_r33_fbl.py`, the `dryrun/fbl/` tools, `kd_replay.py`, `fbl_round_adopted.sh`. `round.py` (a round of the desk step) and `preflight.py` therefore run only on a PC that has `simulator/`, a built `crazyflie-firmware` (`_cffirmware`), torch and the other FBL modules (the laptop). The lab-day steps (prime, `apply_gains_fbl.py`, `session.py` printouts, the shipped `FBLboth/round_0/gains.yaml`) need none of them.
+
+## 4. Dry test (scratch checkout of `origin/feature/auto-tuning` `ebcf16fa`, bundle copied in, `simulator/` symlinked from the FBL tree as the test environment only)
+| step | command | result |
+|---|---|---|
+| round_0 | `~/.pyenv/versions/flying_robots/bin/python experiments/diffcotune/lab_fbl/round.py --init --controller FBL --variant both --state-dir experiments/diffcotune/lab_fbl/FBLboth` | initialised; `gains.yaml` and `state.json` byte-identical to the FBL tree's (preset 1: kp_xy 14.0, kv_xy 9.5, ki_xy 12.0, kp_z 11.25, kv_z 5.4, ki_z 12.0; en 1, inner 1, cd 0.55, dw_en 1, nn_en 1) |
+| switch print | `python3 experiments/diffcotune/lab_fbl/session.py switch --to FBL --variant both --solo --yaml <copy of study_FBL_stock crazyflies.yaml> --uri radio://0/80/2M/E7E7E7BB02 --fragment experiments/diffcotune/lab_fbl/FBLboth/round_0/gains.yaml` | prints the 6 steps with `lab_fbl/` paths and the v2b prime line (nothing executed). Its last step says "cf_second disabled (solo)" but there is no tool for it: `set_tree_strategy.py` accepts S0-S3 only |
+| merge | `python3 experiments/diffcotune/lab_fbl/apply_gains_fbl.py merge --fragment .../round_0/gains.yaml --yaml <copy of study_FBL_stock yaml> --out <file>` | PASS: only the cf5 `ctrlFbl` block changed (6 gains and `dw_en` inserted); `en`, `inner`, `dw_en`, `nn_en` are written as `1.0` (floats) where the branch has `1` |
+| prime selftest | `python3 experiments/diffcotune/lab_fbl/session_helpers/fbl_prime_v2b.py selftest` | all names used exist in the `ctrlFbl` group of `~/Desktop/fbl_v2b_firmware` (20 parameters); `z_on` not in the group, `preset` is |
+| hardware commands | `fbl_prime_v2b.py prime --help`, `apply_gains_fbl.py readback --help` | usage printed; not run against a drone |
+| preflight | `/usr/bin/python3 experiments/diffcotune/lab_fbl/preflight.py --controller FBL --variant both --yaml <copy of study_FBL_stock yaml>` | PREFLIGHT PASSED (14 s); the same in the original FBL tree with the original `preflight.py`. With `~/.pyenv/.../flying_robots/bin/python` both fail at 1a (`_cffirmware`): use `/usr/bin/python3`. Check 8d still compares the 25 Oct image `e3593a6f` and 8e the old 96-variable config: neither checks `fbl_v2b_candidate.bin` or `usd_fbl_v2_config.txt` |
+Without `simulator/` (a plain checkout of `origin/feature/auto-tuning`) `round.py` and `preflight.py` stop at `import frsim`.
+
+## 5. Manifest (sha256 of the bundle files; this README is not listed)
+| file in `experiments/diffcotune/lab_fbl/` | sha256 |
+|---|---|
+| `FBL_FLASH_CARD.md` | `f8d1468b3f3e4bd3d6dcebad0435a23994654f26bbd56fd09c3b0a620409de8e` |
+| `FBL_LAB_CARD.md` | `6bf27fc273e0bc5f1e3d2795f9310c640ee1bcd8e236d755d85d733d66404414` |
+| `FBL_TESTFLIGHT_CARD.md` | `cdc2789c76c86fb5693de82b38852a6f2b43f5b8690f6902056d6d7f71519d7b` |
+| `FBLboth/round_0/gains.yaml` | `22f79a9d6dfa60c253f13be5ec3206388394fff2252d42b60b22cf4c77b61933` |
+| `FBLboth/round_0/state.json` | `f77cec9cd52de1ffb85bf2a22ce8d6ec4e37fc0d3109339bc8f7f09a0f12f475` |
+| `apply_gains_fbl.py` | `2b2c7e42812a2443f7d5459bfef098bfd2171b3318bd3b353274d3fd3b7bbd61` |
+| `apply_gains_fbl_shim.py` | `3e068017dc7cb3e584db4beb9110d67efdc773580388c49300cbbdfd926464f3` |
+| `costs.py` | `2811f19c415f6512fc9fee9861c856446adaa768282169de10325d2767a5ad0b` |
+| `fbl_model.py` | `7aa031cac3562180ac358112ea86347f475f2cc997ce9ef369bf74d67e965a7d` |
+| `lab_pool.py` | `4a0b18f6ceefd3dcb887c9e6b65abc3e51eca0f09ab22e9861786b7bc5cfd95e` |
+| `loop_lib.py` | `236736a73b6fe48b5e9b1158c91ee967a8614c3d87462e034aa6812bae66e924` |
+| `preflight.py` | `d4ae1499f231aed02084afb3f0e1efcee95223a2cb35c844618a56e6d635ee2c` |
+| `preview.py` | `4897653064b466a0810c4244e75da09df19fe64e6b6b955a0d0ad4f50e2bbd30` |
+| `reference.py` | `26141f87f1b8711818b70245e72766e412da65ab6126bff0bbca965297b3c3db` |
+| `round.py` | `42a8262faf5673dc6099e7e3a9fff85844f4ee31a4ca53bd7358eac7aa5853d5` |
+| `session.py` | `f0a5b427a4215109f119c550663124ec7006789eb1f4d3b0edec9161028a313b` |
+| `session_helpers/fbl_prime_v2b.py` | `7b99fb8408f4c5a19f054be3647d6628b1d925bcbdabd4ad61b4741237b483cc` |
+| `usd_ingest.py` | `529ed4671c8696307e6bf21e3e901f5bcc2c1b87910fa9bee27ddb7f11becdb6` |
