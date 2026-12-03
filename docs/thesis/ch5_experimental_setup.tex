@@ -32,8 +32,9 @@
 % CHANGED (round 2).
 % CHANGED (round 4): Strategy 4 a separate controller; gain tuning added to the list.
 Chapter~\ref{ch:control} described the strategies: one controller with three switches for
-Strategies~0--3, and Strategy~4 as a separate controller in three variants. This chapter
-describes the platform, scenarios, measurement chain, gain tuning and protocol. The study has two phases: a
+Strategies~0--3, and Strategies~4--6 as a separate controller with three residual models. This chapter
+describes the platform, scenarios, measurement chain and protocol; the gains are tuned as described in
+Chapter~\ref{ch:tuning}. The study has two phases: a
 two-vehicle campaign first, then the three-vehicle scenarios with the same controllers
 (Section~\ref{sec:setup-campaign}).
 % CHANGED (round 3, D-13 = (b)): the two phases.
@@ -52,7 +53,11 @@ them it does not eliminate.
 %   lib.rs:261 (ARM_M = sqrt(2)/2 * 0.050). Diagonally opposite motors are therefore 0.10 m apart.
 %   Mass: 41 g is the configured mass of the study vehicles (crazyflies.yaml, mass 0.041); the
 %   firmware default is 39.3 g for a different deck set (platform_defaults_cf21bl.h:47-52).
-The vehicles are Crazyflie~2.1 brushless quadrotors, nominally \SI{41}{\gram}, with
+The vehicles are Crazyflie~2.1 brushless quadrotors. The vehicles weigh \SI{41.0}{\gram}; the controller
+uses \SI{42.7}{\gram} (Table~\ref{tab:ctrl-params}). They have
+% CHANGED (2026-12-03): mass (user decision). Measured 41.0 g and the controller value 42.7 g:
+%   flying_drone_stack/firmware_app/app-config-bl:26-49.
+
 \SI{10}{\centi\metre} between diagonally opposite motors. All vehicles in a team are the same platform: the gain block
 is shared across robots, so a mixed team would fly at least one vehicle on the wrong mass, thrust
 constant and inertia, which would appear in the logs as a residual and be indistinguishable from
@@ -86,17 +91,22 @@ Section~\ref{sec:setup-logging}.
 % CHANGED (round 2): rates of the final controller.
 State estimation uses the on-board extended Kalman filter of the flight software, which is based
 on the filter of Mueller et al.~\cite{mueller2015uwb} and keeps the attitude as a reference attitude
-plus a three-component attitude error; it is fed with external pose from a motion-capture (mocap)
-system at \SI{100}{\hertz}:
+plus a three-component attitude error; it is fed with external pose from an OptiTrack motion-capture
+(mocap) system at \SI{100}{\hertz}:
+the poses are broadcast to the vehicles over the
+% CHANGED (2026-12-03): OptiTrack named here (was only in the results chapter); sentence start restored from the comment below (R-001).
 % NEW (round 8): crazyflie-firmware src/modules/src/kalman_core/kalman_core.c header ("based on the papers"
 %   Mueller et al. 2015 and Mueller et al. 2016); Mueller et al. 2015 Sec. on the estimator (reference attitude
-%   plus attitude error delta), read in the reprint, Mueller PhD thesis ETH 2016, Paper P6. the poses are broadcast to the vehicles over the
+%   plus attitude error delta), read in the reprint, Mueller PhD thesis ETH 2016, Paper P6.
 radio and fused with the inertial measurements onboard. This is the architecture of
 Crazyswarm~\cite{preiss2017crazyswarm}; the flight framework used here, Crazyswarm2, builds on it
 with ROS~2~\cite{cobobriesewitz2026lindi}.
+\todo{CONFIRM: number of cameras}
 % NEW (round 7): Preiss et al. Sec. II/IV (poses broadcast with three radios, most computation onboard,
 %   trajectories sent as polynomials), Sec. VI (onboard EKF of mocap and IMU, 500 Hz); Cobo-Briesewitz et al.
-%   Sec. 5.1 ("Crazyswarm2 which is based on Crazyswarm ... but uses ROS 2"). The controller executes onboard at
+%   Sec. 5.1 ("Crazyswarm2 which is based on Crazyswarm ... but uses ROS 2").
+% CHANGED (2026-12-03): sentence start restored from the comment above (R-001).
+The controller executes onboard at
 \SI{500}{\hertz} within the \SI{1}{\kilo\hertz} main loop of the flight software; the dataset is
 recorded at \SI{500}{\hertz}, and the learned model is evaluated at \SI{100}{\hertz}
 (Chapter~\ref{ch:control}).
@@ -272,7 +282,9 @@ whose subject is what happens as vehicles are added.
 %   packet rate rather than the project's own observation.
 
 % CHANGED (P5-02): 96 variables.
-The micro SD deck records \num{96} variables at \SI{500}{\hertz} on each vehicle independently of
+% CHANGED (2026-12-03): 115 variables (logging config v3 = 96 + 19, experiments/diffcotune/lab/chirp_session/PACKAGE_MANIFEST.md:8;
+%   lab/SESSION_CARD_round1_fbl.md:33, image a152c922 on both vehicles). Was 96.
+The micro SD deck records \num{115} variables at \SI{500}{\hertz} on each vehicle independently of
 radio and of team size. Radio logging is retained for live monitoring and for single-vehicle
 tuning, where the bandwidth exists.
 % CHANGED: code, tools/usd_study_config.txt (header: on:fixedFrequency, 500; 96 variable lines).
@@ -328,152 +340,6 @@ vehicle enters the alignment as well; the radio cross-check does not depend on i
 alignment is a few milliseconds, set by the broadcast jitter and the logging period; the measured value is reported for every two-vehicle session.
 
 % -------------------------------------------------------------------------------------
-% NEW (round 5, 2026-11-30): gain tuning by DiffCoTune, replacing the round-4 section (simulation-only
-%   tuning with a comparison of gradient and black-box methods), which the project no longer follows.
-%   Method only: no tuned gain, no tuning result, no number from the tuning rounds (author decision
-%   2026-11-30). Sources (comments only): decision of 11 Nov 2026 (memory
-%   project_tuning_redirect_diffcotune_2026-11-11); protocol v2.1, docs/diffcotune_decisions_2026-11-23.md;
-%   experiments/diffcotune/lab/README.md (round.py, preview.py, Stage 7 tuning set, Stage 8b preview);
-%   experiments/diffcotune/lab/v21/REPORT_round1.md (15 gains, cost = pos + att); freeze decision
-%   2026-11-30 (memory project_freeze_decision_2026-11-30; branch desk/s1-simulator-gap REPORT_75/76).
-%   Papers: Ch2 sec:rw-tuning (Krishna et al. Alg. 1-3; Cheng et al. Sec. VI-A loss and trust region;
-%   von Prittwitz et al. 10 % clip; Stenger et al. Sec. 8 no leakage).
-\section{Gain tuning}
-\label{sec:setup-tuning}
-
-A difference between two controllers could reflect how carefully each was tuned rather than how it
-obtains its information about the interaction, which is the objection discussed in
-Section~\ref{sec:rw-tuning}. The gains are therefore not tuned by hand. Every compared controller ---
-each of Strategies~0--3 and each variant of Strategy~4 --- receives its own gain set from one
-automatic procedure, applied with the same rules and the same budget to each. In particular,
-Strategies~2 and~3 are tuned in their own right rather than given the gains of Strategies~0 and~1.
-
-\paragraph{The method.} The procedure is the co-tuning method of Krishna et
-al.~\cite{krishna2025diffcotune}. It alternates two steps around each set of real flights: the
-parameters of a simulator are fitted so that the simulated closed loop reproduces the flights, and
-the gains are then tuned in the refitted simulator. One round consists of four steps.
-\begin{enumerate}
-  \item \textbf{Fly.} The current gains are flown on the tuning flights described below, and the
-        flights are recorded onboard (Section~\ref{sec:setup-logging}).
-  \item \textbf{Fit.} The simulator parameters are fitted so that the simulated flights, with the
-        same gains and the same references, reproduce the recorded position, velocity, attitude
-        and angular rate, that is, every rigid-body state.
-  \item \textbf{Tune.} The gains are changed by gradient descent on the tracking cost through the
-        fitted simulator. The gradient is obtained from a differentiable copy of the controller and
-        of the vehicle model, checked against the flight software's own controller code before use.
-  \item \textbf{Check.} The new gain set is first flown in the fitted simulator on the tuning
-        flights, with the abort rules applied to every simulated flight (a crash, a tilt above
-        \SI{25}{\degree} for \SI{0.5}{\second}, or a descent below \SI{0.25}{\metre}). It passes
-        when it shows no abort event that the best set flown so far does not show in the same flight
-        as well. A set that fails is not flown without a decision of the operator, and the default is
-        to fly the best set again. A set that passes is flown on the vehicle, where it becomes the
-        first step of the next round.
-% CHANGED (round 7): check rule from experiments/diffcotune/lab/preview.py (Stage 8b, docstring and constants).
-\end{enumerate}
-The first round starts from the default gains of Table~\ref{tab:ctrl-params}. Over the rounds, the
-gain set with the lowest cost on the real flights is kept. Figure~\ref{fig:setup-tuning} summarises
-one round.
-% NEW (round 6): Figure fig:setup-tuning.
-\input{fig_tuning}
-
-\paragraph{The two objectives.} Let $\theta$ be the gains, $\beta$ the fitted simulator parameters,
-and $k = 1, \dots, K$ the tuning flights of a round, each sampled at instants $t \in T_k$. The fit
-step minimises the mismatch between the recorded states $x^{\mathrm{real}}$ and the states
-$x^{\mathrm{sim}}(\theta_l, \beta)$ that the simulator produces when it flies the same gains
-$\theta_l$ on the same references,
-%
-\begin{equation}
-  J_{\mathrm{fit}}(\beta) = \frac{1}{K} \sum_{k=1}^{K} \frac{1}{\lvert T_k\rvert} \sum_{t \in T_k}
-    \big\lVert x^{\mathrm{sim}}_{k,t}(\theta_l, \beta) - x^{\mathrm{real}}_{k,t} \big\rVert^2 ,
-  \label{eq:setup-jfit}
-\end{equation}
-%
-where $x$ stacks position, velocity, attitude and angular rate, summed without weights. The tune
-step minimises the tracking cost of the simulated flights in the fitted simulator,
-%
-\begin{equation}
-  J_{\mathrm{track}}(\theta) = \frac{1}{K} \sum_{k=1}^{K} \frac{1}{\lvert T_k\rvert} \sum_{t \in T_k}
-    \Big( \big\lVert p_{k,t}(\theta, \beta_{l+1}) - p_{\mathrm{cmd},k,t} \big\rVert^2
-    + \Psi\big(R_{k,t}, R_{\mathrm{des},k,t}\big) \Big) ,
-  \label{eq:setup-jtrack}
-\end{equation}
-%
-with the attitude error function $\Psi$ of Section~\ref{sec:rw-baseline}. This is the loss that
-Cheng et al.\ used for tuning on hardware~\cite{cheng2024difftune}; the attitude term makes the cost
-sensitive to oscillations of the attitude loop, which a position error alone can hide. One round is
-therefore the alternating update of Krishna et al.~\cite{krishna2025diffcotune},
-%
-\begin{equation}
-  \beta_{l+1} = \arg\min_{\beta} J_{\mathrm{fit}}(\beta), \qquad
-  \theta_{l+1} = \arg\min_{\theta \in [0.9\,\theta_l,\; 1.1\,\theta_l]} J_{\mathrm{track}}(\theta),
-  \label{eq:setup-round}
-\end{equation}
-%
-where the box is taken element by element. Both minimisations are carried out approximately, by a
-fixed number of steps of a gradient method (Adam), with the gradient obtained by automatic
-differentiation through the differentiable copy of the controller and the vehicle model; the best
-iterate of each step is kept. The simulator parameters are optimised as logarithms of factors
-relative to the calibrated values, so that they stay positive. The cost of a round on the real
-vehicle is $J_{\mathrm{track}}$ evaluated on the recorded flights instead of the simulated ones, and
-it decides which gain set is kept.
-% NEW (round 7): formalisation. Sources: docs/diffcotune_decisions_2026-11-23.md (decisions 1-4),
-%   experiments/diffcotune/lab/v21/REPORT_round1.md (J_sysId parts p, v, q, w unweighted; cost = pos + att with
-%   att = 2(1 - <q, q*>^2) = 1 - cos(angle) = Psi), branch desk/s1-simulator-gap REPORT_74 (fit: Adam, lr 0.01,
-%   51 evaluations, best iterate), lab/preview.py (beta as log factors). The step count of the tune step and
-%   the noise setting are under CONFIRM-AFTER-DECISION (j).
-
-\paragraph{The fitted simulator parameters.} A thrust factor, the time constant of the motors, and
-the strength of the downwash and of the wake of the upper vehicle are fitted for every controller;
-for the strategies that use the measured rotor speeds, Strategies~1 and~3, the delay of the
-rotor-speed signal is fitted as well. Mass, inertia, the force limit and the command delay are held
-fixed. This choice of parameters is specific to this thesis: Krishna et al.\ demonstrate the method
-on a cart-pole and on legged robots, not on an aerial vehicle, and Cheng et al.\ fit no
-simulator~\cite{krishna2025diffcotune,cheng2024difftune}. Each controller has its own fitted
-simulator.
-
-\paragraph{The step limit.} The box in~\eqref{eq:setup-round} lets each gain change by at most ten
-per cent in a round. This is the trust region that Cheng et al.\
-used on hardware, where it keeps the gains positive and the change between two flights small; von
-Prittwitz et al.\ clip their gradients to the same ten per cent of the current
-value~\cite{cheng2024difftune,vonprittwitz2024diffquad}. Because the simulator is imperfect, the
-limit bounds how far one round can move the gains on the strength of the simulator alone.
-
-\paragraph{Tuning flights and tuned gains.} One gain set is tuned per controller, jointly over all
-tuning flights rather than per scenario: the vertical stack in hover (A1), the vertical swap (A8),
-the offset stack (A4), and two single-vehicle trajectories, a circle and a figure of eight. A second
-setting of the offset stack is held out as a test flight and is not used for tuning or for keeping
-the best set, following the advice of Stenger et al.\ that no procedural choice should draw on the
-test instances~\cite{stenger2026bo}. For the common controller fifteen gains are tuned: the position
-and velocity gains on each axis, the vertical integral gain, the attitude and rate gains on each
-axis, and the attitude integral gain on the roll and pitch axes. The variants of Strategy~4 tune the
-gains of their own law in the same way. A tuning flight is aborted when the vehicle tilts by more
-than \SI{25}{\degree} for \SI{0.5}{\second}.
-% CONFIRM-AFTER-DECISION (j): FBL gain list, number of rounds and the stop rule of the restarted tuning
-%   (after the simulator freeze); state them here once fixed. Sensor noise in the tuning step (method
-%   version A + B of 13 Nov 2026) to be confirmed for v2.1 before it is stated.
-
-\paragraph{The simulator.} The simulator runs the flight software's own controller code in closed
-loop with a model of the vehicle: rigid-body dynamics, motor lag, the delays of the command and of
-the state estimate, sensor noise, and the downwash of the upper vehicle. Appendix~\ref{app:simulator} describes it. Its base is frozen before
-the tuning of the compared controllers starts and is the same for every controller; only the fitted
-parameters above change from round to round.
-
-\paragraph{A known limitation.} The simulator reproduces ordinary flight of the vehicles closely,
-but it is too forgiving at the edge at which the INDI settings begin to oscillate: a gain set that
-oscillates in flight can be calm in the simulator, and the fitted parameters do not remove this.
-The procedure does not rely on the simulator at that edge. The step limit bounds each change, every
-gain set is flown before the next round builds on it, the abort rule ends a flight that diverges,
-and the kept gain set is the best one on real flights, not in simulation.
-% CHANGED (round 5): stated as a known limitation by author decision of 2026-11-30 (memory
-%   project_freeze_decision_2026-11-30); evidence on branch desk/s1-simulator-gap (REPORT_76: ladder of
-%   2026-11-30, no simulator variant flags the real oscillation edge). No number is stated here.
-
-\paragraph{From tuned to frozen.} After the last round, the kept gain set of every controller is
-flown in the validation flights of the hardware gate (Section~\ref{sec:setup-gate}) and frozen
-before the comparison. No tuned gain is reported in this chapter.
-% CONFIRM-AFTER-LAB (g): validation flights of the tuned gains are planned, not flown.
-
-% -------------------------------------------------------------------------------------
 \section{Protocol}
 \label{sec:setup-protocol}
 
@@ -493,7 +359,7 @@ is the check that nothing is broken, so that what is measured afterwards means s
   \item \textbf{Freeze.} The gains of every controller and the learned models' weights are frozen
         for the remainder of the campaign; any change before that happens here and only here. The
         gains frozen here are the ones selected by the tuning procedure of
-        Section~\ref{sec:setup-tuning} and confirmed in the validation flights of stage~1.
+        Chapter~\ref{ch:tuning} and confirmed in the validation flights of stage~1.
 % CHANGED (round 2): one shared gain set instead of per-strategy tuning (author decision 6).
   \item \textbf{Two vehicles at large separation.} Confirm that the rotor speeds and
         $a_{\mathrm{res}}$ are non-zero on both vehicles; confirm the measured time alignment; and,
@@ -547,19 +413,28 @@ recoverable without re-flying.
 The study has two phases. The \emph{first phase} is the two-vehicle campaign described in the rest
 of this section. The \emph{second phase} flies the three-vehicle scenarios of
 Table~\ref{tab:setup-scenarios}, including the null scenarios C1--C3, and evaluates the transfer of
-the learned model from two to three vehicles (RQ3), with the same controllers, after the first
+the learned model from two to three vehicles (RQ3), with the same controllers and the same frozen
+gains, after the first
 phase; its cells and counts are fixed when the first phase is complete.
+The strategies flown in the second phase are fixed in the protocol.
+\todo{DECISION-SUPERVISOR: which of the seven strategies fly the second phase.}
+% CHANGED (2026-12-03): one place for the phase-2 controllers; other chapters refer here.
 
 % CHANGED (round 4): five strategies, 60 cells, 300 clean flights (was four, 48, 240).
 % CONFIRM-AFTER-DECISION (h): Strategy 4 in tier 1 is a protocol decision of the supervisor; the
 %   protocol document and the shakedown card still give 48 cells / 240 clean flights.
 % CHANGED (round 5, 2026-11-30): tier-1 table and counts removed until protocol v1.0 (author
 %   decision); CONFIRM-AFTER-DECISION (h) now covers the whole first-tier design.
-In both phases every compared controller flies the same scenario settings. A \emph{cell} is one
+Within a phase, every strategy flown in it flies the same scenario settings. The scenarios and
+settings of the two-vehicle comparison are fixed in the protocol before the first comparison flight.
+\todo{DECISION-SUPERVISOR: the two-quadrotor comparison scenarios and their settings.}
+% CHANGED (2026-12-03): one place for the comparison scenarios; other chapters refer here. The tuning flights
+%   (A1, A8, A4, CIRCLE, FIG8) are stated in Chapter ch:tuning.
+A \emph{cell} is one
 scenario setting under one controller, and its unit of analysis is one flight. Each cell is flown
 until a fixed number of clean flights is obtained, with a fixed maximum number of attempts; a cell
 that does not reach its count is reported as not reached.
-\todo{Protocol v1.0: the settings of the first tier, the number of clean flights and the maximum
+\todo{Protocol v1.0: the number of clean flights and the maximum
 number of attempts per cell.}
 Further two-vehicle tiers are flown only if time remains before the second phase.
 Because the strategies are selected at run time (Section~\ref{sec:ctrl-runtime}), they are flown in
@@ -570,10 +445,10 @@ and calibration.
 % REMOVED (round 5): Table tab:setup-tier1 (12 settings), until protocol v1.0.
 
 % CHANGED (round 4): Strategy 4 included; gains from one tuning procedure.
-Strategies~0--4 are compared under identical trajectories, formations, hardware and separations.
+Strategies~0--6 are compared under identical trajectories, formations, hardware and separations.
 Strategies~0--3 share one control law, its filters and its physical parameters, and the gains of
-every controller come from one tuning procedure (Sections~\ref{sec:ctrl-fairness}
-and~\ref{sec:setup-tuning}).
+every controller come from one tuning procedure (Section~\ref{sec:ctrl-fairness}
+and Chapter~\ref{ch:tuning}).
 % CHANGED (round 3, D-13 = (b)): three-vehicle scenarios in phase 2 (paragraph above).
 
 % CHANGED (round 2): every flight with switch C off records the prediction.
@@ -581,7 +456,7 @@ For the learned model two kinds of flight are distinguished. On \emph{prediction
 those of Strategies~0 and~1, the prediction is recorded but not used, so predicted and measured
 residuals can be compared without the prediction having moved the vehicle. On
 \emph{prediction-on} flights, those of Strategies~2 and~3, the prediction drives the controller.
-Strategies~4b and~4c use their own prediction on every flight.
+Strategies~5 and~6 use their own prediction on every flight.
 % CHANGED (round 4): Strategy 4.
 
 \subsection{Metrics}
@@ -694,11 +569,14 @@ difference counts as detected only if the corrected test rejects at the five per
 median difference exceeds the provisional floor, the interquartile range of the repeat-to-repeat
 variation of Strategy~0 in the same cell; it is read again against the floor of the null scenarios
 after the second phase. One consequence for the number of flights: with $n$ pairs, the exact
-two-sided signed-rank test cannot reach a $p$-value below $2/2^{n}$, which is $0.0625$ for five pairs
-and $0.031$ for six, so a cell needs at least six paired flights, or cells must be pooled across
-settings, for a difference to be detectable at all at that level.
-\todo{Protocol v1.0: confirm or replace this plan (supervisor), in particular the number of paired
-flights per cell and the pooling rule.}
+two-sided signed-rank test cannot reach a $p$-value below $2/2^{n}$, and with $k$ comparisons against
+Strategy~0 Holm's procedure requires the smallest $p$-value to be at most $0.05/k$. Three comparisons
+therefore need at least seven pairs per cell ($2/2^{7} = 0.016 \le 0.05/3$) and six comparisons at
+least eight ($2/2^{8} = 0.008 \le 0.05/6$); with fewer pairs no difference can be detected at that
+level, unless cells are pooled across settings.
+% CHANGED (2026-12-03): was "at least six paired flights", which ignored the Holm correction (review R-006).
+\todo{DECISION-SUPERVISOR: the number of paired flights per cell, the pairing rule (which flight of
+Strategy~0 is paired with which flight of a strategy flown in another block) and the pooling rule.}
 % NEW (round 7): proposal. Sources: Stenger et al. Sec. 8.4 (median/IQR, Wilcoxon signed-rank, Friedman,
 %   Holm); minimum exact two-sided p = 2/2^n checked with scipy.stats.wilcoxon (n = 5: 0.0625, n = 6: 0.03125).
 
@@ -708,7 +586,7 @@ the observation that would refute it. They are stated before the data and are no
   \item[RQ1] The compensating strategies reduce the mean separation error relative to Strategy~0 in the
     stacked scenarios. Refuted if no strategy differs from Strategy~0 by the rule above.
   \item[RQ2] The advantage of predictive over reactive compensation is larger in the transient
-    scenarios (A8, B3) than in the quasi-static ones (A1, A2). Refuted if their ordering does not
+    scenarios than in the quasi-static ones (Section~\ref{sec:setup-campaign}). Refuted if their ordering does not
     depend on the scenario class.
   \item[RQ3] The prediction error on three-vehicle scenarios exceeds that on the paired two-vehicle
     scenarios. Refuted if no transfer penalty is detected.
@@ -728,9 +606,11 @@ the observation that would refute it. They are stated before the data and are no
 
 % CHANGED (P5-16): the interaction model is named; tense and findings per H1.
 % CHANGED (round 2, author decision 4): no verification text.
-A software-in-the-loop simulator with the published Neural-Swarm2 interaction
-model~\cite{shi2022neuralswarm2} exists for the flight software. Its role in this thesis is
-deliberately limited.
+Two simulators exist. The flight framework has a software-in-the-loop simulator with the published
+Neural-Swarm2 interaction model~\cite{shi2022neuralswarm2}; no result and no gain of this thesis comes
+from it. The second is the tuning simulator of Appendix~\ref{app:simulator}, whose downwash is the
+learned model of Strategies~2 and~3. The role of both is limited.
+% CHANGED (2026-12-03): the two simulators kept apart (review R-012).
 % VERIFY (V7, partly closed): architecture identical to the flight network (neuralswarm.py L24-56:
 %   phi 6->25->40->40->20, rho 20->40->40->40->1, H = 20; gate L78 as residual_nn.rs). The weight
 %   files (backend/data/neuralswarm2/*.pth) were added to upstream Crazyswarm2 by W. Hoenig, a
@@ -747,11 +627,14 @@ network's output with another network is a substantially easier problem than lea
 %   code that single-vehicle testing could not have found." (project simulation findings)
 
 % CHANGED (round 4): the second use of simulation, tuning.
-Simulation is used for one other purpose: together with real flights, to tune the gains
-(Section~\ref{sec:setup-tuning}); its known limitation is stated there. A tuned gain set is a
+Simulation is used for one purpose: together with real flights, to tune the gains
+(Chapter~\ref{ch:tuning}); its known limitations are stated there. The gains of every strategy therefore
+come from the simulator, and Strategies~2 and~3 are tuned with their own network as the simulator's
+downwash (Section~\ref{sec:tune-sim}). A tuned gain set is a
 candidate, not a result; it enters the comparison only after the hardware gate.
 
-No result in the two-robot results chapter or~the multi-robot results chapter rests on simulation.
+Every statement about performance in Chapters~\ref{ch:results2} and~\ref{ch:results3} rests on real flights.
+% CHANGED (2026-12-03): was "No result ... rests on simulation" (review R-008, R-013).
 
 % -------------------------------------------------------------------------------------
 \section{Threats to validity}
@@ -769,7 +652,7 @@ No result in the two-robot results chapter or~the multi-robot results chapter re
     \midrule
 % CHANGED (round 4): tuning confound row for one tuning procedure; new row for the model used in tuning.
     Tuning confound & One automatic tuning procedure for every controller, with the same tuning flights, rules and budget; gains frozen at the hardware gate; runtime selection allows blocks within a session & A difference between two controllers contains the gains tuned for each (§\ref{sec:ctrl-fairness}) \\
-    Gains tuned in an imperfect simulator & Simulator refitted to the real flights of every round; each gain changed by at most \SI{10}{\percent} per round; every gain set flown before the next round; validation flights before the freeze & The simulator is too forgiving where the INDI settings begin to oscillate: a gain set that oscillates in flight can be calm in it \\
+    Gains tuned in an imperfect simulator & Simulator refitted to the real flights of every round; each gain changed by at most \SI{10}{\percent} per round; every gain set flown before the next round; validation flights before the freeze & The simulator is too forgiving where the INDI settings begin to oscillate: a gain set that oscillates in flight can be calm in it. Its downwash is the learned model of Strategies~2 and~3, which favours these two in the tuning step \\
 % CHANGED (round 5): rows for the DiffCoTune procedure and the known simulator limitation (author decision
 %   2026-11-30, memory project_freeze_decision_2026-11-30; evidence on branch desk/s1-simulator-gap, REPORT_76).
     Measurement floor & Null scenarios C1--C3 bound it under the same pipeline (second phase); provisionally the repeat-to-repeat variation within a cell & First-phase results are read against a provisional floor until the second phase \\
@@ -781,7 +664,7 @@ No result in the two-robot results chapter or~the multi-robot results chapter re
     Radio vs onboard clock & Dataset recorded onboard at \SI{500}{\hertz}; analysis uses the merged onboard logs and the commanded setpoint recorded onboard & Residual-time alignment across vehicles depends on merge quality; the merge refuses an alignment whose position fit to the vehicle's own commanded trajectory exceeds \SI{15}{\centi\metre} RMS, unless overridden explicitly \\
     Mocap identity / marker swap & Pre-takeoff check of the onboard estimate against motion capture; check, when the logs are merged, that each log belongs to the vehicle in the expected position & Residual risk if a session bypasses the gate \\
     Vehicle fixed to its position & The same lower vehicle flies every strategy within a campaign, so its own model error affects all strategies alike & Effects specific to that vehicle cannot be separated from the interaction by the design \\
-    Simulation-to-hardware gap & No claim rests on simulation & --- \\
+    Simulation-to-hardware gap & Every statement about performance rests on real flights & The gains come from the simulator (row above) \\
     Single airframe & --- & \textbf{Not mitigated.} Generalisation beyond this platform is discussed, not demonstrated \\
     \bottomrule
   \end{tabular}
@@ -810,10 +693,10 @@ generalisation to other platforms is argued rather than shown. And a slow drift 
 % CHANGED (round 2).
 Identical brushless quadrotors, each reporting its rotor speeds and carrying an SD card, flying
 frozen scenarios inside a tracked volume of roughly \SI{2}{\metre} $\times$ \SI{4}{\metre} $\times$
-\SI{1.7}{\metre}, with the controller at \SI{500}{\hertz} and \num{96} variables recorded onboard at
+\SI{1.7}{\metre}, with the controller at \SI{500}{\hertz} and \num{115} variables recorded onboard at
 \SI{500}{\hertz} independently of team size. Strategies~0--3 are one controller, selected at run
-time in blocks within each session, and Strategy~4 is a second controller structure in three
-variants. The gains of every controller are tuned by one automatic procedure that alternates real
+time in blocks within each session, and Strategies~4--6 are a second controller structure with three
+residual models. The gains of every controller are tuned by one automatic procedure that alternates real
 flights with a simulator refitted to them, and are frozen at the hardware gate after validation
 flights. The study
 % CHANGED (round 5): summary for DiffCoTune and Strategy 4 in three variants; cell counts removed.

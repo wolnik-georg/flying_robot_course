@@ -1,0 +1,202 @@
+% =====================================================================================
+%  Chapter — Automatic Gain Tuning
+%  NEW FILE (2026-12-03, user decision): the tuning text moved here from Section 5.5 of
+%  ch5_experimental_setup.tex (own chapter, as in docs/thesis_official/). The text was moved, not
+%  duplicated; the former paragraphs are now sections. Later edits of the same day are marked
+%  % CHANGED (2026-12-03).
+% =====================================================================================
+% NEW (round 5, 2026-11-30): gain tuning by DiffCoTune, replacing the round-4 section (simulation-only
+%   tuning with a comparison of gradient and black-box methods), which the project no longer follows.
+%   Method only: no tuned gain, no tuning result, no number from the tuning rounds (author decision
+%   2026-11-30). Sources (comments only): decision of 11 Nov 2026 (memory
+%   project_tuning_redirect_diffcotune_2026-11-11); protocol v2.1, docs/diffcotune_decisions_2026-11-23.md;
+%   experiments/diffcotune/lab/README.md (round.py, preview.py, Stage 7 tuning set, Stage 8b preview);
+%   experiments/diffcotune/lab/v21/REPORT_round1.md (15 gains, cost = pos + att); freeze decision
+%   2026-11-30 (memory project_freeze_decision_2026-11-30; branch desk/s1-simulator-gap REPORT_75/76).
+%   Papers: Ch2 sec:rw-tuning (Krishna et al. Alg. 1-3; Cheng et al. Sec. VI-A loss and trust region;
+%   von Prittwitz et al. 10 % clip; Stenger et al. Sec. 8 no leakage).
+\chapter{Automatic Gain Tuning}
+\label{ch:tuning}
+
+A difference between two controllers could reflect how carefully each was tuned rather than how it
+obtains its information about the interaction, which is the objection discussed in
+Section~\ref{sec:rw-tuning}. The gains are therefore not tuned by hand. Each of the seven strategies
+receives its own gain set from one automatic procedure. All seven strategies are tuned with
+identical rules and the same frozen simulator; only the tuned gain set differs by controller
+structure. In particular,
+Strategies~2 and~3 are tuned in their own right rather than given the gains of Strategies~0 and~1.
+% CHANGED (2026-12-03, user decision): stated as the target for all seven strategies. The S0-S3 tool has
+%   the rules below (round.py, method ours21); the FBL tool is being ported to them before FBL round 0.
+\todo{CONFIRM-AFTER-FBL-PORT: Strategies~4--6 use the same step limit, the same fit states and the same
+cost as Strategies~0--3 once the port of the tuning tool is done.}
+
+\section{The method}
+\label{sec:tune-method}
+The procedure is the co-tuning method of Krishna et
+al.~\cite{krishna2025diffcotune}. It alternates two steps around each set of real flights: the
+parameters of a simulator are fitted so that the simulated closed loop reproduces the flights, and
+the gains are then tuned in the refitted simulator. One round consists of four steps.
+\begin{enumerate}
+  \item \textbf{Fly.} The current gains are flown on the tuning flights described below, and the
+        flights are recorded onboard (Section~\ref{sec:setup-logging}).
+  \item \textbf{Fit.} The simulator parameters are fitted so that the simulated flights, with the
+        same gains and the same references, reproduce the recorded position, velocity, attitude
+        and angular rate, that is, every rigid-body state.
+  \item \textbf{Tune.} The gains are changed by gradient descent on the tracking cost through the
+        fitted simulator. The gradient is obtained from a differentiable copy of the controller and
+        of the vehicle model, checked against the flight software's own controller code before use.
+  \item \textbf{Check.} The new gain set is first flown in the fitted simulator on the tuning
+        flights, with the abort rules applied to every simulated flight (a crash, a tilt above
+        \SI{25}{\degree} for \SI{0.5}{\second}, or a descent below \SI{0.25}{\metre}). It passes
+        when it shows no abort event that the best set flown so far does not show in the same flight
+        as well. A set that fails is not flown without a decision of the operator, and the default is
+        to fly the best set again. A set that passes is flown on the vehicle, where it becomes the
+        first step of the next round.
+% CHANGED (round 7): check rule from experiments/diffcotune/lab/preview.py (Stage 8b, docstring and constants).
+\end{enumerate}
+The first round starts from the default gains of Table~\ref{tab:ctrl-params}. Over the rounds, the
+gain set with the lowest cost on the real flights is kept. Figure~\ref{fig:setup-tuning} summarises
+one round.
+% NEW (round 6): Figure fig:setup-tuning.
+\input{fig_tuning}
+
+\section{The two objectives}
+\label{sec:tune-objectives}
+Let $\theta$ be the gains, $\beta$ the fitted simulator parameters,
+and $k = 1, \dots, K$ the tuning flights of a round, each sampled at instants $t \in T_k$. The fit
+step minimises the mismatch between the recorded states $x^{\mathrm{real}}$ and the states
+$x^{\mathrm{sim}}(\theta_l, \beta)$ that the simulator produces when it flies the same gains
+$\theta_l$ on the same references,
+%
+\begin{equation}
+  J_{\mathrm{fit}}(\beta) = \frac{1}{K} \sum_{k=1}^{K} \frac{1}{\lvert T_k\rvert} \sum_{t \in T_k}
+    \big\lVert x^{\mathrm{sim}}_{k,t}(\theta_l, \beta) - x^{\mathrm{real}}_{k,t} \big\rVert^2 ,
+  \label{eq:setup-jfit}
+\end{equation}
+%
+where $x$ stacks position, velocity, attitude and angular rate, summed without weights. The tune
+step minimises the tracking cost of the simulated flights in the fitted simulator,
+%
+\begin{equation}
+  J_{\mathrm{track}}(\theta) = \frac{1}{K} \sum_{k=1}^{K} \frac{1}{\lvert T_k\rvert} \sum_{t \in T_k}
+    \Big( \big\lVert p_{k,t}(\theta, \beta_{l+1}) - p_{\mathrm{cmd},k,t} \big\rVert^2
+    + \Psi\big(R_{k,t}, R_{\mathrm{des},k,t}\big) \Big) ,
+  \label{eq:setup-jtrack}
+\end{equation}
+%
+with the attitude error function $\Psi$ of Section~\ref{sec:rw-baseline}. This is the loss that
+Cheng et al.\ used for tuning on hardware~\cite{cheng2024difftune}; the attitude term makes the cost
+sensitive to oscillations of the attitude loop, which a position error alone can hide. One round is
+therefore the alternating update of Krishna et al.~\cite{krishna2025diffcotune},
+%
+\begin{equation}
+  \beta_{l+1} = \arg\min_{\beta} J_{\mathrm{fit}}(\beta), \qquad
+  \theta_{l+1} = \arg\min_{\theta \in [0.9\,\theta_l,\; 1.1\,\theta_l]} J_{\mathrm{track}}(\theta),
+  \label{eq:setup-round}
+\end{equation}
+%
+where the box is taken element by element. Both minimisations are carried out approximately, by a
+fixed number of steps of a gradient method (Adam), with the gradient obtained by automatic
+differentiation through the differentiable copy of the controller and the vehicle model; the best
+iterate of each step is kept. The simulator parameters are optimised as logarithms of factors
+relative to the calibrated values, so that they stay positive. The cost of a round on the real
+vehicle is $J_{\mathrm{track}}$ evaluated on the recorded flights instead of the simulated ones, and
+it decides which gain set is kept.
+% NEW (round 7): formalisation. Sources: docs/diffcotune_decisions_2026-11-23.md (decisions 1-4),
+%   experiments/diffcotune/lab/v21/REPORT_round1.md (J_sysId parts p, v, q, w unweighted; cost = pos + att with
+%   att = 2(1 - <q, q*>^2) = 1 - cos(angle) = Psi), branch desk/s1-simulator-gap REPORT_74 (fit: Adam, lr 0.01,
+%   51 evaluations, best iterate), lab/preview.py (beta as log factors). The step count of the tune step and
+%   the noise setting are under CONFIRM-AFTER-DECISION (j).
+
+\section{The fitted simulator parameters}
+\label{sec:tune-fit}
+In each round only two parameters are refitted, for every controller: the strength of the
+downwash and the strength of the plume of the upper vehicle. Every other parameter of the
+simulator, among them the thrust law, the motor time constant, the delays, mass and inertia, is
+frozen (Section~\ref{sec:tune-sim}). This choice
+% CHANGED (2026-12-03): restricted fit (rule RF), adopted 2026-12-02 for S0-S3. Sources: branch desk/s1-audit
+%   experiments/diffcotune/lab/round.py:259 (--fit-downwash-only), experiments/desk_s1_gap/audit_round_adopted.sh,
+%   FREEZE_PACKAGE_KD.json (round_rules). Before: thrust factor, motor time constant, downwash, wake, rpm delay. of parameters is specific to this thesis: Krishna et al.\ demonstrate the method
+on a cart-pole and on legged robots, not on an aerial vehicle, and Cheng et al.\ fit no
+simulator~\cite{krishna2025diffcotune,cheng2024difftune}. Each controller has its own fitted
+simulator.
+
+\section{The step limit}
+\label{sec:tune-step}
+The box in~\eqref{eq:setup-round} lets each gain change by at most ten
+per cent in a round. This is the trust region that Cheng et al.\
+used on hardware, where it keeps the gains positive and the change between two flights small; von
+Prittwitz et al.\ clip their gradients to the same ten per cent of the current
+value~\cite{cheng2024difftune,vonprittwitz2024diffquad}. Because the simulator is imperfect, the
+limit bounds how far one round can move the gains on the strength of the simulator alone.
+
+\section{Rules of a round}
+\label{sec:tune-rules}
+% NEW (2026-12-03): the round rules adopted on 2026-12-02. Sources: round.py:42,160 (--osc-restart, rule RO),
+%   round.py:185-186,261 (--flight-voltage), lab/preflight.py:111 (n_rounds == 6), desk_s1_gap/REPORT_80.md and
+%   lab/SESSION_CARD_round1_fbl.md (restart from the default gains with the frozen simulator).
+Three rules apply to every round, beside the restricted fit and the step limit. First, the
+tuning flights of a round are checked for oscillation; a round in which a tuning flight is flagged
+cannot become the kept gain set, and its tuning step starts again from the best set flown so far.
+Second, the battery voltage recorded in each tuning flight is a measured condition: the simulated
+flight of a scenario uses the mean voltage of the real flight of that scenario in the same round.
+Third, the gain set with the lowest cost on the real flights is kept, as stated above. The tuning
+runs for six rounds and starts, for every controller, from the default gains with the frozen
+simulator.
+
+\section{Tuning flights and tuned gains}
+\label{sec:tune-flights}
+One gain set is tuned per controller, jointly over all
+tuning flights rather than per scenario: the vertical stack in hover (A1), the vertical swap (A8),
+the offset stack (A4), and two single-vehicle trajectories, a circle (CIRCLE) and a figure of eight
+(FIG8). A second
+setting of the offset stack is held out as a test flight and is not used for tuning or for keeping
+the best set, following the advice of Stenger et al.\ that no procedural choice should draw on the
+test instances~\cite{stenger2026bo}. For the common controller fifteen gains are tuned: the position
+and velocity gains on each axis, the vertical integral gain, the attitude and rate gains on each
+axis, and the attitude integral gain on the roll and pitch axes. Strategies~4--6 tune the
+gains of their own law in the same way. A tuning flight is aborted when the vehicle tilts by more
+than \SI{25}{\degree} for \SI{0.5}{\second}.
+% CONFIRM-AFTER-DECISION (j): FBL gain list, number of rounds and the stop rule of the restarted tuning
+%   (after the simulator freeze); state them here once fixed. Sensor noise in the tuning step (method
+%   version A + B of 13 Nov 2026) to be confirmed for v2.1 before it is stated.
+
+\section{The simulator}
+\label{sec:tune-sim}
+The simulator runs the flight software's own controller code in closed
+loop with a model of the vehicle: rigid-body dynamics, motor lag, the delays of the command and of
+the state estimate, sensor noise, and the downwash of the upper vehicle. Appendix~\ref{app:simulator} describes it. It was frozen before
+the tuning of the compared controllers started and is the same for every controller; only the two fitted
+parameters above change from round to round. Its downwash force is the learned model of Strategies~2
+and~3 multiplied by a scale factor (Appendix~\ref{app:simulator}). Strategies~2 and~3 are therefore
+tuned in a simulator in which their own prediction is almost exact, which favours them in the
+tuning step; the real flights of every round, which decide the kept gain set, do not share this
+advantage.
+% CHANGED (2026-12-03): frozen simulator (sign-off 2026-12-02, FREEZE_SIGNOFF_KD.json, package sha256 71d07048...);
+%   downwash = own network ns2_v2 (simulator/frsim/downwash.py:4-6).
+
+\section{Known limitations}
+\label{sec:tune-limits}
+The simulator reproduces ordinary flight of the vehicles closely,
+but it is too forgiving at the edge at which the INDI settings begin to oscillate: a gain set that
+oscillates in flight can be calm in the simulator, and the fitted parameters do not remove this.
+The procedure does not rely on the simulator at that edge. The step limit bounds each change, every
+gain set is flown before the next round builds on it, the abort rule ends a flight that diverges,
+and the kept gain set is the best one on real flights, not in simulation.
+
+Two further limits of the frozen simulator are known. In the hover stack the simulated attitude is
+calmer than the real one for the controllers with a small attitude error, because a random torque
+that was measured below the upper vehicle is not part of the frozen model. And for Strategy~3 the
+simulated height in the hover stack is offset from the real one.
+% NEW (2026-12-03): FREEZE_PACKAGE_KD.json known_limits; no number stated (author decision 2026-11-30).
+% CHANGED (round 5): stated as a known limitation by author decision of 2026-11-30 (memory
+%   project_freeze_decision_2026-11-30); evidence on branch desk/s1-simulator-gap (REPORT_76: ladder of
+%   2026-11-30, no simulator variant flags the real oscillation edge). No number is stated here.
+
+\section{From tuned to frozen}
+\label{sec:tune-freeze}
+After the last round, the kept gain set of every controller is
+flown in the validation flights of the hardware gate (Section~\ref{sec:setup-gate}) and frozen
+before the comparison. No tuned gain is reported in this chapter.
+% CONFIRM-AFTER-LAB (g): validation flights of the tuned gains are planned, not flown.
+

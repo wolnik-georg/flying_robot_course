@@ -158,10 +158,10 @@ model is not reported.
 \label{sec:intro-strategies}
 
 % CHANGED (round 2, author decisions 1 and 3): five strategies, described by function.
-Five control strategies are defined. Strategies~0--3 are one controller, a geometric tracking
+Seven control strategies are compared. Strategies~0--3 are one controller, a geometric tracking
 controller to which three independent switches add a measured residual force, a measured residual
-moment and a learned residual force; they are compared. Strategy~4 is a separate controller, a
-feedback-linearising law flown in three variants. All are compared under the same scenarios, and
+moment and a learned residual force. Strategies~4--6 are a separate controller, a
+feedback-linearising law with three residual models. All are compared under the same scenarios, and
 every controller is tuned by the same automatic procedure.
 % CHANGED (round 4): Strategy 4 implemented and compared.
 % CHANGED (round 5, 2026-11-30): three variants of Strategy 4; every controller tuned for itself.
@@ -181,11 +181,13 @@ Chapter~\ref{ch:control} describes them in detail.
   \item[Strategy 3, INDI + NN.] The measured residual of Strategy~1 and the prediction of
     Strategy~2, added together. This is the hybrid strategy.
     % CHANGED (round 3, D-12 = (a)): "added".
-  \item[Strategy 4, feedback linearisation (FBL).] A feedback-linearising controller, ported from
-    the code its authors shared, and the second controller structure of the comparison. It is flown
-    in the three variants its authors flew on hardware: without a model of the residual
-    (Strategy~4a), with a physical model of the downwash (Strategy~4b), and with that model
-    corrected by a small learned network (Strategy~4c)~\cite{hsieh2026flatness}.
+  \item[Strategies 4 to 6, feedback linearisation (FBL).] A feedback-linearising controller, ported from
+    the code its authors shared, and the second controller structure of the comparison. It gives
+    three strategies, the three controllers its authors flew on hardware and under their
+    names~\cite{hsieh2026flatness}: without a model of the residual (Strategy~4, Nominal-FBL), with a
+    physical reduced-order model of the downwash (Strategy~5, ROM-FBL), and with that model
+    corrected by a small learned network (Strategy~6, Learned-FBL).
+    % CHANGED (2026-12-03, user decision): seven strategies; FBL variants are Strategies 4, 5, 6 (Nominal-FBL, ROM-FBL, Learned-FBL, names of Hsieh et al. Sec. 5.2).
     % CHANGED (round 5): Nominal-FBL, ROM-FBL, Learned-FBL (Hsieh et al. Sec. 5.2; author decision
     %   2026-11-19, docs/fbl/STATUS.md).
     % CHANGED (round 4): implemented; the "reference design / later tier" sentence removed.
@@ -212,7 +214,7 @@ Chapter~\ref{ch:control} describes them in detail.
     \emph{Scope.} RQ3 measures the size of a known approximation; it does not test whether
     superposition holds, since it is already established that it does
     not~\cite{shi2020neuralswarm,gielis2023aggregate}. It applies to the strategies with a learned
-    prediction (Strategies~2, 3 and~4c), not to a purely reactive law, and it is answered in the
+    prediction (Strategies~2, 3 and~6), not to a purely reactive law, and it is answered in the
     second, three-vehicle phase of the study (Chapter~\ref{ch:setup}).
     % CHANGED (round 4): Strategy 4 implemented. CHANGED (round 8, review S-005): question and scope
     %   notes separated; content unchanged.
@@ -250,7 +252,7 @@ Chapter~\ref{ch:setup} and, once flown, belong in the results chapters.
     ``Controlled'' means more than identical experiments here: the reactive, the predictive and the
     hybrid strategy are switch settings of one controller with one control law, one set of filters
     and one set of physical parameters. Every compared controller, each switch setting as well as
-    each variant of Strategy~4, receives its own gains from the same automatic tuning procedure,
+    each of Strategies~4--6, receives its own gains from the same automatic tuning procedure,
     with the same rules and budget, so that a difference between them does not reflect unequal
     tuning effort.
     % CHANGED (round 5): every controller tuned for itself (decision of 11 Nov 2026).
@@ -281,8 +283,10 @@ Chapter~\ref{ch:setup} and offered for reuse.
 \paragraph{What this thesis does not claim.} No new control method is proposed: every strategy
 follows published work, and the contribution is the comparison. The residual model is not offered
 as an improvement on published architectures. Results concern a single airframe and a single class
-of disturbance; generalisation beyond either is discussed rather than demonstrated. No claim rests
-on simulation. And no
+of disturbance; generalisation beyond either is discussed rather than demonstrated. Every statement about
+performance rests on real flights; the gains are chosen with a simulator (Chapter~\ref{ch:tuning}). And no
+% CHANGED (2026-12-03): was "No claim rests on simulation" (review R-008).
+
 strategy is claimed to be best in general, the useful outcome is conditional, which is RQ2.
 
 \paragraph{A negative result would also be a contribution.} If the strategies do not separate, the
@@ -313,7 +317,7 @@ Table~\ref{tab:intro-scope} lists what is in scope and what is not.
     In scope & Out of scope \\
     \midrule
     Inter-vehicle aerodynamic interaction, principally downwash & Wind, gusts, and other external disturbances \\
-    Teams of two and three vehicles & Large swarms \\
+    Teams of two and three vehicles & \\
 % CHANGED (round 3, D-13 = (b)): row kept; three vehicles in phase 2.
     Homogeneous vehicles & Heterogeneous teams \\
     Tracking of pre-planned, collision-free formations & Interaction-aware planning; collision avoidance \\
@@ -337,13 +341,16 @@ comparison, and how controller gains can be tuned automatically.
 definition for every strategy. The
 chapter gives both routes in one notation and states the assumptions, with where each may fail.
 
-\textbf{Chapter~\ref{ch:control}} describes Strategies~0--4 (the uncompensated baseline, INDI,
-geometric+NN, INDI+NN, and FBL in three variants), and the point at which each injects its knowledge of the
+\textbf{Chapter~\ref{ch:control}} describes Strategies~0--6 (the uncompensated baseline, INDI,
+geometric+NN, INDI+NN, and the three FBL strategies), and the point at which each injects its knowledge of the
 interaction, separating in each case the law that is flown from the published method it follows.
+
+\textbf{Chapter~\ref{ch:tuning}} describes how the gains of every strategy are tuned automatically.
+% CHANGED (2026-12-03): own chapter for the tuning (user decision).
 
 \textbf{Chapter~\ref{ch:setup}} describes the platform, the frozen scenario library, the
 % CHANGED (round 4): gain tuning.
-measurement chain, how the gains are tuned, and the two-phase protocol, and states the threats to validity the design is built against, including those it does not eliminate.
+measurement chain and the two-phase protocol, and states the threats to validity the design is built against, including those it does not eliminate.
 
 % CHANGED (P1-12, H6): the results, discussion and conclusion chapters are named in prose.
 The \textbf{two-robot results chapter} reports the results of the first, two-vehicle phase and the

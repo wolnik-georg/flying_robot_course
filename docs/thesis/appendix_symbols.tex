@@ -30,10 +30,10 @@
     $K_p, K_v, k_{i,z}$ & & position, velocity and vertical integral gains (Table~\ref{tab:ctrl-params}) \\
     $K_R, K_\omega, K_I$ & & attitude, rate and attitude-integral gains \\
     $\tau_{\mathrm{geo}}$, $\tau_{\mathrm{cur}}$, $\alpha$ & \si{\newton\metre}, \si{\newton\metre}, rad/s$^2$ & geometric torque, torque from the rotor speeds, angular acceleration \\
-    $\kappa_p, \kappa_d, \kappa_i$ & & gains of the feedback-linearising law of Strategy~4 (eqs.~\eqref{eq:ctrl-fbl-acc}, \eqref{eq:ctrl-fbl-jerk}) \\
-    $a_c$, $j_c$, $\tilde a$ & \si{\metre\per\second\squared}, m/s$^3$, \si{\metre\per\second\squared} & acceleration and jerk commands, estimated acceleration (Strategy~4) \\
-    $\hat f$, $h_j$, $C_D$ & \si{\newton}, \si{\metre}, -- & predicted residual force of Strategy~4, distances to neighbour $j$, drag coefficient (eq.~\eqref{eq:ctrl-fbl-res}) \\
-    $\theta$, $\beta$ & -- & tuned gains and fitted simulator parameters (Sec.~\ref{sec:setup-tuning}) \\
+    $\kappa_p, \kappa_d, \kappa_i$ & & gains of the feedback-linearising law of Strategies~4--6 (eqs.~\eqref{eq:ctrl-fbl-acc}, \eqref{eq:ctrl-fbl-jerk}) \\
+    $a_c$, $j_c$, $\tilde a$ & \si{\metre\per\second\squared}, m/s$^3$, \si{\metre\per\second\squared} & acceleration and jerk commands, estimated acceleration (Strategies~4--6) \\
+    $\hat f$, $h_j$, $C_D$ & \si{\newton}, \si{\metre}, -- & predicted residual force of Strategies~4--6, distances to neighbour $j$, drag coefficient (eq.~\eqref{eq:ctrl-fbl-res}) \\
+    $\theta$, $\beta$ & -- & tuned gains and fitted simulator parameters (Ch.~\ref{ch:tuning}) \\
     $\Delta z$ & \si{\metre} & vertical separation of two vehicles \\
     $e_{\mathrm{sep}}$, $\epsilon_{\mathrm{pred}}$ & \si{\metre}, \si{\metre\per\second\squared} & separation error and prediction error (Sec.~\ref{sec:setup-metrics}) \\
     \bottomrule

@@ -39,15 +39,17 @@ and by prediction. This chapter describes the control strategies compared in thi
 each, the point at which knowledge of the interaction enters the control law.
 
 % CHANGED (round 2): the strategy list of the final study.
-Five strategies are defined (Table~\ref{tab:ctrl-summary}). Four of them, Strategies~0--3, are one
+Seven strategies are defined (Table~\ref{tab:ctrl-summary}). Four of them, Strategies~0--3, are one
 controller: a geometric tracking controller to which three independent switches add a measured
 residual force, a measured residual moment and a learned residual force. Strategy~0 has all three
 switches off and is the uncompensated baseline (``uncompensated'' means that it does not use the
 residual); Strategy~1 uses the measured residual (incremental nonlinear dynamic inversion, INDI);
-Strategy~2 uses the learned residual; Strategy~3 uses both. Strategy~4 is a different controller, a
-feedback-linearising law in the same flight software, flown in three variants: without a model of
-the residual (Strategy~4a), with a physical model of the downwash (Strategy~4b), and with that model
-corrected by a learned network (Strategy~4c).
+Strategy~2 uses the learned residual; Strategy~3 uses both. Strategies~4--6 are a different controller, a
+feedback-linearising law in the same flight software, with three residual models: none
+(Strategy~4, Nominal-FBL), a physical model of the downwash (Strategy~5, ROM-FBL), and that model
+corrected by a learned network (Strategy~6, Learned-FBL). The three names are those of Hsieh et
+al.~\cite{hsieh2026flatness}.
+% CHANGED (2026-12-03, user decision): seven strategies; FBL variants are Strategies 4, 5, 6 (Nominal-FBL, ROM-FBL, Learned-FBL, names of Hsieh et al. Sec. 5.2).
 % CHANGED (round 5): three variants (Hsieh et al. Sec. 5.2; author decision 2026-11-19).
 % CHANGED (round 4): Strategy 4 is implemented ("described as a reference design" removed).
 % CHANGED: code, controller_omar_indi.c (indi bit 0 / bit 1, L231/L365 region; rnn.en via
@@ -56,8 +58,8 @@ corrected by a learned network (Strategy~4c).
 \begin{table}[t]
   \centering
   \caption{The strategies. Switches A and B add the measured residual force and moment, switch C
-    the learned residual force; NN denotes the learned residual, FBL feedback linearisation, and model the
-    physical reduced-order downwash model of Section~\ref{sec:ctrl-s4}. ``Knows'' refers to the residual: whether the controller has a
+    the learned residual force; NN denotes the learned residual and FBL feedback linearisation; ROM-FBL uses the
+    physical reduced-order downwash model of Section~\ref{sec:ctrl-s4}, and Learned-FBL that model with a learned correction. ``Knows'' refers to the residual: whether the controller has a
     measurement of it, a prediction of it, both, or neither. ``Enters at'' is the quantity the
     residual is subtracted from, and ``Rotor speed'' says whether the strategy needs rotor-speed
     sensing at run time.}
@@ -71,9 +73,9 @@ corrected by a learned network (Strategy~4c).
     1 & INDI                         & measured            & A, B    & yes                     & yes \\
     2 & Geometric + NN               & predicted           & C       & no\textsuperscript{a}   & yes \\
     3 & INDI + NN                    & measured, predicted & A, B, C & yes                     & yes \\
-    4a & FBL                        & nothing             & ---     & no                      & yes\textsuperscript{b} \\
-    4b & FBL + model                & predicted           & ---     & no                      & yes\textsuperscript{b} \\
-    4c & FBL + model + NN           & predicted           & ---     & no\textsuperscript{a}   & yes\textsuperscript{b} \\
+    4 & Nominal-FBL                & nothing             & ---     & no                      & yes\textsuperscript{b} \\
+    5 & ROM-FBL                    & predicted           & ---     & no                      & yes\textsuperscript{b} \\
+    6 & Learned-FBL                & predicted           & ---     & no\textsuperscript{a}   & yes\textsuperscript{b} \\
     % CHANGED (round 5): three rows for Strategy 4.
     \bottomrule
   \end{tabular}
@@ -83,7 +85,7 @@ corrected by a learned network (Strategy~4c).
     \textsuperscript{a}~Not at run time. For Strategies~2 and~3 the training labels are the
     measured residual \eqref{eq:model-ares}, which requires rotor-speed sensing on the vehicles that
     collect the data, as for the learned method of Cobo-Briesewitz et al.~\cite{cobobriesewitz2026lindi};
-    the network of Strategy~4c is trained on the recorded motion and the commanded thrust
+    the network of Strategy~6 is trained on the recorded motion and the commanded thrust
     (Section~\ref{sec:ctrl-s4}).
     \textsuperscript{b}~Implemented in the flight software; its final version has not yet been flown.
     % CHANGED (round 4): footnote b; CONFIRM-AFTER-LAB (d).
@@ -95,8 +97,8 @@ corrected by a learned network (Strategy~4c).
 % CHANGED (round 4): gains from one automatic tuning procedure; Strategy 4 included.
 Because Strategies~0--3 are one controller, they share the control law, the filters and the
 physical parameters, and differ in which switches are set and in their gains: every strategy, and
-every variant of Strategy~4, receives its own gain set from the same automatic tuning procedure
-(Section~\ref{sec:setup-tuning}). What makes the comparison fair is therefore the experimental
+each of Strategies~4--6, receives its own gain set from the same automatic tuning procedure
+(Chapter~\ref{ch:tuning}). What makes the comparison fair is therefore the experimental
 conditions held constant, the shared control law of Strategies~0--3, and one tuning procedure with
 the same rules and budget for every controller; Section~\ref{sec:ctrl-fairness} states precisely
 what is shared and what the comparison still does not guarantee.
@@ -200,12 +202,12 @@ source with its feedforward bracket, given in Section~\ref{sec:ctrl-s0}.
 % NEW (round 2): the shared parameter set, from the code (author decision 6).
 Table~\ref{tab:ctrl-params} lists the parameters of the common controller. The physical parameters
 and the filters are the same in Strategies~0--3; the gains are the default values from which the
-automatic tuning of Section~\ref{sec:setup-tuning} starts.
+automatic tuning of Chapter~\ref{ch:tuning} starts.
 % CHANGED (round 4): "All of them are the same in Strategies 0-3" -> physical parameters and filters; gains = defaults.
 \begin{table}[t]
   \centering
   \caption{Parameters of the common controller. The gains are the default values from which the
-    automatic tuning starts (Section~\ref{sec:setup-tuning}).}
+    automatic tuning starts (Chapter~\ref{ch:tuning}).}
   \label{tab:ctrl-params}
   \small
   \begin{tabular}{@{}lll@{}}
@@ -269,8 +271,8 @@ Strategy~0; the strategy under comparison, including any learned term, is flown 
 vehicle, the one that meets the downwash.
 % CHANGED: code, study/tree_S0..S3.patch (top vehicle: indi 0, rnn.en 0 in every strategy).
 
-Setting A or B alone gives two further configurations. They are diagnostic, used in the two-robot
-results chapter to attribute an effect to the force or the moment term, and are not strategies.
+% REMOVED (2026-12-03, user decision, as in the official version): the diagnostic settings A alone and B alone
+%   ("Setting A or B alone gives two further configurations ..."), with the loop-attribution section of the results.
 
 % CONFIRM-AFTER-LAB (a): take-off and landing of the INDI strategies. A take-off with switches A and B
 %   set from the ground has not been flown; the fallback is to take off with the geometric law and
@@ -482,7 +484,7 @@ permutation-invariant network and applying it as feedforward follows the Neural-
 line~\cite{shi2020neuralswarm,shi2022neuralswarm2}. The closest published instance of the structure
 used here, a learned residual added as feedforward to a geometric $SE(3)$ controller, is a
 secondary configuration in the hardware experiments of Hsieh et al., whose main controller is the
-feedback-linearising one of Strategy~4~\cite{hsieh2026flatness}.
+feedback-linearising one of Strategies~4--6~\cite{hsieh2026flatness}.
 
 \paragraph{Deviations.} The network architecture is Neural-Swarm2's
 (Section~\ref{sec:model-deepsets}), but four things differ from that paper. First, Neural-Swarm2
@@ -554,7 +556,7 @@ terms add, with the consequence derived above. The deviations of Strategies~1 an
 neighbours' relative states and training data.
 
 % -------------------------------------------------------------------------------------
-\section{Strategy 4: feedback linearisation with a flatness-preserving residual}
+\section{Strategies 4 to 6: feedback linearisation with a flatness-preserving residual}
 \label{sec:ctrl-s4}
 
 % CHANGED (round 2): renumbered from Strategy 3 to Strategy 4.
@@ -565,16 +567,16 @@ neighbours' relative states and training data.
 \paragraph{The law.} A separate control law in the same flight software, selected at run time like
 the switches of Strategies~0--3; with it off, the common controller is unchanged. It is the
 feedback-linearising controller of Hsieh et al.~\cite{hsieh2026flatness}, ported from the code the
-authors shared, and flown in the three variants of the authors' hardware
+authors shared, and flown as the three controllers of the authors' hardware
 experiments~\cite{hsieh2026flatness}. A position loop with proportional, derivative and integral terms forms an
 acceleration command, and an estimate of the vehicle's acceleration gives the jerk command. The
 predicted residual acceleration and its jerk are subtracted from these commands, and the law inverts
 them into a collective thrust and body-rate commands. The body rates are tracked by the stock rate
 controller of the flight software, as on the authors' hardware~\cite{hsieh2026flatness}.
-Strategy~4a uses no model of the residual. Strategy~4b predicts it as the sum over the neighbours of
+Strategy~4 (Nominal-FBL) uses no model of the residual. Strategy~5 (ROM-FBL) predicts it as the sum over the neighbours of
 a physical reduced-order model of the downwash jet with one drag coefficient: the drag model of
 Chee et al., built on the turbulent-jet description of the downwash by Bauersfeld et
-al.~\cite{chee2024knodedwmpc,bauersfeld2024airflow,hsieh2026flatness}. Strategy~4c adds a small
+al.~\cite{chee2024knodedwmpc,bauersfeld2024airflow,hsieh2026flatness}. Strategy~6 (Learned-FBL) adds a small
 network that corrects that model from the horizontal and the vertical distance. Both terms act in
 all three axes.
 % CHANGED (round 5): variants 4a/4b/4c (Hsieh et al. Sec. 5.2: Nominal-, ROM-, Learned-FBL); ROM
@@ -601,27 +603,31 @@ filter~\cite{hsieh2026flatness}. With the predicted residual force $\hat f$ and 
 $\dot{\hat f}$, the collective thrust and the body rates about the $x$ and $y$ axes are
 %
 \begin{align}
-  f &= \max\!\Big( \big(m (a_c + g e_3) - \hat f\big)^{\!\top} R e_3 ,\; f_{\min} \Big) ,
+  f &= \min\!\Big( \max\!\big( f^{\ast},\, 0 \big) ,\; f_{\max} \Big) , \qquad
+  f^{\ast} = \big(m (a_c + g e_3) - \hat f\big)^{\!\top} R e_3 ,
   \label{eq:ctrl-fbl-thrust}\\
-  \omega_{xy} &= \frac{1}{f}\, e_3 \times R^\top \big( m\, j_c - \dot{\hat f} \big) ,
+  \omega_{xy} &= \frac{1}{\max( f^{\ast},\, f_{\min})}\, e_3 \times R^\top \big( m\, j_c - \dot{\hat f} \big) ,
   \label{eq:ctrl-fbl-rates}
 \end{align}
 %
-with a floor $f_{\min} = \SI{0.01}{\newton}$, and the yaw rate follows from the reference heading.
+where $f_{\max}$ is the largest collective thrust the motors can produce and the floor
+$f_{\min} = \SI{0.01}{\newton}$ acts only on the divisor of the rate equation; the yaw rate follows from the reference heading.
+% CHANGED (2026-12-03): thrust clipped to [0, f_max], floor only in the divisor, as in the flown code (fbl_law.c:89-97,
+%   controller_omar_indi.c:271-273). Was f = max(., f_min) (review R-017).
 Equations~\eqref{eq:ctrl-fbl-thrust} and~\eqref{eq:ctrl-fbl-rates} are the flatness map of Hsieh et
 al.\ with the residual subtracted~\cite{hsieh2026flatness}; their paper writes the thrust as the norm
 of the bracket, and the code the authors shared projects it on the measured body axis $R e_3$, as
 here. Because $\hat f$ depends only on the positions and velocities of the vehicles, its derivative
 follows from the chain rule, $\dot{\hat f} = (\partial \hat f / \partial \xi)\,\dot\xi$ with $\xi$
 the stacked positions and velocities, and the thrust and the rates remain algebraic functions of the
-flat outputs~\cite{hsieh2026flatness}. The three variants differ only in $\hat f$:
+flat outputs~\cite{hsieh2026flatness}. The three strategies differ only in $\hat f$:
 %
 \begin{equation}
   \hat f =
   \begin{cases}
-    0 & \text{Strategy 4a,}\\[2pt]
-    \sum_{j} \hat f_d(h_j) & \text{Strategy 4b,}\\[2pt]
-    \sum_{j} \big( \hat f_d(h_j) + \hat f_\Theta(h_j) \big) & \text{Strategy 4c,}
+    0 & \text{Strategy 4 (Nominal-FBL),}\\[2pt]
+    \sum_{j} \hat f_d(h_j) & \text{Strategy 5 (ROM-FBL),}\\[2pt]
+    \sum_{j} \big( \hat f_d(h_j) + \hat f_\Theta(h_j) \big) & \text{Strategy 6 (Learned-FBL),}
   \end{cases}
   \label{eq:ctrl-fbl-res}
 \end{equation}
@@ -641,7 +647,7 @@ It is implemented in the flight software; its final version has not yet been flo
 % CONFIRM-AFTER-LAB (d): earlier versions of the port flew (2026-10-24, 2026-10-26); the final version
 %   (authors-aligned, built 2026-11-04) is not flashed yet. Replace the last sentence after its first flight.
 
-\paragraph{Training data.} The network of Strategy~4c is trained on the dedicated training flights
+\paragraph{Training data.} The network of Strategy~6 is trained on the dedicated training flights
 of Strategy~0 that also train the model of Strategy~2, never on comparison flights. As in the authors'
 work, the weights are fitted by integrating the model's predicted motion and comparing it with the
 recorded states~\cite{hsieh2026flatness}; the drag coefficient of the reduced-order model is
@@ -688,14 +694,15 @@ sent thrust and angular-velocity commands over the radio. Second, the network is
 drag coefficient identified, on this project's flights flown under Strategy~0; the authors trained
 their network on flights of the unaugmented feedback-linearising controller. The network has the
 size of their hardware network, four neurons. Third, the authors' hardware gains are not available; the gains of each variant are tuned by
-the procedure of Section~\ref{sec:setup-tuning}, the same procedure as for Strategies~0--3. Fourth, the
+the procedure of Chapter~\ref{ch:tuning}, the same procedure as for Strategies~0--3. Fourth, the
 vehicle differs: their Crazyflie~2.1 with the thrust upgrade weighed \SI{36}{\gram}, the vehicle here
-weighs \SI{42.7}{\gram}, and mass and inertia in the law are those of Table~\ref{tab:ctrl-params}.
+weighs \SI{41.0}{\gram}, and the law uses the mass of Table~\ref{tab:ctrl-params}, \SI{42.7}{\gram}.
+% CHANGED (2026-12-03): mass (user decision); inertia claim removed (review R-005).
 
 % CHANGED (round 4): the training uses the recorded motion and the commanded thrust (scaled once to the
 %   measured thrust), not the measured residual (docs/fbl/KNODE_TRAINING_STEP3_2026-10-22.md).
-\paragraph{Requirements.} Strategies~4b and~4c: neighbour relative states; Strategy~4c also
-training data. No rotor-speed sensing at run time; the training of Strategy~4c uses the recorded
+\paragraph{Requirements.} Strategies~5 and~6: neighbour relative states; Strategy~6 also
+training data. No rotor-speed sensing at run time; the training of Strategy~6 uses the recorded
 motion and the commanded thrust of the training flights.
 
 % -------------------------------------------------------------------------------------
@@ -708,11 +715,15 @@ estimator, the residual definition, and, because Strategies~0--3 are one control
 law with its vertical integral and attitude integral, the filters, and the mass, inertia and thrust
 constant of Table~\ref{tab:ctrl-params}. The vertical integral is active in
 all four, so that a constant height offset is reduced in each of them and a difference in height
-does not arise merely because one strategy lacks the integral. Strategy~4 has integral action of its
-own in its position loop, structured differently: in the ported code it is not limited. Strategy~4
-uses the same mass and inertia. The gains of every controller, each of Strategies~0--3 and each
-variant of Strategy~4, come from one automatic tuning procedure with the same tuning flights, rules
-and budget (Section~\ref{sec:setup-tuning}).
+does not arise merely because one strategy lacks the integral. Strategies~4--6 have integral action of their
+own in the position loop, structured differently: in the ported code it is not limited. The law of Strategies~4--6
+uses the same mass. Its inertia parameter differs from Table~\ref{tab:ctrl-params} but does not act on
+the flown law, because the stock rate controller produces the torques. The gains
+% CHANGED (2026-12-03): FBL inertia 2.395e-5, 2.395e-5, 3.235e-5 kg m^2 (controller_omar_indi.c:91; EQUIVALENCE_CHECK_2026-11-02.md:241),
+%   unused with inner = 1 (controller_omar_indi.c:267,275). Was "the same mass and inertia" (review R-005).
+ of every controller, each of Strategies~0--3 and each
+of Strategies~4--6, come from one automatic tuning procedure with the same tuning flights, rules
+and budget (Chapter~\ref{ch:tuning}).
 % CHANGED (round 5): own gains per controller; FBL integral unclamped (fbl_law.c position_core, memory
 %   project_fbl_height_integral_8x_2026-10-27).
 % CHANGED (round 4): shared gains -> shared law; gains from one tuning procedure; CONFIRM-AFTER-DECISION (e).
@@ -721,8 +732,8 @@ and budget (Section~\ref{sec:setup-tuning}).
 controller. A difference between a setting and the same setting with the learned residual
 (Strategies~0 and~2, Strategies~1 and~3) is therefore attributable to the learned residual (C)
 together with the gains tuned for each; a difference between the geometric and the INDI setting to
-the measured residual force and moment (A, B) together with the gains. Between the variants of
-Strategy~4 only the residual model and the gains differ; between Strategy~4 and the others the
+the measured residual force and moment (A, B) together with the gains. Among
+Strategies~4--6 only the residual model and the gains differ; between them and the others the
 control law differs as well.
 % CHANGED (round 4): per-setting gains; CONFIRM-AFTER-DECISION (e).
 
@@ -740,9 +751,9 @@ added. The variant in which the measured term handles only the mismatch that rem
 prediction, as in the published hybrid~\cite{cobobriesewitz2026lindi}, is not part of this
 comparison.
 % CHANGED (round 3, D-12 = (a)): scope sentence, no expectation about which variant is better.
-Fourth, Strategy~4 is a different controller; the shared-controller argument does not cover it,
-and fairness towards it rests on the experimental conditions and on tuning both controller
-structures with the same automatic procedure (Section~\ref{sec:setup-tuning}).
+Fourth, Strategies~4--6 are a different controller; the shared-controller argument does not cover them,
+and fairness towards them rests on the experimental conditions and on tuning both controller
+structures with the same automatic procedure (Chapter~\ref{ch:tuning}).
 % CHANGED (round 4): Strategy 4 implemented; fairness towards it through the common tuning procedure.
 
 % -------------------------------------------------------------------------------------
@@ -753,9 +764,9 @@ structures with the same automatic procedure (Section~\ref{sec:setup-tuning}).
 Strategies~0--3 are one geometric controller with three switches: none (the uncompensated
 baseline), the measured residual force and moment (INDI), the learned residual (geometric + learned
 residual), and both (the hybrid). They share the control law, the filters and the physical
-parameters, and the upper vehicle of every formation flies the baseline. Strategy~4, a
+parameters, and the upper vehicle of every formation flies the baseline. Strategies~4--6, a
 feedback-linearising law flown without a residual model, with a physical downwash model, and with
-that model corrected by a learned network, is a second controller structure in the same flight
+that model corrected by a learned network, are a second controller structure in the same flight
 software. Every controller receives its own gains from one automatic procedure
 (Chapter~\ref{ch:setup}).
 % CHANGED (round 4): summary for tuned gains and an implemented Strategy 4.

@@ -68,7 +68,7 @@ Section~\ref{sec:res3-transfer} supplies the numbers; here they are interpreted 
 cost (single weight set, permutation invariance) versus retraining or per-formation models.
 
 \todo[color=red!25]{PLACEHOLDER: Interpret open-loop and (if available) closed-loop three-robot
-penalty; tie to Section~\ref{sec:res3-limitation} if only logs exist.}
+penalty.}
 
 % -------------------------------------------------------------------------------------
 \section{RQ4 --- Cost versus performance}
@@ -131,7 +131,8 @@ against the null-scenario floor agree.
 scoped to the Crazyflie brushless configuration flown. Interleaving reduces but does not remove
 session effects; repeat variance in the two-robot results chapter quantifies what remains.
 
-\paragraph{Simulation.} No thesis claim rests on simulation (Section~\ref{sec:setup-validity});
+\paragraph{Simulation.} Every statement about performance rests on real flights; the gains come from the
+tuning simulator (Section~\ref{sec:setup-sim});
 any simulation-only diagnosis (for example the choice of interaction model in the simulator) is
 mentioned only as implementation context, not as validation of a strategy.
 % CHANGED (P8-02): internal vocabulary.
@@ -140,41 +141,6 @@ mentioned only as implementation context, not as validation of a strategy.
 ``after data: mitigated / observed / not testable'' once the comparison is complete.}
 
 % NEW (P8-01): sections promised by Chapters 3 and 4.
-% -------------------------------------------------------------------------------------
-\section{The modelling assumptions, revisited}
-\label{sec:disc-assumptions}
-
-Chapter~\ref{ch:model} listed the assumptions the residual formulation rests on and where each is
-expected to fail (Table~\ref{tab:model-assumptions}), so that a negative result can be read as
-evidence about an assumption rather than as an unexplained failure. This section returns to each
-row: whether the data are consistent with it, contradict it, or cannot test it.
-
-\todo[color=red!25]{PLACEHOLDER: One paragraph per row of Table~\ref{tab:model-assumptions}, each
-naming the result that bears on it (null scenarios for model error; three-robot results for
-summation; prediction-off flights for the input set and the gate).}
-
-\section{The uncompensated moment residual}
-\label{sec:disc-moment}
-
-Every strategy compensates the residual force only and leaves the residual moment to the attitude
-loop (Section~\ref{sec:model-dynamics}). The cost of that choice is visible, if anywhere, in the
-attitude error and the control effort of the compensating strategies relative to Strategy~0.
-
-\todo[color=red!25]{PLACEHOLDER: Interpretation of $\lVert e_R\rVert$ and torque effort across
-strategies on the scenarios with lateral offset (A4, A5), where the interaction moment is expected
-to be largest.}
-
-\section{Frozen gains and the scope of the comparison}
-\label{sec:disc-frozen}
-
-% CHANGED (round 2, author decision 6; Strategy 4 renumbered).
-% CHANGED (round 4): tuned gains; Strategy 4 implemented.
-Strategies~0--3 share one controller, and each is tuned for itself (Section~\ref{sec:ctrl-fairness}).
-A difference between them is therefore a difference between switch combinations of that controller,
-each with its own gains, not between the families in the abstract. This section
-states what that implies for the generality of the ranking, what the interaction of the two
-estimates in Strategy~3 implies (Section~\ref{sec:ctrl-s3}), and what the second controller
-structure, Strategy~4, implies for the predictive family (Section~\ref{sec:ctrl-s4}).
-
-\todo[color=red!25]{PLACEHOLDER: Interpretation once the comparison exists; any cell flown with
-changed gains is reported here.}
+% REMOVED (2026-12-03, user decision, as in the official version): sections "The modelling assumptions,
+%   revisited" (sec:disc-assumptions), "The uncompensated moment residual" (sec:disc-moment) and "Frozen gains
+%   and the scope of the comparison" (sec:disc-frozen), each a short paragraph plus a placeholder.

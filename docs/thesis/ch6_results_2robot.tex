@@ -27,9 +27,8 @@ This chapter reports the first phase of the study, the systematic comparison on 
 team. Chapter~\ref{ch:setup}
 fixed the platform, scenarios, metrics and protocol; Chapter~\ref{ch:control}
 % CHANGED (round 4): all five strategies compared.
-defined Strategies~0--4, all of which are compared. The sections below follow the analysis
-from aggregate tracking metrics through control effort, the predictive residual path, and the
-attribution of effects to a loop, to a summary of when each strategy is preferable. Research
+defined Strategies~0--6, all of which are compared. The sections below follow the analysis
+from aggregate tracking metrics through control effort, the predictive residual path and the hybrid, to a summary of when each strategy is preferable. Research
 questions RQ1, RQ2 and RQ4 (Section~\ref{sec:intro-rq}) are answered primarily here; RQ3 is
 deferred to the multi-robot results chapter.
 The null scenarios that set the measurement floor are flown in the second phase. In this chapter the
@@ -46,14 +45,15 @@ per (scenario, strategy) cell as specified in Section~\ref{sec:setup-stats}.
 
 % CHANGED (round 2, author decision 3): nicknames and internal labels removed; D-05 content unchanged.
 The comparison flights use two brushless vehicles, the study vehicle in the lower position of
-vertical stacks and a second vehicle on top, with external pose from a four-camera OptiTrack system and
+vertical stacks and a second vehicle on top, with external pose from OptiTrack motion capture at \SI{100}{\hertz} and
 onboard logging at \SI{500}{\hertz} on micro-SD as the source of record (Section~\ref{sec:setup-platform}).
 Radio telemetry is for monitoring only; thesis metrics are computed from merged uSD logs after role
 alignment, using the same pipeline documented in Chapter~\ref{ch:setup}.
 
-Scenarios are drawn from the frozen formation library (Chapter~\ref{ch:setup}, Section~\ref{sec:setup-scenarios}):
-the training and comparison matrix prioritises vertical separation and downwash-dominated geometries (e.g.\ A1,
-A3, A4, A7); the null coplanar controls (C1--C3) that bound the measurement floor are flown in the
+The comparison scenarios and their settings are those fixed in Section~\ref{sec:setup-campaign},
+drawn from the frozen formation library (Section~\ref{sec:setup-scenarios}); the null coplanar controls
+% CHANGED (2026-12-03): no own scenario list here (was "e.g. A1, A3, A4, A7"); camera count removed until confirmed.
+ (C1--C3) that bound the measurement floor are flown in the
 second phase. Each
 % CHANGED (round 3, D-13 = (b)): C1-C3 in phase 2; the rest of this D-05 paragraph is unchanged.
 (scenario, strategy) cell is intended to be repeated $n$ times under interleaved runtime controller
@@ -62,7 +62,7 @@ selection so session effects do not align with strategy choice (Table~\ref{tab:s
 % CHANGED (round 4): Strategy 4 compared; gains from one tuning procedure.
 The compared set follows Chapter~\ref{ch:control}: Strategy~0 (uncompensated geometric baseline),
 Strategy~1 (INDI), Strategy~2 (geometric + learned residual) and Strategy~3 (INDI + learned
-residual), one controller, and Strategy~4 (FBL in three variants), a second controller structure;
+residual), one controller, and Strategies~4--6 (Nominal-FBL, ROM-FBL and Learned-FBL), a second controller structure;
 the gains of every controller are tuned by one procedure and frozen after the hardware gate.
 % CHANGED (round 2, author decision 1): strategy list; the rest of this D-05 paragraph is unchanged.
 The tables and figures in the following sections are reserved for the comparison flights.
@@ -183,25 +183,9 @@ than the measured residual itself cannot be expected to help, and a prediction-o
 within the provisional floor (Section~\ref{sec:setup-stats}) is reported as no improvement.
 
 % NEW (P6-04): the checks promised in Chapter 3 (Sec. model-sign) and Chapter 4 (Sec. ctrl-s1).
-\section{Loop attribution}
-\label{sec:res2-attribution}
+% REMOVED (2026-12-03, user decision, as in the official version): section "Loop attribution"
+%   (sec:res2-attribution), one paragraph and one placeholder table.
 
-% CHANGED (round 2; D-01 resolved): the controller subtracts the residual by construction, so the
-%   sign check becomes the expected direction of the Strategy 1 effect.
-Two checks connect the measured differences to the mechanisms of Chapters~\ref{ch:model}
-and~\ref{ch:control}. First, the direction of the effect: Chapter~\ref{ch:model} predicts that, with
-the residual subtracted, the formation-induced displacement in a quasi-static stack is smaller under
-Strategy~1 than under Strategy~0 during the transient, while the vertical integral that both share
-removes a constant offset in either. Second, the loop that carries an effect: the configurations
-with switch A or switch B alone (Section~\ref{sec:ctrl-runtime}) are diagnostic, not strategies,
-and are used only to attribute a Strategy~1 effect to the force or the moment term.
-
-\todo[color=red!25]{PLACEHOLDER: Table --- quasi-static stack (A1), separation error of Strategy~1
-against Strategy~0, with the expected direction stated before the data; diagnostic configurations
-reported separately and labelled as diagnostic.}
-
-% NEW (round 2, author decision 2): the hybrid is in the comparison; the label of the former slot is
-%   reused for its section.
 \section{Hybrid strategy (Strategy~3)}
 \label{sec:res2-hybrid}
 
@@ -245,7 +229,9 @@ entered without the statistical support of Section~\ref{sec:setup-stats}.}
     Strategy~1 (INDI) & --- & --- & --- & --- \\
     Strategy~2 (pred.\ + geo) & --- & --- & --- & --- \\
     Strategy~3 (INDI + pred.) & --- & --- & --- & --- \\
-    Strategy~4 (FBL) & --- & --- & --- & --- \\
+    Strategy~4 (Nominal-FBL) & --- & --- & --- & --- \\
+    Strategy~5 (ROM-FBL) & --- & --- & --- & --- \\
+    Strategy~6 (Learned-FBL) & --- & --- & --- & --- \\
     \bottomrule
   \end{tabular}
 \end{table}

@@ -107,8 +107,9 @@ exponential stability for initial attitude errors below \SI{90}{\degree}, and al
 exponential attractiveness below \SI{180}{\degree}. It is the controller three of the
 strategies compared in this thesis build upon, and the one used uncompensated as a reference
 condition. The attitude error function is that work's, verified equation-by-equation against its
-companion arXiv paper, of which version~4 is held~\cite{lee2010geometricse3}; the torque law implemented here is a
-\emph{reduced} form of it, and Chapter~\ref{ch:control} states exactly which terms differ.
+companion arXiv paper, of which version~4 is held~\cite{lee2010geometricse3}; the torque law flown here is
+that law with an added integral of the attitude error, and Chapter~\ref{ch:control} lists the deviations.
+% CHANGED (2026-12-03): was "a reduced form of it"; the code has every term of the law (controller_omar_indi.c:613-618; review R-004).
 % CHANGED (round 6): V1 closed. 90/180 degree regions checked against arXiv:1003.2005v1 (CDC title,
 %   Props. 2-3) and the v4 companion (Props. 3-4); the published IEEE version is not held.
 
@@ -119,7 +120,9 @@ Kumar~\cite{mellinger2011minsnap} showed this for the quadrotor and used it to p
 that minimise the integral of the squared snap, the derivative of position to which the inputs are
 algebraically related.
 % NEW (round 8): Mellinger and Kumar Sec. III (flatness, four flat outputs) and Sec. IV / conclusion
-%   (minimum-snap cost "meaningful since the input variables are algebraically related to the snap"). Tal and
+%   (minimum-snap cost "meaningful since the input variables are algebraically related to the snap").
+% CHANGED (2026-12-03): sentence start restored from the comment above (R-001).
+Tal and
 Karaman~\cite{tal2018indi} exploit this to track position and yaw derivatives up to fourth order,
 using flatness-derived feedforward for angular rate and angular acceleration in order to follow
 jerk and snap.
@@ -402,7 +405,9 @@ nominal model is a chain of equations, each driven by the next state, and lower-
 that the correction to the $k$-th equation depends only on the first $k$ states; the chain can then
 still be inverted from the flat output downwards, as for the nominal model.
 % NEW (round 8, review S-024): plain-words reading of Yang et al. Definition 2 (Delta_k depends on x_1..x_k) and
-%   the pure-feedback form; Theorem 2 (flatness preserved). The residual
+%   the pure-feedback form; Theorem 2 (flatness preserved).
+% CHANGED (2026-12-03): sentence start restored from the comment above (R-001).
+The residual
 there is a \emph{structured correction inside the state derivative} rather than a free
 six-degree-of-freedom wrench --- in their worked example it appears only in the velocity equation.
 Their validation is in simulation on a planar, two-dimensional quadrotor; there is no hardware, no
@@ -679,9 +684,9 @@ extreme learning machine, the radial-basis-function network and the echo state n
 own optima by Bayesian optimisation under otherwise consistent conditions, so that each operates
 near its best achievable performance. This thesis answers the same objection --- that an observed
 difference might reflect tuning effort rather than method --- by tuning every compared controller,
-each switch setting of the common controller as well as each variant of the second controller
-structure, with the same automatic procedure, rules and budget (Sections~\ref{sec:rw-tuning}
-and~\ref{sec:setup-tuning}); the gains are frozen before the comparison flights.
+each switch setting of the common controller as well as each strategy of the second controller
+structure, with the same automatic procedure, rules and budget (Section~\ref{sec:rw-tuning}
+and Chapter~\ref{ch:tuning}); the gains are frozen before the comparison flights.
 % CHANGED (round 5): every controller tuned for itself (decision of 11 Nov 2026).
 Section~\ref{sec:ctrl-fairness} states what that does and does not guarantee.
 % CHANGED (round 2, author decision 6): per-strategy tuning replaced by one shared gain set.
@@ -722,7 +727,9 @@ al.~\cite{gu2025comparative}, it is automatic: the hyperparameters of the parame
 set by Bayesian optimisation, so that no method depends on how much effort an expert spent on it,
 while the nominal controller is shared.
 % CHANGED (round 8): Gu et al. Sec. 5.1 / 5.5 ("To ensure a fair comparison, we employed BO to tune the
-%   hyperparameters of all parametric models"); the BO tunes estimators, not controller gains. Manual tuning is, in the words of von Prittwitz et al., ``inefficient and
+%   hyperparameters of all parametric models"); the BO tunes estimators, not controller gains.
+% CHANGED (2026-12-03): sentence start restored from the comment above (R-001).
+Manual tuning is, in the words of von Prittwitz et al., ``inefficient and
 expert-dependent''~\cite{vonprittwitz2024diffquad}. Two routes to automatic tuning are relevant
 here. Gradient-based methods differentiate the tracking error with respect to the gains and need a
 differentiable model of the controller and the vehicle; black-box methods need only a cost per
@@ -785,7 +792,7 @@ tuning to compare online estimators in simulation~\cite{gu2025comparative}; here
 controllers that are compared in flight. This thesis takes the co-tuning route of Krishna et al.,
 because it uses real flights of the controller being tuned and corrects the model between them,
 together with the tracking cost and the per-round limit on the gain change that Cheng et al.\ used
-on hardware~\cite{krishna2025diffcotune,cheng2024difftune}. Section~\ref{sec:setup-tuning}
+on hardware~\cite{krishna2025diffcotune,cheng2024difftune}. Chapter~\ref{ch:tuning}
 describes the procedure.
 % CHANGED (round 5): DiffCoTune is the tuning method (decision of 11 Nov 2026; protocol v2.1 of
 %   23 Nov 2026, docs/diffcotune_decisions_2026-11-23.md). DiffTune: loss ||p-p_bar||^2 + tr(I-R_bar^T R)/2
@@ -811,7 +818,7 @@ but comparable ones, and its reporting conventions --- improvements against each
 baseline, on its own platform, at its own separations --- make the comparison impossible to
 assemble after the fact. This thesis compares the uncompensated baseline, reactive compensation
 (INDI), predictive compensation (geometric+NN) and their hybrid (INDI+NN), and a
-feedback-linearising controller in three variants.
+feedback-linearising controller with three residual models (Strategies~4--6).
 % CHANGED (round 5): Strategy 4 in three variants.
 % CHANGED (round 4): FBL+NN implemented ("if it is implemented" removed).
 % CHANGED (round 2, author decision 2): the hybrid is in scope; the gap statement itself is D-03.

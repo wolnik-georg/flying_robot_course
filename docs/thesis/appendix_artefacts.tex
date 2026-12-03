@@ -15,12 +15,14 @@ digits of the SHA-256 of the file.
     \toprule
     Artefact & Where and what \\
     \midrule
-    Flight software & Crazyflie firmware with the common controller (one law, run-time switches) and the feedback-linearising controller; images used so far: \texttt{study\_tree\_v2} (\texttt{3ae7304a}), its logging variant (\texttt{4fa0a130}), \texttt{fbl\_v2b} (\texttt{87bd963e}) and \texttt{fbl\_v2b\_dshot} (\texttt{9e133f76}, rotor speeds from DShot telemetry) \\
+    Flight software & Crazyflie firmware with the common controller (one law, run-time switches) and the feedback-linearising controller; images used so far: \texttt{study\_tree\_v2} (\texttt{3ae7304a}), its logging variant (\texttt{4fa0a130}), \texttt{fbl\_v2b} (\texttt{87bd963e}) , \texttt{fbl\_v2b\_dshot} (\texttt{9e133f76}, rotor speeds from DShot telemetry) and \texttt{fbl\_v2b\_dshot\_usd128} (\texttt{a152c922}, the same with the larger logging configuration of \num{115} variables), which both vehicles carry now \\
+% CHANGED (2026-12-03): image a152c922 added (lab/SESSION_CARD_round1_fbl.md:33,56,62; desk_s1_gap/REPORT_80.md Sec. 1).
     Study image & \todo[inline]{CONFIRM-AFTER-DECISION (i): image and logging configuration of the comparison flights.} \\
     Learned model & deep-set weights \texttt{ns2\_v2}, fixed in the flight software \\
     Scenario library & Crazyswarm2 \texttt{formations/scenarios.py} (Table~\ref{tab:setup-scenarios}) \\
-    Simulator & package \texttt{frsim} (branch \texttt{simulator}); frozen base for the tuning, manifest \todo[inline]{after the freeze} \\
-    Gain tuning & \texttt{experiments/diffcotune/lab} (one round per call of \texttt{round.py}); protocol v2.1 \\
+    Simulator & package \texttt{frsim} (branch \texttt{simulator}); frozen for the tuning on 2 December 2026 as package \texttt{KD} (\texttt{FREEZE\_PACKAGE\_KD.json}, \texttt{71d07048}; sign-off record \texttt{FREEZE\_SIGNOFF\_KD.json}) \\
+% CHANGED (2026-12-03): freeze done (branch desk/s1-audit, experiments/desk_s1_gap/).
+    Gain tuning & \texttt{experiments/diffcotune/lab} (one round per call of \texttt{round.py}); protocol v2.1 with the round rules of 2 December 2026 (restricted fit, oscillation restart, flight voltage) \\
     Log processing & onboard logs merged and aligned per flight (Sec.~\ref{sec:setup-logging}) \\
     \bottomrule
   \end{tabular}
