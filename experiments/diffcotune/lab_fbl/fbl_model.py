@@ -34,6 +34,7 @@ import reference as R  # noqa: E402
 import s0_model as S0  # noqa: E402
 import s0_torch as T  # noqa: E402
 from frsim import config, controllers  # noqa: E402
+import crash_limit  # noqa: E402  USER DECISION 2026-12-03: crash tilt 70 deg for FBL as for S0-S3 (module docstring); frozen config.py untouched
 
 M, G = S0.M, S0.G
 J_PLANT = S0.J_PLANT

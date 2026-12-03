@@ -1,0 +1,6 @@
+frozen   : [["S1", "A8", 1.4952183259130019, 4.6155979204659365, 4.0704511479565175, 37.739879690817865, 49340.31155978913], ["S3", "A4", 0.9474635129361537, 4.63317136443
+mine (env unset)     IDENTICAL
+mine (variant both)  IDENTICAL
+mine (variant rom ): differs only in [('FBL', 'A1'), ('FBL', 'A4'), ('FBL', 'A8')] (selects the FBL variant, as intended)
+mine (variant base): differs only in [('FBL', 'A1'), ('FBL', 'A4'), ('FBL', 'A8')] (selects the FBL variant, as intended)
+EQ CHECK F5: IDENTICAL (S0-S3 and FBL default untouched; variants rom / base change FBL only)
