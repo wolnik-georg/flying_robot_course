@@ -17,7 +17,7 @@
  "keep": null,
  "history": [],
  "settings": {
-  "method": "ours",
+  "method": "ours21",
   "lr": 0.01,
   "epochs": 50,
   "best_iterate": true,
@@ -26,13 +26,15 @@
   "states": [
    "p",
    "v",
-   "q"
+   "q",
+   "w"
   ],
-  "gain_limit": 0.25,
+  "gain_limit": 0.1,
   "noise_seed_base": 6000,
   "n_noise_seeds": 2,
   "skip_last_fit": true,
   "n_rounds": 6,
+  "linear_limit": true,
   "grad_mode": "cfwd",
   "fix_rd": false,
   "fbl_variant": "base"
