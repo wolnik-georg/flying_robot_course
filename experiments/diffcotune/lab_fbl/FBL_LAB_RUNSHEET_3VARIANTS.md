@@ -23,7 +23,7 @@ export FR=$B/FBL$V/round_0/gains.yaml
 ```
 A. **Solo part** (cf_second off):
 1. CS2 stopped. In `$YAML` set `enabled: false` for cf_second BY HAND (there is no solo tool for FBL). `python3 flying_drone_stack/tools/lab_check_strategy.py <crazyswarm2 dir>`.
-2. `python3 $B/apply_gains_fbl.py merge --fragment $FR --yaml $YAML` then `cp $YAML.new $YAML` (it checks that only the cf5 `ctrlFbl` block changed; `en/inner/dw_en/nn_en` are written as floats, harmless).
+2. `python3 $B/apply_gains_fbl.py merge --fragment $FR --yaml $YAML` then `cp $YAML.new $YAML` (it checks that only the cf5 `ctrlFbl` block changed; `en/inner/dw_en/nn_en` are written as integers since 5 Dec; the earlier float output made the CS2 server crash on launch with `ParameterTypeException: expected [integer] got [double]`).
 3. **Prime cf5** (CS2 stopped; after EVERY cf5 power cycle = every battery swap): `python3 $B/session_helpers/fbl_prime_v2b.py prime --uri $CF5 --fragment $FR`
 4. Launch CS2, then stop CS2, then read back on a fresh connection: `python3 $B/apply_gains_fbl.py readback --uri $CF5 --fragment $FR` (must show en 1, inner 1, cd 0.55, dw_en / nn_en of the variant, the 6 gains, `stabilizer.controller` 9). Relaunch CS2.
 5. Flights 1-3 (cf5 only):

@@ -12,6 +12,19 @@ import apply_gains as AG  # noqa: E402
 
 AG.GROUP = 'ctrlFbl'
 
+# 5 Dec 2026 (lab): the ctrlFbl switches en / inner / dw_en / nn_en are integer firmware parameters. apply_gains.merge_text writes every value as a float
+# ("0.0"), and the CS2 server then dies on launch with rclcpp::ParameterTypeException "expected [integer] got [double]". The merged text gets the four switches back as integers.
+import re  # noqa: E402
+_merge_text_float = AG.merge_text
+
+
+def _merge_text_int_switches(*args, **kw):
+    text = _merge_text_float(*args, **kw)
+    return re.sub(r'(?m)^(\s+(?:en|inner|dw_en|nn_en):\s*)(\d+)\.0(\s*(?:#.*)?)$', r'\1\2\3', text)
+
+
+AG.merge_text = _merge_text_int_switches
+
 
 def cmd_readback(a):
     gains = AG.load_fragment(a.fragment)
