@@ -1,41 +1,45 @@
-venv) flyingrobots@flightcontrol1:~/georg/flying_robot_course$ experiments/diffcotune/lab/lab_run.sh solo S2 2
+env) flyingrobots@flightcontrol1:~/georg/ros2_ws$ ros2 launch crazyflie launch.py
+[INFO] [launch]: All log files can be found below /home/flyingrobots/.ros/log/2026-12-05-16-38-40-150944-flightcontrol1-1336819
+[INFO] [launch]: Default logging verbosity is set to INFO
+/opt/ros/jazzy/lib/python3.12/site-packages/launch/conditions/launch_configuration_equals.py:53: UserWarning: The 'LaunchConfigurationEquals' and 'LaunchConfigurationNotEquals' Conditions are  deprecated. Use the 'EqualsSubstitution' and 'NotEqualsSubstitution' substitutions instead! E.g.:
+  IfCondition(
+  	EqualsSubstitution(LaunchConfiguration('some_launch_arg'), "some_equality_check")
+  )
+  warnings.warn(
+[INFO] [motion_capture_tracking_node-1]: process started with pid [1336822]
+[INFO] [crazyflie_server-2]: process started with pid [1336823]
+[INFO] [teleop-3]: process started with pid [1336824]
+[INFO] [joy_node-4]: process started with pid [1336825]
+[INFO] [gui.py-5]: process started with pid [1336826]
+[teleop-3] [INFO] [1796485120.271011926] [teleop]: Mode changed to high_level
+[crazyflie_server-2] [INFO] [1796485120.271901472] [crazyflie_server]: CS2_CONNECT_PARAM_PACE_V1 connect-param pacing: ENABLED (150ms per firmware_params write on connect)
+[motion_capture_tracking_node-1] logClouds=0
+[crazyflie_server-2] [INFO] [1796485120.283068302] [crazyflie_server]: [cf5] Requesting parameters...
+[crazyflie_server-2] [INFO] [1796485120.289078066] [crazyflie_server]: [cf5] Param TOC: 463 entries with CRC 3198878159
+[crazyflie_server-2] [INFO] [1796485120.289105622] [crazyflie_server]: [cf5] Param TOC: found cache.
+[crazyflie_server-2] [INFO] [1796485120.300740063] [crazyflie_server]: [cf5] reqParamTOC: 0.020410 s (463 params)
+[crazyflie_server-2] [INFO] [1796485120.300789142] [crazyflie_server]: [cf5] connect-param pacing: ENABLED (150ms) applying 60 firmware_params from yaml
+[crazyflie_server-2] [INFO] [1796485120.300805987] [crazyflie_server]: [cf5] Update parameter "commander.enHighLevel" to 1
+[crazyflie_server-2] [INFO] [1796485120.450887821] [crazyflie_server]: [cf5] Update parameter "ctrlFbl.cd" to 0.550000
+[joy_node-4] [INFO] [1796485120.479750902] [joy_node]: Opened joystick: Xbox 360 Controller.  deadzone: 0.050000
+[crazyflie_server-2] [INFO] [1796485120.600996875] [crazyflie_server]: [cf5] Update parameter "ctrlFbl.dw_en" to 0.000000
+[crazyflie_server-2] terminate called after throwing an instance of 'rclcpp::ParameterTypeException'
+[crazyflie_server-2]   what():  expected [integer] got [double]
+[ERROR] [crazyflie_server-2]: process has died [pid 1336823, exit code -6, cmd '/home/flyingrobots/georg/ros2_ws/install/crazyflie/lib/crazyflie/crazyflie_server --ros-args -r __node:=crazyflie_server --params-file /tmp/launch_params_4q38nu3k --params-file /tmp/launch_params_sw6akxe8'].
+^C[WARNING] [launch]: user interrupted with ctrl-c (SIGINT)
+[motion_capture_tracking_node-1] [INFO] [1796485127.572206477] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[motion_capture_tracking_node-1] terminate called after throwing an instance of 'boost::wrapexcept<boost::system::system_error>'
+[motion_capture_tracking_node-1]   what():  receive_from: Interrupted system call [system:4 at /usr/include/boost/asio/detail/reactive_socket_service.hpp:378 in function 'receive_from']
+[teleop-3] [INFO] [1796485127.572327613] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[joy_node-4] [INFO] [1796485127.572355216] [rclcpp]: signal_handler(SIGINT/SIGTERM)
+[INFO] [teleop-3]: process has finished cleanly [pid 1336824]
+[INFO] [joy_node-4]: process has finished cleanly [pid 1336825]
+[INFO] [gui.py-5]: process has finished cleanly [pid 1336826]
+^C[WARNING] [launch]: user interrupted with ctrl-c (SIGINT) again, ignoring...
+[ERROR] [motion_capture_tracking_node-1]: process has died [pid 1336822, exit code -6, cmd '/home/flyingrobots/georg/ros2_ws/install/motion_capture_tracking/lib/motion_capture_tracking/motion_capture_tracking_node --ros-args -r __node:=motion_capture_tracking --params-file /tmp/launch_params_9o6ett0_'].
+(venv) flyingrobots@flightcontrol1:~/georg/ros2_ws$ ^C
+(venv) flyingrobots@flightcontrol1:~/georg/ros2_ws$ ^C
+(venv) flyingrobots@flightcontrol1:~/georg/ros2_ws$ ^C
+(venv) flyingrobots@flightcontrol1:~/georg/ros2_ws$ ^C
+(venv) flyingrobots@flightcontrol1:~/georg/ros2_ws$ 
 
-=== SOLO SWITCH S2 round 2 (cf_second disabled)
-/home/flyingrobots/georg/ros2_ws/src/crazyswarm2/crazyflie/config/crazyflies.yaml: cf5 indi 0, rnn.en 1, cf_second disabled (solo) -> strategy S2
-repo   : /home/flyingrobots/georg/ros2_ws/src/crazyswarm2
-HEAD   : 71219f3 19:35 crazyflie_server: forward runtime params (<cf>.params.* / all.params.*) from the post-set callback instead of the node's own /parameter_events
-yaml   : /home/flyingrobots/georg/ros2_ws/src/crazyswarm2/crazyflie/config/crazyflies.yaml  (LOCALLY MODIFIED: M crazyflie/config/crazyflies.yaml)
-cf5      : enabled true | controller 9 (line 203) | ctrlOmarIndi.indi 0 (line 239) | rnn.en 1 (line 260) | ctrlFbl.en None preset None
-cf_second: enabled false | controller 9 (line 171) | ctrlOmarIndi.indi 0 (line 177) | rnn.en 0 (line 180) | ctrlFbl.en None preset None
-bottom drone cf5 in the yaml  => S2 geometric + NS2
-
-installed copies of crazyflies.yaml (what `ros2 launch` may actually read):
-  symlink identical to source  /home/flyingrobots/georg/ros2_ws/install/crazyflie/share/crazyflie/config/crazyflies.yaml
->>> Launch CS2, wait for cf5, then STOP CS2 again (for the readback) [Enter = go, Ctrl-C = stop] 
-Error no LogEntry to handle id=5
-Error no LogEntry to handle id=6
-  Kpos_Px    fragment 7.4686728      firmware 6.861757278442383 MISMATCH
-  Kpos_Py    fragment 7.4686728      firmware 6.861757278442383 MISMATCH
-  Kpos_Pz    fragment 4.9450852      firmware 9.005143165588379 MISMATCH
-  Kpos_Dx    fragment 4.0681502      firmware 4.730329990386963 MISMATCH
-  Kpos_Dy    fragment 4.0681502      firmware 4.730329990386963 MISMATCH
-  Kpos_Dz    fragment 4.1917533      firmware 6.1353325843811035 MISMATCH
-  Kpos_Iz    fragment 2.34375        firmware 2.34375        ok
-  KR_x       fragment 0.0109375      firmware 0.010509311221539974 MISMATCH
-  KR_y       fragment 0.0109375      firmware 0.010509311221539974 MISMATCH
-  KR_z       fragment 0.0086795617   firmware 0.005849016830325127 MISMATCH
-  Kw_x       fragment 0.0010310829   firmware 0.0010190540924668312 MISMATCH
-  Kw_y       fragment 0.0010310829   firmware 0.0010190540924668312 MISMATCH
-  Kw_z       fragment 0.0017070049   firmware 0.001349781989119947 MISMATCH
-  KI_x       fragment 0.032528875    firmware 0.030698703601956367 MISMATCH
-  KI_y       fragment 0.032528875    firmware 0.030698703601956367 MISMATCH
-  stabilizer.controller      9.0
-  ctrlOmarIndi.indi          0.0
-  rnn.en                     1.0
-  switch stabilizer.controller    firmware 9      wanted 9   ok
-  switch ctrlOmarIndi.indi        firmware 0      wanted 0   ok
-  switch rnn.en                   firmware 1      wanted 1   ok
-FAIL: do not fly this round; tell Claude
-STOP: READBACK MISMATCH: do not fly
-15:10:34  STOP: READBACK MISMATCH: do not fly
-(venv) flyingrobots@flightcontrol1:~/georg/flying_robot_course$ 
