@@ -1,5 +1,5 @@
 # FBL lab session helper. Usage on the lab PC:   source experiments/diffcotune/lab_fbl/fbl_session.sh
-# Then:  fbl_bench | fbl_switch <base|rom|both> <solo|duo> | fbl_prime | fbl_fly <hover|circle|fig8|a4|a8|a1>
+# Then:  fbl_bench | fbl_switch <base|rom|both> <solo|duo> [round, default 0] | fbl_prime | fbl_fly <hover|circle|fig8|a4|a8|a1>
 # FBL_DRY=1 prints the hardware commands instead of running them (desk test).
 export B=experiments/diffcotune/lab_fbl
 export CF5=radio://0/80/2M/E7E7E7BB02 CF2=radio://0/80/2M/E7E7E7E7E9
@@ -26,27 +26,27 @@ else: L[j] = new; open(p, 'w').write('\n'.join(L)); print('cf_second enabled:', 
 PY
 }
 
-fbl_switch() {   # fbl_switch base|rom|both solo|duo   (CS2 stopped; afterwards launch CS2 as usual)
-  local V=$1 M=$2
+fbl_switch() {   # fbl_switch base|rom|both solo|duo [round]   (CS2 stopped; afterwards launch CS2 as usual)
+  local V=$1 M=$2 RN=${3:-0}
   case "$V" in base|rom|both) ;; *) echo "usage: fbl_switch <base|rom|both> <solo|duo>"; return 1;; esac
   case "$M" in solo|duo) ;; *) echo "usage: fbl_switch <base|rom|both> <solo|duo>"; return 1;; esac
   _fbl_cs2_off || return 1
-  local FR=$B/FBL$V/round_0/gains.yaml
+  local FR=$B/FBL$V/round_$RN/gains.yaml
   [ -f "$FR" ] || { echo "missing $FR (git pull?)"; return 1; }
   if [ "$M" = solo ]; then _fbl_set_cf2 false; else _fbl_set_cf2 true; fi || return 1
   python3 $B/apply_gains_fbl.py merge --fragment $FR --yaml $YAML || return 1
   if [ -n "$FBL_DRY" ]; then echo "[dry] cp $YAML.new $YAML"; else cp "$YAML.new" "$YAML" || return 1; fi
-  echo $V > $FBL_STATE
+  echo "$V $RN" > $FBL_STATE
   _fbl_run python3 $B/session_helpers/fbl_prime_v2b.py prime --uri $CF5 --fragment $FR || return 1
   _fbl_run python3 $B/apply_gains_fbl.py readback --uri $CF5 --fragment $FR || return 1
-  echo "== FBL $V ($M) ready. Launch CS2 now, then fly. After every cf5 battery swap: stop CS2, fbl_prime, launch CS2."
+  echo "== FBL $V round $RN ($M) ready. Launch CS2 now, then fly. After every cf5 battery swap: stop CS2, fbl_prime, launch CS2."
 }
 
 fbl_prime() {   # after every cf5 power cycle (battery swap), CS2 stopped
-  local V=$(cat $FBL_STATE 2>/dev/null); [ -n "$V" ] || { echo "run fbl_switch first"; return 1; }
+  local V RN; read V RN < $FBL_STATE 2>/dev/null; [ -n "$V" ] || { echo "run fbl_switch first"; return 1; }
   _fbl_cs2_off || return 1
-  local FR=$B/FBL$V/round_0/gains.yaml
-  _fbl_run python3 $B/session_helpers/fbl_prime_v2b.py prime --uri $CF5 --fragment $FR && _fbl_run python3 $B/apply_gains_fbl.py readback --uri $CF5 --fragment $FR && echo "== primed ($V). Launch CS2."
+  local FR=$B/FBL$V/round_${RN:-0}/gains.yaml
+  _fbl_run python3 $B/session_helpers/fbl_prime_v2b.py prime --uri $CF5 --fragment $FR && _fbl_run python3 $B/apply_gains_fbl.py readback --uri $CF5 --fragment $FR && echo "== primed ($V round ${RN:-0}). Launch CS2."
 }
 
 fbl_fly() {   # CS2 running; hover/circle/fig8 = solo (cf_second off), a4/a8/a1 = duo
@@ -61,4 +61,4 @@ fbl_fly() {   # CS2 running; hover/circle/fig8 = solo (cf_second off), a4/a8/a1 
   esac
 }
 echo "FBL helpers loaded. YAML=$YAML"
-echo "  fbl_bench | fbl_switch <base|rom|both> <solo|duo> | fbl_prime | fbl_fly <hover|circle|fig8|a4|a8|a1>"
+echo "  fbl_bench | fbl_switch <base|rom|both> <solo|duo> [round] | fbl_prime | fbl_fly <hover|circle|fig8|a4|a8|a1>"
