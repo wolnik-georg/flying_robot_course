@@ -13,6 +13,7 @@ from pathlib import Path
 import numpy as np
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent)); sys.path.insert(0, str(HERE.parent / 'dryrun')); sys.path.insert(0, str(HERE))          # lab_fbl bundle
+import crash_limit  # noqa  USER DECISION 2026-12-03: crash tilt 70 deg for FBL as for S0-S3 (preview workers import this module)
 PREVIEW_SEEDS = (2000, 2001); TILT_DEG = 25.0; TILT_S = 0.5; FLOOR_Z = 0.25; WORSE_FACTOR = 1.5; WORSE_ABS_CM = 2.0
 
 

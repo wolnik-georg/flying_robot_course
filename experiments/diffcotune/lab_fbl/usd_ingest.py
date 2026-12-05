@@ -25,11 +25,13 @@ import numpy as np
 
 import ingest
 import reference as R
+import costs as COSTS
 from frsim import config
+import crash_limit  # noqa  USER DECISION 2026-12-03: crash tilt 70 deg for FBL as for S0-S3
 
 BOTTOM_PREFIX = 'cf5'
 import os
-CRASH_KEY = 'fbl' if os.environ.get('DIFFCOTUNE_CONTROLLER') == 'FBL' else 'tree'          # Stage F2 (decision D7): FBL crash limit 45 deg (frsim config.CRASH_TILT_DEG['fbl']); S0-S3 unchanged
+CRASH_KEY = 'tree'          # USER DECISION 2026-12-03 (final): the crash limit is 70 deg for every controller (FBL too); before: 'fbl' (45 deg) for FBL
 TWO_DRONE = ('A1', 'A4', 'A8')
 GAP_MS = 3.0            # check_usd_log_quality.py: a sample gap is dt > 3 ms ...
 GAP_FRACTION = 0.001    # ... and more than 0.1 % of the samples is "the card cannot keep up"
@@ -267,6 +269,9 @@ def ingest_flight(path, scenario, cell, top_from_log=False, rotate_deg=None, lag
                reference_check_raw=reference_check(fl, ref), reference_check=reference_check(fl, ref, frame if align else None), flags=flight_flags(tr, ref))
     c, cz = real_cost(tr, ref)
     out.update(cost_m2=c, z_cost_m2=cz, rms3d_cm=100 * c ** 0.5, usable=gate['ok'] and not np.isnan(c))
+    if COSTS.TASK_FORM == 'att':          # Protocol v2 (ours2): the cost of the round is ||p - p*||^2 + tr(I - R*^T R)/2; the 3-D position RMS stays the position part
+        tc = COSTS.trace_cost(tr, ref, ref.scenario_s)
+        out.update(cost_m2=tc['cost'], pos_cost_m2=tc['pos'], att_cost=tc['att'], z_cost_m2=tc['z'], rms3d_cm=100 * tc['pos'] ** 0.5, usable=gate['ok'] and not np.isnan(tc['cost']))
     return out
 
 
