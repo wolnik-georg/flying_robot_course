@@ -1,0 +1,107 @@
+--- a/experiments/diffcotune/fbl_model.py
++++ b/experiments/diffcotune/fbl_model.py
+@@ -52,7 +52,7 @@
+ DT_PID = 2e-3                                                             # dt of the stock rate / yaw PIDs
+ ROM_ARM, ROM_RHO, ROM_G, ROM_BD, ROM_Z0C, ROM_ALPHA, ROM_S, ROM_RPROP, ROM_NG = 0.050, 1.293, 9.81, 6.84, 3.08, 0.414213562, 0.0997, 0.0225, 10
+ ROM_COS = [1.0, 7.660444431e-01, 1.736481777e-01, -5.0e-01, -9.396926208e-01, -9.396926208e-01, -5.0e-01, 1.736481777e-01, 7.660444431e-01, 1.0]
+-BETA_ABG, GAMMA_ABG, C_D = 0.4, 0.1, 0.55          # firmware beta, gamma (fbl.beta, fbl.gamma defaults); C_D as controllers.configure sets it
++BETA_ABG, GAMMA_ABG, C_D = 0.4, 0.1, 0.50          # firmware beta, gamma (fbl.beta, fbl.gamma defaults); C_D as controllers.configure sets it
+ THRUST_MAX_N = 0.2; MAX_THRUST = 4 * THRUST_MAX_N; U16 = 65535.0; IDLE_COUNTS = 7000.0
+ RATE_KP, RATE_KI, RATE_KD, RATE_IL = (200.0, 200.0, 120.0), (400.0, 400.0, 16.7), (2.5, 2.5, 0.0), (33.3, 33.3, 166.7)
+ YAW_KP, YAW_KI, YAW_KD, YAW_IL = 6.0, 1.0, 0.35, 360.0
+@@ -62,8 +62,8 @@
+ _FR = 1000.0 / 80.0; _OHM = math.tan(math.pi / _FR); _C = 1.0 + 2.0 * math.cos(math.pi / 4.0) * _OHM + _OHM * _OHM
+ LPF_B0 = _OHM * _OHM / _C; LPF_B1 = 2.0 * LPF_B0; LPF_A1 = 2.0 * (_OHM * _OHM - 1.0) / _C; LPF_A2 = (1.0 - 2.0 * math.cos(math.pi / 4.0) * _OHM + _OHM * _OHM) / _C   # filter.c lpf2pSetCutoffFreq
+ NFS = 29                                                                  # fst: vel_est 0:3, acc_est 3:6, int_err 6:9, init 9, peer_prev 10:13, peer_vel 13:16, peer_pos 16:19, peer_cnt 19, yaw_sp 20, rate_int 21:24, rate_prev 24:27, yaw_int 27, yaw_prev 28
+-NN = dict(w1=[[0.869367301, -0.0794358477], [-2.96447873, 0.502544641], [0.36294508, -0.348767281], [-0.80364579, -0.399012148]], b1=[-0.0260919183, -0.538594186, 0.26444912, 0.0790786892],
+-          w2=[[-0.278275579, -0.596521318, -0.445636719, -0.226835236], [0.238675922, 0.184005216, -0.162619084, -0.501317501], [-0.832299173, -0.86985296, -0.501201808, 0.467404276]], b2=[-0.35890916, -0.0474214554, -0.237855569])
++NN = dict(w1=[[-2.69519949, 0.103388652], [-0.459309131, -0.318843156], [-0.427995592, -0.880783081], [0.236820161, 0.232925057]], b1=[-0.511568427, -0.114528865, 0.107515834, 0.101733923],
++          w2=[[-0.00934791937, 0.0112318117, -0.564022362, 0.0552367009], [-0.0742920786, 0.068966493, 0.186645389, -0.00772677828], [-1.1559484, 0.542162955, 0.89252764, -0.319223821]], b2=[-0.228486344, 0.0548901111, -0.125235096])
+ 
+ 
+ RAW_MIX = False                                                          # F4 opt-in switch, set by fbl_model_r33.py
+--- a/experiments/diffcotune/lab_fbl/fbl_model.py
++++ b/experiments/diffcotune/lab_fbl/fbl_model.py
+@@ -53,7 +53,7 @@
+ DT_PID = 2e-3                                                             # dt of the stock rate / yaw PIDs
+ ROM_ARM, ROM_RHO, ROM_G, ROM_BD, ROM_Z0C, ROM_ALPHA, ROM_S, ROM_RPROP, ROM_NG = 0.050, 1.293, 9.81, 6.84, 3.08, 0.414213562, 0.0997, 0.0225, 10
+ ROM_COS = [1.0, 7.660444431e-01, 1.736481777e-01, -5.0e-01, -9.396926208e-01, -9.396926208e-01, -5.0e-01, 1.736481777e-01, 7.660444431e-01, 1.0]
+-BETA_ABG, GAMMA_ABG, C_D = 0.4, 0.1, 0.55          # firmware beta, gamma (fbl.beta, fbl.gamma defaults); C_D as controllers.configure sets it
++BETA_ABG, GAMMA_ABG, C_D = 0.4, 0.1, 0.50          # firmware beta, gamma (fbl.beta, fbl.gamma defaults); C_D as controllers.configure sets it
+ THRUST_MAX_N = 0.2; MAX_THRUST = 4 * THRUST_MAX_N; U16 = 65535.0; IDLE_COUNTS = 7000.0
+ RATE_KP, RATE_KI, RATE_KD, RATE_IL = (200.0, 200.0, 120.0), (400.0, 400.0, 16.7), (2.5, 2.5, 0.0), (33.3, 33.3, 166.7)
+ YAW_KP, YAW_KI, YAW_KD, YAW_IL = 6.0, 1.0, 0.35, 360.0
+@@ -63,8 +63,8 @@
+ _FR = 1000.0 / 80.0; _OHM = math.tan(math.pi / _FR); _C = 1.0 + 2.0 * math.cos(math.pi / 4.0) * _OHM + _OHM * _OHM
+ LPF_B0 = _OHM * _OHM / _C; LPF_B1 = 2.0 * LPF_B0; LPF_A1 = 2.0 * (_OHM * _OHM - 1.0) / _C; LPF_A2 = (1.0 - 2.0 * math.cos(math.pi / 4.0) * _OHM + _OHM * _OHM) / _C   # filter.c lpf2pSetCutoffFreq
+ NFS = 29                                                                  # fst: vel_est 0:3, acc_est 3:6, int_err 6:9, init 9, peer_prev 10:13, peer_vel 13:16, peer_pos 16:19, peer_cnt 19, yaw_sp 20, rate_int 21:24, rate_prev 24:27, yaw_int 27, yaw_prev 28
+-NN = dict(w1=[[0.869367301, -0.0794358477], [-2.96447873, 0.502544641], [0.36294508, -0.348767281], [-0.80364579, -0.399012148]], b1=[-0.0260919183, -0.538594186, 0.26444912, 0.0790786892],
+-          w2=[[-0.278275579, -0.596521318, -0.445636719, -0.226835236], [0.238675922, 0.184005216, -0.162619084, -0.501317501], [-0.832299173, -0.86985296, -0.501201808, 0.467404276]], b2=[-0.35890916, -0.0474214554, -0.237855569])
++NN = dict(w1=[[-2.69519949, 0.103388652], [-0.459309131, -0.318843156], [-0.427995592, -0.880783081], [0.236820161, 0.232925057]], b1=[-0.511568427, -0.114528865, 0.107515834, 0.101733923],
++          w2=[[-0.00934791937, 0.0112318117, -0.564022362, 0.0552367009], [-0.0742920786, 0.068966493, 0.186645389, -0.00772677828], [-1.1559484, 0.542162955, 0.89252764, -0.319223821]], b2=[-0.228486344, 0.0548901111, -0.125235096])
+ 
+ 
+ RAW_MIX = False                                                          # F4 opt-in switch, set by fbl_model_r33.py
+--- a/simulator/frsim/controllers.py
++++ b/simulator/frsim/controllers.py
+@@ -130,7 +130,7 @@
+     omar.fbl.inner = 1  # stock rate loop inside FBL, flown from takeoff to landing
+     omar.fbl.abg_on_new = 0
+     omar.fbl.nn_en = 1  # 4-neuron force network of the FBL residual on
+-    omar.fbl.c_d = 0.55  # drag coefficient of the FBL residual model
++    omar.fbl.c_d = 0.50  # drag coefficient of the FBL residual model
+     _fbl_variant = os.environ.get('FRSIM_FBL_VARIANT', 'both')  # Stage F1 (DiffCoTune FBL): base = no residual, rom = ROM only, both = ROM + net (default, unchanged)
+     if _fbl_variant != 'both':
+         omar.fbl.dw_en = 0 if _fbl_variant == 'base' else 1
+--- a/experiments/diffcotune/lab_fbl/round.py
++++ b/experiments/diffcotune/lab_fbl/round.py
+@@ -64,7 +64,7 @@
+ # Stage F2: FBL gains -> firmware parameters of the ctrlFbl group (controller_omar_indi.c PARAM_GROUP ctrlFbl); kr_xy / kr_z are not tuned and not written (unused with inner 1); the variant switches per block
+ FBL_GAIN_PARAMS = [('kp_xy', ['kp_xy']), ('kv_xy', ['kv_xy']), ('ki_xy', ['ki_xy']), ('kp_z', ['kp_z']), ('kv_z', ['kv_z']), ('ki_z', ['ki_z'])]
+ FBL_SWITCHES = {'base': (0, 0), 'rom': (1, 0), 'both': (1, 1)}          # variant -> (dw_en, nn_en)
+-FBL_FIXED_PARAMS = [('en', 1), ('inner', 1), ('cd', 0.55)]          # as the crazyswarm2 branch study_FBL_stock (en 1, inner 1, cd 0.55)
++FBL_FIXED_PARAMS = [('en', 1), ('inner', 1), ('cd', 0.50)]          # as the crazyswarm2 branch study_FBL_stock (en 1, inner 1, cd 0.55)
+ if _ctrl == 'FBL': GAIN_PARAMS = FBL_GAIN_PARAMS
+ ROBOT = 'cf5'          # the study drone (crazyflies.yaml: cf5 = bottom, scored)
+ # the peer input of the S0 model: the LOGGED top-drone path for the two-drone tuning scenarios (decision 13 Nov: on 23 Oct A1 it moves the model from 10.1 to 20.4-20.7 cm against the real 20.5-22.1 cm)
+--- a/experiments/diffcotune/lab_fbl/preflight.py
++++ b/experiments/diffcotune/lab_fbl/preflight.py
+@@ -78,7 +78,7 @@
+         if ctrl == 'FBL':          # Stage F2: the FBL fragment = ctrlFbl en 1, inner 1, cd 0.55, dw_en / nn_en of the variant, the 6 gains = preset 1 (FBL_DEFAULT_GAINS)
+             import apply_gains_fbl_shim as AGF  # noqa
+             g = AGF.AG.load_fragment(rd / 'gains.yaml'); dflt = {p: float(L.GAIN_DEFAULT[i]) for i, (n, ps) in enumerate(RD.GAIN_PARAMS) for p in ps}; dw, nn = RD.FBL_SWITCHES[RD.FBL_VARIANT]
+-            fixed = dict(en=1.0, inner=1.0, cd=0.55, dw_en=float(dw), nn_en=float(nn))
++            fixed = dict(en=1.0, inner=1.0, cd=0.50, dw_en=float(dw), nn_en=float(nn))
+             res(all(abs(g[k] - v) <= 1e-12 * abs(v) for k, v in dflt.items()) and all(g.get(k) == v for k, v in fixed.items()) and len(g) == 11 and 'kr_xy' not in g, '3b FBL fragment = preset 1 + switches', 'variant %s: %d values: 6 gains = FBL_DEFAULT_GAINS, en 1, inner 1, cd 0.55, dw_en %d, nn_en %d, no kr' % (RD.FBL_VARIANT, len(g), dw, nn))
+         else:
+             g = AG.load_fragment(rd / 'gains.yaml'); dflt = {p: float(L.GAIN_DEFAULT[i]) for i, (n, ps) in enumerate(RD.GAIN_PARAMS) for p in ps}
+@@ -170,10 +170,10 @@
+         r = subprocess.run(['git', '-C', str(repo), 'show', 'study_FBL_stock:crazyflie/config/crazyflies.yaml'], capture_output=True, text=True)
+         if r.returncode == 0:
+             c = _y.safe_load(r.stdout)['robots']['cf5']['firmware_params']; f = c.get('ctrlFbl', {})
+-            res(f.get('en') == 1 and f.get('inner') == 1 and abs(float(f.get('cd', 0)) - 0.55) < 1e-9, '8c yaml of branch study_FBL_stock', 'cf5 ctrlFbl en %s, inner %s, cd %s (read only); the yaml values nn_en %s / dw_en %s are replaced by the fragment of the variant' % (f.get('en'), f.get('inner'), f.get('cd'), f.get('nn_en'), f.get('dw_en')))
++            res(f.get('en') == 1 and f.get('inner') == 1 and abs(float(f.get('cd', 0)) - 0.50) < 1e-9, '8c yaml of branch study_FBL_stock', 'cf5 ctrlFbl en %s, inner %s, cd %s (read only); the yaml values nn_en %s / dw_en %s are replaced by the fragment of the variant' % (f.get('en'), f.get('inner'), f.get('cd'), f.get('nn_en'), f.get('dw_en')))
+         else: res(False, '8c yaml of branch study_FBL_stock', 'git show failed: ' + r.stderr.strip()[:100], note=True)
+     else: res(False, '8c yaml of branch study_FBL_stock', 'crazyswarm2 repo not found at %s' % repo, note=True)
+-    root = Path.home() / 'Desktop' / 'flying_robot_course'; art = root / 'flying_drone_stack' / 'firmware_app' / 'build_artifacts'; img = art / 'fbl_v2b_dshot_usd128_candidate.bin'; shaf = art / 'fbl_v2b_dshot_usd128_candidate.sha256'; IMG_SHA = 'a152c92219fc15f2d6bb12532714248eb27c293dcf07b4680b54c19eb4f86d06'          # image on both drones (planning agent 3 Dec): fbl_v2b + DShot + usd128
++    root = Path.home() / 'Desktop' / 'flying_robot_course'; art = root / 'flying_drone_stack' / 'firmware_app' / 'build_artifacts'; img = art / 'fbl_v2b_dshot_usd128_nnr01_candidate.bin'; shaf = art / 'fbl_v2b_dshot_usd128_nnr01_candidate.sha256'; IMG_SHA = '460752948c2518ba005e59e984395a77cbb13eccba4fb95a256c0b8cc64fe011'          # image on both drones (planning agent 3 Dec): fbl_v2b + DShot + usd128
+     if img.exists() and shaf.exists():
+         h = hashlib.sha256(img.read_bytes()).hexdigest(); want = shaf.read_text().split()[0]
+         res(h == want == IMG_SHA, '8d image on the drones (a152c922, fbl_v2b_dshot_usd128_candidate.bin)', 'sha256 %s %s the .sha256 file and %s the expected a152c922...; which image the drones run is confirmed in the lab by fbl_bench_check_v2.py (t_us_max)' % (h[:12], '=' if h == want else '!=', '=' if h == IMG_SHA else '!='))
+--- a/simulator/_build/crazyflie-firmware/src/modules/src/fbl_nn_weights.c
++++ b/simulator/_build/crazyflie-firmware/src/modules/src/fbl_nn_weights.c
+@@ -1,9 +1,9 @@
+-/* Generated by experiments/fbl/stage3_port/export_fbl_nn_weights.py from knode_s0977_h4.pth (sha256 630683f816a538e2), tag knode_s0977_h4_cd0.55. Do not edit. */
++/* Generated by experiments/fbl/stage3_port/export_fbl_nn_weights.py from knode_fblbase_r01_cd0.500_s3.pth (sha256 bf8175573e0b280c), tag knode_fblbase_r01_cd0.500_s3_cd0.50. Do not edit. */
+ #include "fbl_residual.h"
+ const fbl_nn_t fbl_nn_weights = {
+   .nh = 4,
+-  .w1 = {{0.869367301f, -0.0794358477f}, {-2.96447873f, 0.502544641f}, {0.36294508f, -0.348767281f}, {-0.80364579f, -0.399012148f}},
+-  .b1 = {-0.0260919183f, -0.538594186f, 0.26444912f, 0.0790786892f},
+-  .w2 = {{-0.278275579f, -0.596521318f, -0.445636719f, -0.226835236f}, {0.238675922f, 0.184005216f, -0.162619084f, -0.501317501f}, {-0.832299173f, -0.86985296f, -0.501201808f, 0.467404276f}},
+-  .b2 = {-0.35890916f, -0.0474214554f, -0.237855569f},
++  .w1 = {{-2.69519949f, 0.103388652f}, {-0.459309131f, -0.318843156f}, {-0.427995592f, -0.880783081f}, {0.236820161f, 0.232925057f}},
++  .b1 = {-0.511568427f, -0.114528865f, 0.107515834f, 0.101733923f},
++  .w2 = {{-0.00934791937f, 0.0112318117f, -0.564022362f, 0.0552367009f}, {-0.0742920786f, 0.068966493f, 0.186645389f, -0.00772677828f}, {-1.1559484f, 0.542162955f, 0.89252764f, -0.319223821f}},
++  .b2 = {-0.228486344f, 0.0548901111f, -0.125235096f},
+ };
