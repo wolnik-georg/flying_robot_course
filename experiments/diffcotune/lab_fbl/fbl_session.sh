@@ -4,10 +4,19 @@
 export B=experiments/diffcotune/lab_fbl
 export CF5=radio://0/80/2M/E7E7E7BB02 CF2=radio://0/80/2M/E7E7E7E7E9
 [ -n "$YAML" ] || export YAML=$(readlink -f $(ros2 pkg prefix crazyflie)/share/crazyflie/config/crazyflies.yaml 2>/dev/null)
+export S_BRANCH=${S_BRANCH:-main}
 export FBL_STATE=${FBL_STATE:-$HOME/.fbl_session_variant}
 
 _fbl_run() { if [ -n "$FBL_DRY" ]; then echo "[dry] $*"; else "$@"; fi; }
 _fbl_cs2_off() { if [ -z "$FBL_DRY" ] && pgrep -f crazyflie_server >/dev/null; then echo "STOP: CS2 is running. Stop it first, then repeat this command."; return 1; fi; }
+
+_fbl_branch() {   # $1 = crazyswarm2 branch that holds the right yaml (study_FBL_stock for FBL, $S_BRANCH=main for S0-S3); the merged-gains edit of the yaml is discarded and rewritten by the switch
+  local R; R=$(git -C "$(dirname "$YAML")" rev-parse --show-toplevel 2>/dev/null) || { echo "yaml is not in a git repo"; return 1; }
+  local F; F=$(realpath --relative-to="$R" "$YAML")
+  [ "$(git -C "$R" branch --show-current)" = "$1" ] && return 0
+  git -C "$R" checkout -- "$F" && git -C "$R" checkout "$1" || { echo "STOP: could not check out $1 in $R"; return 1; }
+  echo "crazyswarm2 branch -> $1"
+}
 
 fbl_bench() {   # props OFF, CS2 stopped, both drones one after the other: PASS = t_us_max < 1000
   _fbl_cs2_off || return 1
@@ -31,6 +40,7 @@ fbl_switch() {   # fbl_switch base|rom|both solo|duo [round]   (CS2 stopped; aft
   case "$V" in base|rom|both) ;; *) echo "usage: fbl_switch <base|rom|both> <solo|duo>"; return 1;; esac
   case "$M" in solo|duo) ;; *) echo "usage: fbl_switch <base|rom|both> <solo|duo>"; return 1;; esac
   _fbl_cs2_off || return 1
+  _fbl_branch study_FBL_stock || return 1
   local FR=$B/FBL$V/round_$RN/gains.yaml
   [ -f "$FR" ] || { echo "missing $FR (git pull?)"; return 1; }
   if [ "$M" = solo ]; then _fbl_set_cf2 false; else _fbl_set_cf2 true; fi || return 1
@@ -65,6 +75,31 @@ open(p, 'w').write('\n'.join(L)); print('ctrlFbl en set to 0 (%d line)' % n)
 PY
 }
 
+s_switch() {   # s_switch S0|S1|S2|S3 solo|duo <round>   (CS2 stopped; then launch CS2, run s_check, relaunch CS2, fly)
+  local C=$1 M=$2 RN=$3 T=experiments/diffcotune/lab
+  case "$C" in S0|S1|S2|S3) ;; *) echo "usage: s_switch <S0|S1|S2|S3> <solo|duo> <round>"; return 1;; esac
+  case "$M" in solo|duo) ;; *) echo "usage: s_switch <S0|S1|S2|S3> <solo|duo> <round>"; return 1;; esac
+  [ -n "$RN" ] || { echo "usage: s_switch <S0|S1|S2|S3> <solo|duo> <round>"; return 1; }
+  _fbl_cs2_off || return 1
+  local FR=$T/kd_round1/$C/round_$RN/gains.yaml
+  [ -f "$FR" ] || { echo "missing $FR (git pull?)"; return 1; }
+  _fbl_branch $S_BRANCH || return 1
+  fbl_off || return 1
+  if [ "$M" = solo ]; then python3 flying_drone_stack/tools/set_tree_strategy.py $C --yaml $YAML --solo || return 1
+  else python3 flying_drone_stack/tools/set_tree_strategy.py $C --yaml $YAML || return 1; fi
+  python3 $T/apply_gains.py merge --fragment $FR --yaml $YAML || return 1
+  if [ -n "$FBL_DRY" ]; then echo "[dry] cp $YAML.new $YAML"; else cp "$YAML.new" "$YAML" || return 1; fi
+  python3 flying_drone_stack/tools/lab_check_strategy.py || return 1
+  echo "$C $RN" > $FBL_STATE.s
+  echo "== $C round $RN ($M) written. Launch CS2, wait until it is up, stop CS2, run s_check, launch CS2, fly."
+}
+
+s_check() {   # CS2 stopped: read back what the drone really has (15 gains, controller 9, indi, rnn.en)
+  local C RN; read C RN < $FBL_STATE.s 2>/dev/null; [ -n "$C" ] || { echo "run s_switch first"; return 1; }
+  _fbl_cs2_off || return 1
+  _fbl_run python3 experiments/diffcotune/lab/apply_gains.py readback --uri $CF5 --fragment experiments/diffcotune/lab/kd_round1/$C/round_$RN/gains.yaml && echo "== $C round $RN read back. Launch CS2 and fly (fbl_fly a1 a8 a4 / circle fig8)."
+}
+
 fbl_fly() {   # CS2 running; hover/circle/fig8 = solo (cf_second off), a4/a8/a1 = duo
   case "$1" in
     hover)  _fbl_run ros2 run crazyflie_examples simple_flight -- --trajectory hover --duration 15 --height 0.5 ;;
@@ -77,4 +112,5 @@ fbl_fly() {   # CS2 running; hover/circle/fig8 = solo (cf_second off), a4/a8/a1 
   esac
 }
 echo "FBL helpers loaded. YAML=$YAML"
-echo "  fbl_off (before S controllers after FBL) | fbl_bench | fbl_switch <base|rom|both> <solo|duo> [round] | fbl_prime | fbl_fly <hover|circle|fig8|a4|a8|a1>"
+echo "  S controllers: s_switch <S0..S3> <solo|duo> <round> | s_check"
+echo "  fbl_bench | fbl_switch <base|rom|both> <solo|duo> [round] | fbl_prime | fbl_fly <hover|circle|fig8|a4|a8|a1>"
