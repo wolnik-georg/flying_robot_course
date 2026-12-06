@@ -9,7 +9,7 @@ sys.dont_write_bytecode = True
 GROUP, OUTF = sys.argv[1], sys.argv[2]
 HOME = Path.home() / 'Desktop'; FBLC = HOME / 'flying_robot_course_fbl'; REPO = HOME / 'flying_robot_course'; S1G = HOME / 'frc_desk_s1gap'
 KD81 = S1G / 'experiments/desk_s1_gap/results/kd81'; LOGS = REPO / 'experiments/logs/usd_merged/rounds_kd'; KD_OVR = S1G / 'experiments/desk_s1_gap/KD_frsim_overrides.json'
-SETS = {'FBLbase': ('FBL', 'base', 0), 'FBLrom': ('FBL', 'rom', 0), 'FBLboth': ('FBL', 'both', 0), 'S1': ('S1', None, 2), 'S3': ('S3', None, 6)}
+SETS = {'FBLbase': ('FBL', 'base', 0), 'FBLrom': ('FBL', 'rom', 0), 'FBLboth': ('FBL', 'both', 0), 'S1': ('S1', None, 2), 'S3': ('S3', None, 6), 'S0': ('S0', None, 1), 'S2': ('S2', None, 2)}          # S0 / S2 added 2026-12-06 (root-cause check: lag of the controllers without INDI)
 CTRL, VAR, RND = SETS[GROUP]
 os.environ.update(DIFFCOTUNE_METHOD='ours21', CUDA_VISIBLE_DEVICES='-1', DIFFCOTUNE_CONTROLLER=CTRL)
 if CTRL == 'FBL':
