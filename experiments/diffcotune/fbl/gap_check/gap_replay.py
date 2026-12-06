@@ -2,7 +2,7 @@
 """F7 sim-vs-real gap check (desk only, read-only on the lab tree / kd81 / rounds_kd). One controller group per process (the firmware build and the frsim switches are fixed at import).
 Real: the round's own ingest (lab_fbl/usd_ingest.ingest_flight, model frame, as round.py) + the raw logged controller outputs (omar_thrust_si, omar_tau_x/y) and gyro.
 Sim: (a) the frozen KD plant (KD_frsim_overrides.json, psi = 0, battery = the mean logged voltage of that flight), the flown gains, 3 noise seeds, run_episode(record_state, record_cmd); (b) 'sim_fit' = the same with the round's fitted beta (report.json psi_after_fit) applied as the round's preview plant does.
-  FBL: env as fbl_round_env.sh (F4_SIM = audit simulator, FRSIM_FBL_EKF=1, FBL firmware build, FRSIM_FBL_VARIANT); ekf_phase_ms 0 as the FBL preview (fbl_model_r33.fitted_plant33).
+  FBL: env as fbl_round_env.sh (F4_SIM = the FBL checkout's simulator since the 2026-12-06 fix; first run: audit simulator, FRSIM_FBL_EKF=1, FBL firmware build, FRSIM_FBL_VARIANT); ekf_phase_ms 0 as the FBL preview (fbl_model_r33.fitted_plant33).
   S1 / S3: simulator and DShot build of frc_desk_s1gap (as audit_round_adopted.sh of the kd81 rounds); KD json as is (as lab_pool_r33.fitted_plant).
 Metrics (window t > 2 s .. scenario end): 3-D / z / xy position RMS [cm], attitude error vs the flatness reference (angle, RMS deg), split hover (|ref v| < 0.02 m/s) / moving, 1-s binned 3-D error,
 gyro x/y RMS [deg/s], controller output std (thrust N, torque x/y mN m) in the window.
@@ -18,7 +18,7 @@ CTRL, VAR, RND = SETS[GROUP]; SEEDS = (0, 1, 2)
 os.environ['DIFFCOTUNE_METHOD'] = 'ours21'; os.environ['CUDA_VISIBLE_DEVICES'] = '-1'
 if CTRL == 'FBL':
     os.environ['DIFFCOTUNE_CONTROLLER'] = 'FBL'; os.environ['DIFFCOTUNE_FBL_VARIANT'] = VAR; os.environ['FRSIM_FBL_VARIANT'] = VAR; os.environ['FRSIM_FBL_EKF'] = '1'
-    os.environ['FRSIM_FIRMWARE_BUILD'] = str(FBLC / 'simulator/_build/crazyflie-firmware/build'); SIM = AUD / 'simulator'
+    os.environ['FRSIM_FIRMWARE_BUILD'] = str(FBLC / 'simulator/_build/crazyflie-firmware/build'); SIM = Path(os.environ.get('GAP_FBL_SIM', str(FBLC / 'simulator')))          # 2026-12-06 fix: the FBL checkout's frsim (variant lines); the first run used AUD/simulator (no variant lines: every FBL flight = both), reproducible with GAP_FBL_SIM=$HOME/Desktop/frc_desk_audit/simulator
 else:
     os.environ['DIFFCOTUNE_CONTROLLER'] = CTRL; os.environ['FRSIM_FIRMWARE_BUILD'] = str(S1G / 'simulator/_build/dshot/crazyflie-firmware/build'); SIM = S1G / 'simulator'
 sys.path.insert(0, str(SIM)); import frsim  # noqa  (this package first)

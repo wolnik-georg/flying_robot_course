@@ -27,3 +27,34 @@ Also: for FBL the frsim `cmd_trace` columns thrustSi / torque are not filled (FB
 1. Preview numbers of base / rom: the variant bug above (frsim flies `both`) plus the fitted beta of the round (A1 / A4). 
 2. The solo CIRCLE / FIG8 gap (-35 … -40 %, all variants, constant in time, S1/S3 not affected): FBL-specific, i.e. (b) the simulator's FBL path (controller model / FBL estimator path `FRSIM_FBL_EKF` / setpoint feed-forward) against the flown firmware, not the shared plant. Not separated further: the sim FBL controller outputs are not recorded, so a same-input comparison needs a cmd trace for the legacy FBL output (not done, STOP).
 3. A1 / A8 (two-drone): the missing A1 disturbance (known limit, all controllers), larger for FBL in attitude.
+
+---
+# Addendum 2026-12-06 (after the fix b3b88c51)
+`fbl_round_env.sh`: `F4_SIM` default = `~/Desktop/flying_robot_course_fbl/simulator` (the 28 freeze files byte-identical to 405091a6 except `controllers.py`: `import os` + 4 variant lines), `FBL_KD_FILE` default = `frc_desk_s1gap/.../KD_frsim_overrides.json` (sha 9b193a74…, same file content). Proof (`variant_proof.py`, A1, preset 1, seed 0, 3.43 V): with the new default base 0.537 / rom 3.158 / both 2.886 cm (three different traces); with the old default all three 2.886 cm, trace sha 89439958… = the new `both` (unchanged). `kdFBLbase2q` was stopped from outside at 14:37:58 while still waiting, i.e. no base round 2 ran with the old env.
+
+## Q1 rows with the correct variant (3-D RMS cm, real / frozen KD sim mean of 3 seeds; fit-beta = plant of the round's fitted beta) — `gap_FBL*_fix.json`
+| scenario | base real | base sim | base fit-beta | rom real | rom sim | rom fit-beta | both real | both sim |
+|---|---|---|---|---|---|---|---|---|
+| A1 | 3.32 | **0.59** | 0.62 | 3.36 | 3.25 | 3.39 | 3.70 | 3.03 |
+| A8 | 6.06 | 4.35 | 3.71 | 4.86 | 3.39 | 3.33 | 5.38 | 3.62 |
+| A4 | 10.53 | 10.91 | 6.64 | 8.91 | 8.87 | 7.17 | 9.59 | 9.32 |
+| CIRCLE | 12.35 | 7.93 | 7.94 | 12.33 | 7.93 | 7.93 | 12.39 | 7.93 |
+| FIG8 | 10.82 | 7.07 | 7.10 | 10.97 | 7.07 | 7.07 | 11.79 | 7.07 |
+- CIRCLE / FIG8 are unchanged by the fix (solo: no peer, the variant switches only the downwash residual; the 35-40 % solo gap stays).
+- Base A1: the sim is far too calm (0.59 against 3.32 cm); with ROM on (rom / both) the sim A1 is 3.0-3.3 cm, close to real. In the sim the ROM residual makes A1 worse than no residual; on the drone base and rom are equal (3.32 / 3.36).
+- A4 base: frozen KD sim equals real (10.9 / 10.5); the round's fitted beta (downwash x0.78, plume x0.64) lowers it to 6.6: the base preview's A4 optimism comes from the fit, not from the frozen plant.
+
+## Correct-variant preview of the flown sets (information only; same plant / seeds as the round's preview) — `previewfix_*.json`
+| set | scen | preview printed (flew `both`) | preview, correct variant | real flown |
+|---|---|---|---|---|
+| base r1 | A1 / A8 / CIRCLE / FIG8 / A4 | 0.9-1.3 / 3.0-3.2 / 7.0-7.2 / 6.8-6.9 / 5.7-5.8 | 0.65-1.33 / 3.46-3.62 / 7.02-7.23 / 6.78-6.93 / 6.07-6.18 | 4.20 / 6.72 / 11.24 / 11.51 / 9.52 |
+| base r2 | same | 0.8-1.4 / 2.7-3.0 / 6.5-6.7 / 6.3-6.5 / 3.8-4.1 | 0.73-1.54 / 3.12-3.31 / 6.51-6.70 / 6.34-6.50 / 3.63-4.11 | 3.09 / 5.71 / 10.43 / 9.94 / 8.17 |
+| rom r1 | same | 1.6-2.0 / 3.2-3.4 / 7.0-7.2 / 6.7-6.9 / 6.9-7.4 | 1.83-2.04 / 3.00-3.15 / 7.01-7.23 / 6.74-6.90 / 6.51-6.99 | 3.48 / 5.62 / 11.72 / 11.02 / 9.22 |
+The variant bug changed the preview numbers only by about ±0.5 cm per scenario (two-drone scenarios); the preview optimism (real / preview 1.6-3x) is the solo gap (CIRCLE / FIG8, ~ +60 %), the fitted beta (A4) and the too calm A1 hover, not the variant bug.
+
+## Solo gap (CIRCLE / FIG8): plan only (no change to the frozen simulator), STOP after this
+Goal: decide between (b1) the FBL law / parameters in frsim differ from the firmware, (b2) the law's INPUTS differ (estimator path, setpoint feed-forward, timing / delay), (b3) the plant response to the same commands differs for FBL.
+1. **Offline FBL law from the logged inputs (host build, no frsim change).** The host `_cffirmware` bindings of the FBL checkout (`simulator/_build/crazyflie-firmware/build`, the same C files as `fbl_v2b`) expose `controllerOmarIndi`; configure them with `frsim.controllers.configure` (preset 1 + the variant switches, read only), then call the controller once per logged 2 ms row with the logged state estimate (x, y, z, vx, vy, vz, est_q, gyro), the logged setpoint (ctrltarget x/v/a) and a 2 ms step (the host `usecTimestamp` steps 2000 µs per call). Compare the recomputed thrust / torque / desired attitude with the logged `omar_thrust_si`, `omar_tau_x/y`, `omar_rpyd_*`. Match → law and parameters on the drone = host build (rules out b1); mismatch → which term (thrust vs torque, z vs xy) and when. Script in `gap_check/`, read-only on logs, CPU, < 1 GB.
+2. **Same harness on the sim side**: run frsim with `record_state=True, record_every=1` (existing options; the episode's `est_trace` holds what the controller read under `ekf_on`) and push the sim's controller inputs through the same offline call → sim outputs on the same footing as the real ones (frsim's own `cmd_trace` is not filled for FBL). Then compare real vs sim *inputs* (estimate lag vs mocap, setpoint acc/jerk, yaw) and *outputs* per second.
+3. **Data-only checks first (cheap, no harness):** decompose the CIRCLE / FIG8 error into along-track (lag) and cross-track / radial (gain) parts, real vs sim; time delay between position and setpoint by cross-correlation (real vs sim); thrust mean ratio (real FBL 0.402 N, S1 0.345 N, sim S 0.387 N) to check a thrust-scale mismatch that only FBL (model-based thrust) would feel.
+4. Decision table: (1) mismatch → b1 (simulator FBL model, report as bug); (1) match + (2) inputs differ → b2 (which input); (1) and (2) match but positions differ → b3 (plant response to FBL commands, e.g. thrust / torque scaling).
