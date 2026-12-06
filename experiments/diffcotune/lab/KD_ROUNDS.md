@@ -12,6 +12,8 @@ Reporting: keep-best over all rounds so far and, for the record, over the protoc
 | FBL base | 0-2 | r1 (0.00921, 9.08 cm) | r1 | round 3 flown, step queued |
 | FBL rom (pre-refit, old folder) | 0-2 | r2 (0.00721, 7.81 cm) | r2 | round 3 ready, NOT flown (paused) |
 | FBL both (pre-refit, old folder) | 0-1 | r1 (0.00889, 9.11 cm) | r1 | round 2 flown, step running |
+| FBL rom_cd050 (new) | none | - | - | round 0 gains ready, not flown |
+| FBL both_cd050_nnr01 (new) | none | - | - | round 0 gains ready, not flown |
 
 ## 2026-12-07: FBL pause lifted, image change, restart of rom and both
 * **FBL pause lifted 12-07; lag = estimator drag default 0, kept for all controllers** ("lag investigation closed 12-06: no setup change"). The 12-06 pause section below is superseded.
@@ -32,5 +34,3 @@ Desk steps that started before the fix tuned and previewed with a simulator that
 ## Notes
 * Base round 2: RMS 7.96 cm (better than round 1) but total cost 0.01045 > 0.00921 because the attitude part rose 4x (0.00412 vs 0.00096); keep-best stays round 1.
 * Real results are mean 3-D RMS in cm of the 5 tuning flights; per-round numbers are in `results/kd81/<C>/round_N/report.json` of the sim worktree and `lab_fbl/FBL<v>/round_N/report.md` / `lab/kd_round1/<C>/round_N/report.md`.
-| FBL rom_cd050 (new) | none | - | - | round 0 gains ready, not flown |
-| FBL both_cd050_nnr01 (new) | none | - | - | round 0 gains ready, not flown |
