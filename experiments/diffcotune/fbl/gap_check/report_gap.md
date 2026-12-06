@@ -58,3 +58,38 @@ Goal: decide between (b1) the FBL law / parameters in frsim differ from the firm
 2. **Same harness on the sim side**: run frsim with `record_state=True, record_every=1` (existing options; the episode's `est_trace` holds what the controller read under `ekf_on`) and push the sim's controller inputs through the same offline call → sim outputs on the same footing as the real ones (frsim's own `cmd_trace` is not filled for FBL). Then compare real vs sim *inputs* (estimate lag vs mocap, setpoint acc/jerk, yaw) and *outputs* per second.
 3. **Data-only checks first (cheap, no harness):** decompose the CIRCLE / FIG8 error into along-track (lag) and cross-track / radial (gain) parts, real vs sim; time delay between position and setpoint by cross-correlation (real vs sim); thrust mean ratio (real FBL 0.402 N, S1 0.345 N, sim S 0.387 N) to check a thrust-scale mismatch that only FBL (model-based thrust) would feel.
 4. Decision table: (1) mismatch → b1 (simulator FBL model, report as bug); (1) match + (2) inputs differ → b2 (which input); (1) and (2) match but positions differ → b3 (plant response to FBL commands, e.g. thrust / torque scaling).
+
+---
+# Solo gap, steps 1-2 (2026-12-06; desk only, no frsim change)
+## Step 1: error split, tracking delay, thrust level (`solo_split.py`, `split_<group>.json`, `split_run.log`; sim = frozen KD, FBL checkout frsim, 3 seeds)
+| group | scen | 3-D real / sim | along-track real / sim | cross-track real / sim | vertical real / sim | mean along-track real (cm, - = behind) | delay real / sim (ms) | horiz. RMS after delay real / sim |
+|---|---|---|---|---|---|---|---|---|
+| FBL base | CIRCLE | 12.35 / 7.93 | 11.30 / 7.37 | 4.76 / 2.64 | 1.27 / 1.24 | -11.1 | 178 / 116 | 6.29 / 3.66 |
+| FBL base | FIG8 | 10.82 / 7.07 | 8.71 / 5.60 | 6.04 / 4.25 | 2.14 / 0.75 | -7.4 | 144 / 88 | 7.33 / 5.12 |
+| FBL rom | CIRCLE | 12.33 / 7.93 | 10.91 / 7.37 | 5.39 / 2.64 | 1.88 / 1.24 | -10.6 | 170 / 116 | 6.90 / 3.66 |
+| FBL rom | FIG8 | 10.97 / 7.07 | 8.75 / 5.60 | 6.30 / 4.25 | 2.02 / 0.75 | -7.2 | 142 / 88 | 7.63 / 5.12 |
+| FBL both | CIRCLE | 12.39 / 7.93 | 11.33 / 7.37 | 4.73 / 2.64 | 1.55 / 1.24 | -11.1 | 180 / 116 | 6.11 / 3.66 |
+| FBL both | FIG8 | 11.79 / 7.07 | 9.24 / 5.60 | 6.89 / 4.25 | 2.47 / 0.75 | -7.3 | 146 / 88 | 8.56 / 5.12 |
+| S1 r2 | CIRCLE | 2.62 / 2.94 | 0.84 / 1.10 | 2.25 / 2.18 | 1.05 / 1.50 | +0.2 | 0 / 12 | 2.40 / 2.32 |
+| S1 r2 | FIG8 | 2.12 / 3.01 | 1.13 / 2.04 | 1.49 / 1.66 | 0.98 / 1.37 | -0.1 | 6 / 29 | 1.85 / 2.08 |
+| S3 r6 | CIRCLE | 2.42 / 2.58 | 0.72 / 1.07 | 1.98 / 1.81 | 1.19 / 1.43 | -0.2 | 4 / 13 | 2.10 / 1.93 |
+| S3 r6 | FIG8 | 2.03 / 2.70 | 1.02 / 1.87 | 1.07 / 1.38 | 1.39 / 1.33 | -0.3 | 8 / 27 | 1.42 / 1.73 |
+- **The FBL solo error is mainly a lag behind the setpoint (along-track), on the drone and in the sim, and the drone's lag is ~55-60 ms longer** (142-180 ms against 88-116 ms). S1 / S3 track without lag (0-8 ms real), the sim gives them 12-29 ms. After removing the best delay FBL is still ~1.7x worse real than sim (cross-track and the rest).
+- **Thrust level:** rotor speed (DShot rpm, mean of 4 motors) is the same for all controllers in these scenarios, 15 260-15 320 rpm, so the real thrust produced is the same; no thrust-scale mismatch. (FBL's logged thrust command 0.402 N and the higher motor duty 0.56-0.62 against 0.48 for S1/S3 are command-side numbers of the two output paths; `omar_f_rpm` is 0 in these logs.)
+
+## Step 2: FBL law recomputed offline from the logged inputs (`offline_fbl.py`, `offline_fbl.json`, `offline_run.log`)
+Host bindings of the FBL checkout (same controller_omar_indi.c / fbl_law.c as the image; firmware runs the branch at 500 Hz = one call per logged 2 ms row), `controllers.configure` (preset 1 + variant + J, inner 1; controller mass 0.0427 = the image's `CONFIG_MODIFIED_CF_MASS=42700`), flown gains, solo; inputs = logged state estimate, attitude, gyro, setpoint position / velocity / acceleration; jerk A = 0, B = derivative of the logged setpoint acceleration. Window 2 s .. end. RMS after removing each signal's mean (the law's integrator state at the start of the log is unknown: the offline integrator starts at 0).
+| variant | scen | desired roll / pitch: corr, RMS diff / real std (rad) | torque x / y (jerk B): corr | torque corr with jerk A | thrust: corr, RMS diff / real std (N) |
+|---|---|---|---|---|---|
+| base | CIRCLE | 0.999 / 1.000, 0.005 / 0.068, 0.003 / 0.105 | 0.94 / 0.91 | 0.93 / 0.88 | 0.71, 0.0029 / 0.0028 |
+| base | FIG8 | 0.998 / 0.998, 0.012 / 0.092, 0.006 / 0.077 | 0.95 / 0.90 | 0.92 / 0.88 | 0.75, 0.0052 / 0.0025 |
+| rom | CIRCLE | 0.986 / 0.999, 0.010 / 0.047, 0.004 / 0.108 | 0.96 / 0.97 | 0.95 / 0.95 | 0.49, 0.0045 / 0.0028 |
+| rom | FIG8 | 0.997 / 1.000, 0.014 / 0.095, 0.002 / 0.076 | 0.96 / 0.94 | 0.93 / 0.91 | 0.70, 0.0043 / 0.0024 |
+| both | CIRCLE | 0.997 / 1.000, 0.011 / 0.056, 0.003 / 0.105 | 0.94 / 0.91 | 0.92 / 0.89 | 0.38, 0.0050 / 0.0024 |
+| both | FIG8 | 0.997 / 0.999, 0.014 / 0.090, 0.007 / 0.093 | 0.96 / 0.92 | 0.93 / 0.90 | 0.80, 0.0045 / 0.0029 |
+- **The law on the drone = the host build (the simulator's FBL code) to the precision of this check:** the desired attitude from the law's acceleration command follows the logged one with correlation 0.986-1.000 and residuals 5-15 % of the signal; the torques of the inner loop 0.90-0.97 (better with the jerk feed-forward B than with jerk 0, so the drone receives a nonzero setpoint jerk, as the sim does). Thrust varies only ~0.0025 N in these flights (close to the noise of the inputs); its mean differs by 0.02 N, like the desired-attitude means (0.1-0.24 rad), i.e. by the integrator state at the start of the log.
+- Observation (not followed up): the logged desired roll has a mean of 0.33-0.42 rad in CIRCLE (actual roll mean -0.2 deg): the law's xy acceleration command carries a large constant part (integral) that the rate-only inner path does not turn into tilt.
+
+## Status after steps 1-2
+(b1) "the simulator's FBL law differs from the firmware" is not supported: same code, same outputs from the same inputs. The gap is a ~55-60 ms longer tracking lag of the closed FBL loop on the drone, which S1 / S3 do not show: left are (b2) the inputs the law gets on the drone (estimator timing / delay of position and velocity, setpoint timing) and (b3) the plant response to FBL's commands (inner rate loop / motor response) — not separated here (step 3 of the plan, sim-side harness, not started). STOP.
+Process note: `fblgap8` (the rerun of step 2, ~300 MB, 20 s) was started at MemAvailable 8 GB, below the 10 GB start rule; nothing else was affected.
