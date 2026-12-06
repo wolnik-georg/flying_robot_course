@@ -75,7 +75,7 @@ open(p, 'w').write('\n'.join(L)); print('ctrlFbl en set to 0 (%d line)' % n)
 PY
 }
 
-s_switch() {   # s_switch S0|S1|S2|S3 solo|duo <round>   (CS2 stopped; then launch CS2, run s_check, relaunch CS2, fly)
+s_switch() {   # s_switch S0|S1|S2|S3 solo|duo <round>   (CS2 stopped; afterwards launch CS2 and fly)
   local C=$1 M=$2 RN=$3 T=experiments/diffcotune/lab
   case "$C" in S0|S1|S2|S3) ;; *) echo "usage: s_switch <S0|S1|S2|S3> <solo|duo> <round>"; return 1;; esac
   case "$M" in solo|duo) ;; *) echo "usage: s_switch <S0|S1|S2|S3> <solo|duo> <round>"; return 1;; esac
@@ -91,7 +91,8 @@ s_switch() {   # s_switch S0|S1|S2|S3 solo|duo <round>   (CS2 stopped; then laun
   if [ -n "$FBL_DRY" ]; then echo "[dry] cp $YAML.new $YAML"; else cp "$YAML.new" "$YAML" || return 1; fi
   python3 flying_drone_stack/tools/lab_check_strategy.py || return 1
   echo "$C $RN" > $FBL_STATE.s
-  echo "== $C round $RN ($M) written. Launch CS2, wait until it is up, stop CS2, run s_check, launch CS2, fly."
+  _fbl_run python3 $B/session_helpers/s_prime.py prime --uri $CF5 --fragment $FR --strategy $C || return 1
+  echo "== $C round $RN ($M) ready (gains + switches written to cf5 and read back). Launch CS2, then fly. s_check = optional re-read after CS2 is up (stop CS2 first)."
 }
 
 s_check() {   # CS2 stopped: read back what the drone really has (15 gains, controller 9, indi, rnn.en)
