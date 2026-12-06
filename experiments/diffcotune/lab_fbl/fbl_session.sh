@@ -49,6 +49,22 @@ fbl_prime() {   # after every cf5 power cycle (battery swap), CS2 stopped
   _fbl_run python3 $B/session_helpers/fbl_prime_v2b.py prime --uri $CF5 --fragment $FR && _fbl_run python3 $B/apply_gains_fbl.py readback --uri $CF5 --fragment $FR && echo "== primed ($V round ${RN:-0}). Launch CS2."
 }
 
+fbl_off() {   # BEFORE switching to an S controller after FBL flights: ctrlFbl.en -> 0 in $YAML (FBL runs inside the S controller; en 1 would silently fly FBL). CS2 stopped.
+  _fbl_cs2_off || return 1
+  python3 - "$YAML" <<'PY'
+import sys, re
+p = sys.argv[1]; L = open(p).read().split('\n')
+i = next((k for k, l in enumerate(L) if re.match(r'^      ctrlFbl:\s*(#.*)?$', l)), None)
+if i is None: print('no ctrlFbl block in the yaml: nothing to do'); sys.exit(0)
+n = 0
+for k in range(i + 1, len(L)):
+    if re.match(r'^        \S', L[k]) is None and L[k].strip() and not L[k].lstrip().startswith('#'): break
+    m = re.match(r'^(        en:\s*)(\S+)(.*)$', L[k])
+    if m: L[k] = m.group(1) + '0' + m.group(3); n += 1
+open(p, 'w').write('\n'.join(L)); print('ctrlFbl en set to 0 (%d line)' % n)
+PY
+}
+
 fbl_fly() {   # CS2 running; hover/circle/fig8 = solo (cf_second off), a4/a8/a1 = duo
   case "$1" in
     hover)  _fbl_run ros2 run crazyflie_examples simple_flight -- --trajectory hover --duration 15 --height 0.5 ;;
@@ -61,4 +77,4 @@ fbl_fly() {   # CS2 running; hover/circle/fig8 = solo (cf_second off), a4/a8/a1 
   esac
 }
 echo "FBL helpers loaded. YAML=$YAML"
-echo "  fbl_bench | fbl_switch <base|rom|both> <solo|duo> [round] | fbl_prime | fbl_fly <hover|circle|fig8|a4|a8|a1>"
+echo "  fbl_off (before S controllers after FBL) | fbl_bench | fbl_switch <base|rom|both> <solo|duo> [round] | fbl_prime | fbl_fly <hover|circle|fig8|a4|a8|a1>"
