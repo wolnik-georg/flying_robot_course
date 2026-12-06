@@ -115,6 +115,40 @@ fbl_fly() {   # CS2 running; hover/circle/fig8 = solo (cf_second off), a4/a8/a1 
     *) echo "usage: fbl_fly <hover|circle|fig8|a4|a8|a1>"; return 1 ;;
   esac
 }
+
+# ---- 2026-12-07 flash day: img_check | img_flash | img_verify | deck_check | bench_all  (all with FBL_DRY=1 for a dry run) ----
+export IMG=${IMG:-flying_drone_stack/firmware_app/build_artifacts/fbl_v2b_dshot_usd128_nnr01_candidate.bin}
+export IMG_SHA=460752948c2518ba005e59e984395a77cbb13eccba4fb95a256c0b8cc64fe011
+
+img_check() {   # the image file on this PC has the right sha256
+  [ -f "$IMG" ] || { echo "STOP: $IMG missing (copy the .bin from the laptop, it is not in git)"; return 1; }
+  local H; H=$(sha256sum "$IMG" | cut -d' ' -f1)
+  [ "$H" = "$IMG_SHA" ] && echo "image sha OK ($H)" || { echo "STOP: image sha $H, expected $IMG_SHA"; return 1; }
+}
+
+img_flash() {   # CS2 stopped, fresh batteries: flashes cf5, then cf_second, asks you to power-cycle each
+  _fbl_cs2_off || return 1; img_check || return 1
+  local U N
+  for U in $CF5 $CF2; do
+    echo "== flashing $U"; _fbl_run cfloader flash "$IMG" stm32-fw -w $U || { echo "STOP: flash failed on $U"; return 1; }
+    [ -n "$FBL_DRY" ] || read -r -p "Power-cycle that drone (battery out/in), wait for the boot beep, then press Enter: " N
+  done
+  echo "== both flashed. Next: img_verify"
+}
+
+img_verify() {  # console line "Using ... (9) controller" on both drones (a parameter read-back is not enough)
+  _fbl_cs2_off || return 1
+  _fbl_run python3 flying_drone_stack/tools/check_active_controller.py $CF5 9 && _fbl_run python3 flying_drone_stack/tools/check_active_controller.py $CF2 9 && echo "== controller 9 verified on both. Next: bench_all"
+}
+
+deck_check() {  # uSD deck + log state of both drones
+  _fbl_cs2_off || return 1
+  _fbl_run python3 flying_drone_stack/tools/check_usd_deck.py $CF5 && _fbl_run python3 flying_drone_stack/tools/check_usd_deck.py $CF2 && echo "== decks OK (usd.bcUSD MISSING on cf_second is the known harmless case)"
+}
+
+bench_all() { fbl_bench && echo "== bench PASS on both. Next: fbl_switch base solo 4, launch CS2, fbl_fly hover"; }
+
 echo "FBL helpers loaded. YAML=$YAML"
 echo "  S controllers: s_switch <S0..S3> <solo|duo> <round> | s_check"
 echo "  fbl_bench | fbl_switch <base|rom|both> <solo|duo> [round] | fbl_prime | fbl_fly <hover|circle|fig8|a4|a8|a1>"
+echo "  flash day: img_check | img_flash | img_verify | deck_check | bench_all   (runsheet: lab_fbl/LABDAY_2026-12-07.md)"
