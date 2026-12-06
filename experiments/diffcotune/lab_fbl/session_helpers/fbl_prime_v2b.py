@@ -3,7 +3,7 @@
 without the old defaults (cd 0.43, preset 1 check). Stage F2d.2; flying_drone_stack/ is not changed.
   prime   python3 fbl_prime_v2b.py prime --uri radio://0/80/2M/E7E7E7BB02 --fragment lab/FBL<v>/round_<l>/gains.yaml [--no-set]
           CS2 stopped, motors not armed. 1) stabilizer.controller 9 (the controller init runs now, so the CS2 launch does not run it again); 2) unless --no-set: set exactly the values of the round.py FBL fragment
-          (ctrlFbl en 1, inner 1, cd 0.55, dw_en, nn_en, kp_xy kv_xy ki_xy kp_z kv_z ki_z; `preset` is never written: its write reloads the preset gains); 3) a FRESH connection reads the same names back and
+          (ctrlFbl en 1, inner 1, cd = fbl_model.C_D (0.50), dw_en, nn_en, kp_xy kv_xy ki_xy kp_z kv_z ki_z; `preset` is never written: its write reloads the preset gains); 3) a FRESH connection reads the same names back and
           compares with the fragment. Exit 0 only if all of them match and stabilizer.controller is 9.
   selftest  python3 fbl_prime_v2b.py selftest [--source ~/Desktop/fbl_v2b_firmware/fw/src/modules/src/controller/controller_omar_indi.c]
           no drone: parses the ctrlFbl parameter group of the firmware source and checks that every name this tool sets / reads exists there (and reports z_on / preset).

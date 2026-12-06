@@ -1,0 +1,24 @@
+== preflight
+base: PREFLIGHT FAILED: 8f C_D and net weights in one place | 1 FAIL
+rom: PREFLIGHT FAILED: 8f C_D and net weights in one place | 1 FAIL
+both: PREFLIGHT FAILED: 8f C_D and net weights in one place | 1 FAIL
+== eq
+| controller | scenario | frozen frsim + old bindings | this frsim + new bindings | |
+|---|---|---|---|---|
+| S1 | A8 | cf6397d8e26efe12 [1.4952, 4.6156, 4.0705] | cf6397d8e26efe12 [1.4952, 4.6156, 4.0705] | IDENTICAL |
+| S3 | A4 | 58dc7fd980970788 [0.9475, 4.6332, 3.0085] | 58dc7fd980970788 [0.9475, 4.6332, 3.0085] | IDENTICAL |
+| S0 | A8 | 8d21e4abd30a3e84 [0.3118, 2.9497, 4.123] | 8d21e4abd30a3e84 [0.3118, 2.9497, 4.123] | IDENTICAL |
+| S2 | A4 | ba61dee16972d05f [3.9366, 5.1186, 4.2727] | ba61dee16972d05f [3.9366, 5.1186, 4.2727] | IDENTICAL |
+| S0 | A1 | b10c37398f2c2367 [10.0441, 10.2468, 15.1151] | b10c37398f2c2367 [10.0441, 10.2468, 15.1151] | IDENTICAL |
+| S1 | A1 | 1ad00c26b3ed5318 [9.1357, 13.5461, 6.3157] | 1ad00c26b3ed5318 [9.1357, 13.5461, 6.3157] | IDENTICAL |
+| S3 | CIRCLE | 817be1c8fdc8c1b7 [0.8774, 0.7887, 2.5053] | 817be1c8fdc8c1b7 [0.8774, 0.7887, 2.5053] | IDENTICAL |
+| FBL | A1 | 9ce9f2ded8291fbb [4.7162, 4.7332, 2.5947] | 13a55bbe9c463cda [4.8337, 5.014, 2.0004] | different |
+| FBL | A4 | 6c0abe5c01a15c8b [30.1533, 9.3838, 26.8373] | fb583c94fff70c4e [13.5839, 6.9643, 2.8167] | different |
+| FBL | A8 | e2c136594b8517f2 [1.4876, 3.7294, 1.9631] | 9a56653a5014ee67 [1.1038, 3.5682, 0.8504] | different |
+| FBL | CIRCLE | 72dec38af751c851 [0.3068, 0.4643, 0.7779] | 72dec38af751c851 [0.3068, 0.4643, 0.7779] | IDENTICAL |
+EQ CHECK cd050: PASS (S0-S3 identical; FBL both changes only where a peer is present; solo FBL identical)
+== round.py state / argument check on the new dirs (empty logs folder: must pass the state asserts and stop at the missing flights.json)
+    man = json.load(open(folder / 'flights.json'))
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/emptylogs/flights.json'
+    man = json.load(open(folder / 'flights.json'))
+FileNotFoundError: [Errno 2] No such file or directory: '/tmp/claude-1000/emptylogs/flights.json'

@@ -52,20 +52,31 @@ Without `simulator/` (a plain checkout of `origin/feature/auto-tuning`) `round.p
 | `FBL_TESTFLIGHT_CARD.md` | `f1a01e0c5a999be9704a7af58dca371a6234f85cde35fa0b96f8249a27056d42` |
 | `FBLboth/round_0/gains.yaml` | `22f79a9d6dfa60c253f13be5ec3206388394fff2252d42b60b22cf4c77b61933` |
 | `FBLboth/round_0/state.json` | `4a59625cff087b4005a8dbfbc82cf26d9328f10441701caad596aa9610dc5b83` |
-| `apply_gains_fbl.py` | `2b2c7e42812a2443f7d5459bfef098bfd2171b3318bd3b353274d3fd3b7bbd61` |
+| `apply_gains_fbl.py` | `e63abf56108834230b2545461156f8475e529020527991b56bee27c4f30b80ba` |
 | `apply_gains_fbl_shim.py` | `3e068017dc7cb3e584db4beb9110d67efdc773580388c49300cbbdfd926464f3` |
 | `crash_limit.py` | `563f65635e8ddbb9f24f35927032ff79d080dde48c398a53f3fbdc471ffa3fc8` |
 | `costs.py` | `1572dafd3f40c07988b025ae30faea7c84780ec39b41f0bf36888cc2bff33925` |
-| `fbl_model.py` | `10d63466584f7a09690d962b027a1bb4a30da26a95f463b952577e2e5839fa4e` |
+| `fbl_model.py` | `b8678cbc7c6f4825b20fc8ecae6907e7b7a4535c76ddc085c3437d13af0b52a6` |
 | `lab_pool.py` | `4a0b18f6ceefd3dcb887c9e6b65abc3e51eca0f09ab22e9861786b7bc5cfd95e` |
 | `loop_lib.py` | `99bc6617ef1323265f1d2d43f6a0503ec4f3d8a59ef82846cb46b45b0ac18e97` |
-| `preflight.py` | `2b084f7928459419c6aba39618548220423c0d9151e4f4a836cdd073451d7436` |
+| `preflight.py` | `b091ecc5e70ee64a96909f7b7447d4bd19b92ee915e6a780808f6a6795475270` |
 | `preview.py` | `b0e2228defb1ddfa557adeae09a4fe9be624d60eed98cd30ba8b6f813b3bc638` |
 | `reference.py` | `26141f87f1b8711818b70245e72766e412da65ab6126bff0bbca965297b3c3db` |
-| `round.py` | `2076c439a88c950e36744de753ff079490577ab8094cde596b6501cbfd0cbbf8` |
-| `session.py` | `29b10425a2014c6c53bbdbe43cfcac0d3556b17bbbca3107f8a050d897bc899b` |
-| `session_helpers/fbl_prime_v2b.py` | `7b99fb8408f4c5a19f054be3647d6628b1d925bcbdabd4ad61b4741237b483cc` |
+| `round.py` | `b13fd0e983fe9ef8b34d243136ca60fc444d2dbef3a5acb120ec059c2c8ee62d` |
+| `session.py` | `42b51abba1feef42682814534ee1b18201de5ee87be07449364cf39af670946f` |
+| `session_helpers/fbl_prime_v2b.py` | `08a7e99c2e54f5718e82617d77edfdef7e213b6d602e1741d53bfa25c69e6972` |
 | `usd_ingest.py` | `1455057b41a339de0373fe4eea764a30191f72895e8e66a29765b720434307e5` |
 
 ## 6. 3 Dec 2026 (F6): protocol v2.1 'ours21' and crash limit 70 deg
 `costs.py`, `loop_lib.py`, `usd_ingest.py`, `round.py`, `preflight.py`, `session.py` ported from the S0-S3 commits 4732958b / d66f76c3 (method ours21: cost position + attitude, fit states p v q w, +-10 % linear step, `--method ours21`); new `crash_limit.py` (user decision: crash tilt 70 deg for FBL as for S0-S3, frozen `simulator/frsim/config.py` untouched); `FBLboth/round_0/state.json` re-initialised with `--method ours21` (`gains.yaml` unchanged). The sha256 table above is updated (13 rows); see `experiments/diffcotune/fbl/report_F6.md`. These files are no longer byte-identical to the shared copies listed in section 1.
+
+## 7. 6 Dec 2026 evening: refit for rom / both (user decision), see `LAB_HANDOVER_2026-12-07.md`
+C_D 0.50 (one place: `fbl_model.C_D`; `round.py` and `preflight.py` read it; preflight 8f checks frsim and the simulator firmware against it), new net weights in `fbl_model.NN`, image `fbl_v2b_dshot_usd128_nnr01_candidate.bin` sha256 `460752948c2518ba005e59e984395a77cbb13eccba4fb95a256c0b8cc64fe011` (preflight 8d). The table above is updated for the changed files (6 rows). New files:
+| file | sha256 |
+|---|---|
+| `fbl_session.sh` | `142f1ba02b77f29abd6d36dbd167b826e5ca344f727ce790b35eba476376f21b` |
+| `session_helpers/s_prime.py` | `0c38db37de266b5d618215cdb73482b113d23244d6fd46e525c30e9731c8dc86` |
+| `FBLrom_cd050/round_0/gains.yaml` | `70ab5fe64349a075733e3b46d06ed580afef70dd91bf754131d753afb8c2ea8f` |
+| `FBLrom_cd050/round_0/state.json` | `53e960da5f6d498c4e66ce34351d16d85e527a260de58bb0796d571018d2b0a5` |
+| `FBLboth_cd050_nnr01/round_0/gains.yaml` | `9fec52d999af92ce8135a5a4eedbe95078844773bfb0ed593f02ced8988412d0` |
+| `FBLboth_cd050_nnr01/round_0/state.json` | `2be9e3a0fc4cc06696863c5351189dd3a5e0edad031a8c1c798d32cc2ce77f18` |

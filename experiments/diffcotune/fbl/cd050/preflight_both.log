@@ -1,0 +1,34 @@
+preflight FBL 2026-12-06 22:30:17
+[PASS] 1a frsim bindings cffirmware from /home/georg/Desktop/flying_robot_course_fbl/simulator/_build/crazyflie-firmware/build
+[PASS] 1b import scipy 
+[PASS] 1b import yaml 
+[PASS] 1b import torch 
+/home/georg/.local/lib/python3.10/site-packages/torch/cuda/__init__.py:129: UserWarning: CUDA initialization: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero. (Triggered internally at ../c10/cuda/CUDAFunctions.cpp:108.)
+  return torch._C._cuda_getDeviceCount() > 0
+No CUDA runtime is found, using CUDA_HOME='/usr'
+[PASS] 1c model rollout fbl_model compiled, A1 reference, 2350 ticks, finite, 21 s
+[PASS] 2 fly_file --check CIRCLE pad [0.0, 0.3]: pad x window [-0.250, 0.250] m; pad x = 0.000 -> inside (margin 0.250 m); pad y window [-0.500, 2.000] m; pad y = 0.300 -> inside (margin 0.800 m)
+[PASS] 2 fly_file --check FIG8 pad [0.0, 0.3]: pad x window [-0.540, 0.540] m; pad x = 0.000 -> inside (margin 0.540 m); pad y window [-1.080, 1.080] m; pad y = 0.300 -> inside (margin 0.780 m)
+[PASS] 2 OVAL refused refusing: OVAL is dropped from the lab test set (user decision 13 Nov); the file does not 
+[PASS] 3a round_0 gains yaml round trip: max |phi| = 0.0e+00 (default gains)
+[PASS] 3b FBL fragment = preset 1 + switches variant both: 11 values: 6 gains = FBL_DEFAULT_GAINS, en 1, inner 1, cd = fbl_model.C_D (0.50), dw_en 1, nn_en 1, no kr
+[PASS] 3c merge on a copy of the yaml only the 15 ctrlOmarIndi values differ, switches of FBL unchanged (checked inside cmd_merge): /tmp/claude-1000/f6/study_FBL_stock.yaml
+[PASS] 3d merge on the yaml of branch study_FBL_stock only cf5 ctrlFbl values differ (branch study_FBL_stock, read with git show)
+[PASS] 4a flights.json template tuning order ['A1', 'A8', 'A4', 'CIRCLE', 'FIG8'] (lab order), rotate_deg {'A1': None, 'A8': None, 'A4': -90.0, 'CIRCLE': -90.0, 'FIG8': -90.0}, 6 test flights
+[PASS] 4b frozen lab variant (Stage 8b, decision 2) method ours21, rounds 6, tuning ['A1', 'A8', 'CIRCLE', 'FIG8', 'A4'], states pvqw, 50 epochs best iterate True, Adam lr 0.01, gain limit 0.1, noise seeds 2, paper stop False, grad mode cfwd, RPM delay n/a: must be the frozen "ours" variant
+[PASS] 4c gain step bounds method ours21: theta_new in [0.9000, 1.1000] x theta_l (expected [0.90, 1.10], linear +-10 % as DiffTune)
+[PASS] 4e crash tilt limit (user decision 2026-12-03) effective limit {'config fbl': 70.0, 'config tree': 70.0, 'loop_lib': 70.0, 'usd_ingest': 70.0}: FBL must equal S0-S3 = 70 deg (set in lab_fbl/crash_limit.py; frozen frsim/config.py untouched, its own FBL value is 45)
+[PASS] 4d grad mode gradient mode of FBL: cfwd (round.py default table), loop_lib.GRAD_MODE cfwd
+[NOTE] 5a disk no 23 Oct merged files to size the logs
+[PASS] 5b load / memory load 2.0 (<= 22), MemAvailable 25.9 GB (>= 3; a pool needs about 6 GB)
+[NOTE] 6 desk-PC paths 5 lines name a desk path in the lab scripts (lab-run scripts: all through a flag or Path.home()): ["fly_file.py:12 read from ~/Desktop/crazyswarm2/crazyflie/config/crazyflies.yaml (read only; the lab PC's yaml decides at lab ", "fly_file.py:20 YAML = Path.home() / 'Desktop' / 'crazyswarm2' / 'crazyflie' / 'config' / 'crazyflies.yaml'", 'preflight.py:144 if re.search(r"/home/|Desktop|~/", line) and not line.strip().startswith(\'#\') and \'path\' not in f:', "preflight.py:169 repo = Path.home() / 'Desktop' / 'crazyswarm2'"]
+[PASS] 6b round.py has rule R3 marker R3-2026-11-16
+[PASS] 6c round.py has the extension rounds (no eligible set after round 5: up to 2 more rounds, never theta_0) markers extension_round_added / NO_ELIGIBLE_SET.md
+[PASS] 6d round.py has rule RS (R3 round: tuning restarts from theta_best; two R3 rounds in a row: stop, final gains = theta_best) marker RS-2026-11-17
+[PASS] 8a FBL variant variant both: residual True, ROM True, net True (model flags); frsim switch FRSIM_FBL_VARIANT read in controllers.configure: True
+[PASS] 8b model settings (decisions D1, D5, D7) SG_R 0, quantisation False, crash tilt 70 deg
+[PASS] 8c yaml of branch study_FBL_stock cf5 ctrlFbl en 1, inner 1 (read only); the branch yaml has cd 0.55, nn_en 1, dw_en None: all three are replaced by the gains fragment at the merge / prime (cd 0.50 from fbl_model.C_D)
+[PASS] 8d image for the drones (46075294, fbl_v2b_dshot_usd128_nnr01_candidate.bin = a152c922 + new net weights) sha256 460752948c25 = the .sha256 file and = the expected 46075294...; which image the drones run is confirmed in the lab by fbl_bench_check_v2.py (t_us_max)
+[PASS] 8f C_D and net weights in one place fbl_model.C_D 0.50 = frsim controllers c_d 0.50 = fragment cd 0.50; fbl_model.NN = simulator firmware fbl_nn_weights.c (max diff 0.0e+00)
+[PASS] 8e uSD channels usd_fbl_config.txt logs the raw variable of every channel usd_ingest reads (16 of 16)
+PREFLIGHT PASSED

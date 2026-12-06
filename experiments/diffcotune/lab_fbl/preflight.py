@@ -39,7 +39,8 @@ def main():
     try:
         import reference as R
         from frsim import config, controllers  # noqa
-        import cffirmware  # noqa
+        from frsim import firmware as _fwload
+        cffirmware = _fwload.load()  # noqa  (the simulator's own loader: FRSIM_FIRMWARE_BUILD or its default; a bare `import cffirmware` needs the build dir on PYTHONPATH)
         res(True, '1a frsim bindings', 'cffirmware from %s' % Path(cffirmware.__file__).parent, )
     except Exception as e:
         res(False, '1a frsim bindings', repr(e)); return end()
@@ -75,11 +76,11 @@ def main():
         sd = Path(td) / ctrl; RD.init_state(sd); rd = sd / 'round_0'
         st = json.load(open(rd / 'state.json')); phi = RD.yaml_to_phi(rd / 'gains.yaml')
         res(float(np.abs(phi).max()) < 1e-12 and float(np.abs(np.array(st['phi'])).max()) == 0.0, '3a round_0 gains', 'yaml round trip: max |phi| = %.1e (default gains)' % float(np.abs(phi).max()))
-        if ctrl == 'FBL':          # Stage F2: the FBL fragment = ctrlFbl en 1, inner 1, cd 0.55, dw_en / nn_en of the variant, the 6 gains = preset 1 (FBL_DEFAULT_GAINS)
+        if ctrl == 'FBL':          # Stage F2: the FBL fragment = ctrlFbl en 1, inner 1, cd = fbl_model.C_D (0.50), dw_en / nn_en of the variant, the 6 gains = preset 1 (FBL_DEFAULT_GAINS)
             import apply_gains_fbl_shim as AGF  # noqa
             g = AGF.AG.load_fragment(rd / 'gains.yaml'); dflt = {p: float(L.GAIN_DEFAULT[i]) for i, (n, ps) in enumerate(RD.GAIN_PARAMS) for p in ps}; dw, nn = RD.FBL_SWITCHES[RD.FBL_VARIANT]
-            fixed = dict(en=1.0, inner=1.0, cd=0.55, dw_en=float(dw), nn_en=float(nn))
-            res(all(abs(g[k] - v) <= 1e-12 * abs(v) for k, v in dflt.items()) and all(g.get(k) == v for k, v in fixed.items()) and len(g) == 11 and 'kr_xy' not in g, '3b FBL fragment = preset 1 + switches', 'variant %s: %d values: 6 gains = FBL_DEFAULT_GAINS, en 1, inner 1, cd 0.55, dw_en %d, nn_en %d, no kr' % (RD.FBL_VARIANT, len(g), dw, nn))
+            fixed = dict(en=1.0, inner=1.0, cd=float(dict(RD.FBL_FIXED_PARAMS)['cd']), dw_en=float(dw), nn_en=float(nn))
+            res(all(abs(g[k] - v) <= 1e-12 * abs(v) for k, v in dflt.items()) and all(g.get(k) == v for k, v in fixed.items()) and len(g) == 11 and 'kr_xy' not in g, '3b FBL fragment = preset 1 + switches', 'variant %s: %d values: 6 gains = FBL_DEFAULT_GAINS, en 1, inner 1, cd = fbl_model.C_D (0.50), dw_en %d, nn_en %d, no kr' % (RD.FBL_VARIANT, len(g), dw, nn))
         else:
             g = AG.load_fragment(rd / 'gains.yaml'); dflt = {p: float(L.GAIN_DEFAULT[i]) for i, (n, ps) in enumerate(RD.GAIN_PARAMS) for p in ps}
             res(all(abs(g[k] - v) <= 1e-12 * abs(v) for k, v in dflt.items()) and len(g) == 15, '3b gains = firmware defaults', '%d values equal TREE_DEFAULT_GAINS' % len(g))
@@ -157,7 +158,7 @@ def main():
 
 
 def fbl_checks(a, res):
-    """Stage F2 (FBL): 8a the variant and its model flags / the frsim variant switch (simulator patch 0001); 8b the yaml of branch study_FBL_stock has ctrlFbl en 1, inner 1, cd 0.55 (read with git show); 8c the candidate image named in docs/fbl/LAB_PLAN.md
+    """Stage F2 (FBL): 8a the variant and its model flags / the frsim variant switch (simulator patch 0001); 8b the yaml of branch study_FBL_stock has ctrlFbl en 1, inner 1, cd = fbl_model.C_D (0.50) (read with git show); 8c the candidate image named in docs/fbl/LAB_PLAN.md
     exists and has the sha256 of its .sha256 file (the file only; which image is on the drones is not checkable offline); 8d the usd config usd_fbl_config.txt holds every channel usd_ingest reads; 8e crash limit 45 deg for FBL."""
     import hashlib, yaml as _y, fly_file as FF
     import fbl_model as FM
@@ -170,14 +171,26 @@ def fbl_checks(a, res):
         r = subprocess.run(['git', '-C', str(repo), 'show', 'study_FBL_stock:crazyflie/config/crazyflies.yaml'], capture_output=True, text=True)
         if r.returncode == 0:
             c = _y.safe_load(r.stdout)['robots']['cf5']['firmware_params']; f = c.get('ctrlFbl', {})
-            res(f.get('en') == 1 and f.get('inner') == 1 and abs(float(f.get('cd', 0)) - 0.55) < 1e-9, '8c yaml of branch study_FBL_stock', 'cf5 ctrlFbl en %s, inner %s, cd %s (read only); the yaml values nn_en %s / dw_en %s are replaced by the fragment of the variant' % (f.get('en'), f.get('inner'), f.get('cd'), f.get('nn_en'), f.get('dw_en')))
+            res(f.get('en') == 1 and f.get('inner') == 1, '8c yaml of branch study_FBL_stock', 'cf5 ctrlFbl en %s, inner %s (read only); the branch yaml has cd %s, nn_en %s, dw_en %s: all three are replaced by the gains fragment at the merge / prime (cd %.2f from fbl_model.C_D)' % (f.get('en'), f.get('inner'), f.get('cd'), f.get('nn_en'), f.get('dw_en'), FM.C_D))
         else: res(False, '8c yaml of branch study_FBL_stock', 'git show failed: ' + r.stderr.strip()[:100], note=True)
     else: res(False, '8c yaml of branch study_FBL_stock', 'crazyswarm2 repo not found at %s' % repo, note=True)
-    root = Path.home() / 'Desktop' / 'flying_robot_course'; art = root / 'flying_drone_stack' / 'firmware_app' / 'build_artifacts'; img = art / 'fbl_v2b_dshot_usd128_candidate.bin'; shaf = art / 'fbl_v2b_dshot_usd128_candidate.sha256'; IMG_SHA = 'a152c92219fc15f2d6bb12532714248eb27c293dcf07b4680b54c19eb4f86d06'          # image on both drones (planning agent 3 Dec): fbl_v2b + DShot + usd128
+    root = Path.home() / 'Desktop' / 'flying_robot_course'; art = root / 'flying_drone_stack' / 'firmware_app' / 'build_artifacts'
+    if not (art / 'fbl_v2b_dshot_usd128_nnr01_candidate.bin').exists(): art = TOP.parent / 'fbl' / 'stage4_knode' / 'refit_2026-12-06'          # where the candidate was built (FBL worktree); the lab copy goes to build_artifacts
+    img = art / 'fbl_v2b_dshot_usd128_nnr01_candidate.bin'; shaf = art / 'fbl_v2b_dshot_usd128_nnr01_candidate.sha256'; IMG_SHA = '460752948c2518ba005e59e984395a77cbb13eccba4fb95a256c0b8cc64fe011'          # image on both drones (planning agent 3 Dec): fbl_v2b + DShot + usd128
     if img.exists() and shaf.exists():
         h = hashlib.sha256(img.read_bytes()).hexdigest(); want = shaf.read_text().split()[0]
-        res(h == want == IMG_SHA, '8d image on the drones (a152c922, fbl_v2b_dshot_usd128_candidate.bin)', 'sha256 %s %s the .sha256 file and %s the expected a152c922...; which image the drones run is confirmed in the lab by fbl_bench_check_v2.py (t_us_max)' % (h[:12], '=' if h == want else '!=', '=' if h == IMG_SHA else '!='))
+        res(h == want == IMG_SHA, '8d image for the drones (46075294, fbl_v2b_dshot_usd128_nnr01_candidate.bin = a152c922 + new net weights)', 'sha256 %s %s the .sha256 file and %s the expected 46075294...; which image the drones run is confirmed in the lab by fbl_bench_check_v2.py (t_us_max)' % (h[:12], '=' if h == want else '!=', '=' if h == IMG_SHA else '!='))
     else: res(False, '8d candidate image', 'file not found in %s' % art, note=True)
+    try:          # 8f (2026-12-06 refit): C_D and the net weights are the same in the torch tuning model, the frsim controller set-up and the simulator's firmware build
+        import re as _re, numpy as _n
+        import round as RD  # noqa  (already imported by main)
+        from frsim import firmware as _fwm, controllers as _C
+        _fw = _fwm.load(); _om = _fw.controllerOmarIndi_t(); _fw.controllerOmarIndiInit(_om); _C.configure(_fw, _om, _C.get('FBL'), dict(_C.FBL_DEFAULT_GAINS))
+        _src = (Path(os.environ.get('FRSIM_FIRMWARE_BUILD', str(TOP.parents[1] / 'simulator/_build/crazyflie-firmware/build'))).parent / 'src/modules/src/fbl_nn_weights.c').read_text(); _src = _src[_src.index('fbl_nn_weights = {'):]
+        _cw = _n.array([float(x) for x in _re.findall(r'(-?[0-9.]+(?:e-?[0-9]+)?)f', _src)]); _tw = _n.concatenate([_n.ravel(FM.NN[k]) for k in ('w1', 'b1', 'w2', 'b2')])
+        res(abs(float(_om.fbl.c_d) - FM.C_D) < 1e-7 and len(_cw) == len(_tw) and float(_n.abs(_cw - _tw).max()) < 1e-9 and abs(dict(RD.FBL_FIXED_PARAMS)['cd'] - FM.C_D) < 1e-12, '8f C_D and net weights in one place', 'fbl_model.C_D %.2f = frsim controllers c_d %.2f = fragment cd %.2f; fbl_model.NN = simulator firmware fbl_nn_weights.c (max diff %.1e)' % (FM.C_D, _om.fbl.c_d, dict(RD.FBL_FIXED_PARAMS)['cd'], float(_n.abs(_cw - _tw).max())))
+    except Exception as e:
+        res(False, '8f C_D and net weights in one place', repr(e)[:200])
     cfg = root / 'flying_drone_stack' / 'tools' / 'usd_fbl_config.txt'; sys.path.insert(0, str(root / 'flying_drone_stack' / 'tools'))
     try:
         from decode_usd_log import RENAME

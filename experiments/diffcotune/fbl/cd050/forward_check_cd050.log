@@ -1,0 +1,68 @@
+variant both: frsim 14 episodes 83 s
+  both A1 model 35 s
+  both A8 model 51 s
+  both CIRCLE model 23 s
+  both FIG8 model 25 s
+  both A4 model 35 s
+  both A4c2 model 35 s
+  both OVAL model 30 s
+variant rom: frsim 14 episodes 82 s
+  rom A1 model 32 s
+  rom A8 model 47 s
+  rom CIRCLE model 23 s
+  rom FIG8 model 25 s
+  rom A4 model 32 s
+  rom A4c2 model 32 s
+  rom OVAL model 30 s
+variant base: frsim 14 episodes 82 s
+  base A1 model 30 s
+  base A8 model 44 s
+  base CIRCLE model 22 s
+  base FIG8 model 25 s
+  base A4 model 30 s
+  base A4c2 model 30 s
+  base OVAL model 29 s
+variant scen row rms_frsim rms_model rel% maxpos_mm maxvel_mm/s maxatt_deg pass
+both  A1      KD       2.2410   2.2491  0.3636     0.286     0.825   0.0018 True
+both  A1      KDfit    3.6141   3.6231  0.2477     1.786     7.361   0.0234 True
+both  A8      KD       3.2960   3.2885  0.2275     1.315     3.331   0.1865 True
+both  A8      KDfit    3.6693   3.6677  0.0428     2.817    10.052   0.0819 True
+both  CIRCLE  KD       7.6233   7.6375  0.1856     0.304     0.851   0.0748 True
+both  CIRCLE  KDfit    7.6497   7.6644  0.1920     0.334     1.096   0.0753 True
+both  FIG8    KD       7.2346   7.2471  0.1736     0.383     0.891   0.0422 True
+both  FIG8    KDfit    7.1484   7.1588  0.1457     0.346     1.125   0.0421 True
+both  A4      KD       9.3861   9.3817  0.0469     0.771     3.835   0.1167 True
+both  A4      KDfit    9.9537   9.9508  0.0286     0.605     2.568   0.0295 True
+both  A4c2    KD       9.6672   9.6637  0.0364     0.326    17.535   0.0290 True
+both  A4c2    KDfit   10.4355  10.4312  0.0414     0.626     3.716   0.0986 True
+both  OVAL    KD       6.4450   6.4598  0.2288     0.279     0.870   0.0393 True
+both  OVAL    KDfit    6.5277   6.5433  0.2393     0.421     1.394   0.0393 True
+rom   A1      KD       3.0537   3.0592  0.1812     0.305     0.630   0.0032 True
+rom   A1      KDfit    4.4198   4.4266  0.1535     0.286     1.323   0.0250 True
+rom   A8      KD       3.4728   3.4791  0.1839     0.352     1.207   0.0188 True
+rom   A8      KDfit    4.1086   4.1137  0.1240     0.649     2.911   0.0198 True
+rom   CIRCLE  KD       7.6233   7.6375  0.1856     0.304     0.851   0.0748 True
+rom   CIRCLE  KDfit    7.6497   7.6644  0.1920     0.334     1.096   0.0753 True
+rom   FIG8    KD       7.2346   7.2471  0.1736     0.383     0.891   0.0422 True
+rom   FIG8    KDfit    7.1484   7.1588  0.1457     0.346     1.125   0.0421 True
+rom   A4      KD       9.1279   9.1246  0.0359     0.239     1.343   0.0374 True
+rom   A4      KDfit    9.8422   9.8406  0.0165     0.610     2.540   0.0370 True
+rom   A4c2    KD       9.6242   9.6202  0.0417     1.058     2.996   0.0725 True
+rom   A4c2    KDfit   10.3841  10.3813  0.0265     0.657     3.602   0.0696 True
+rom   OVAL    KD       6.4450   6.4598  0.2288     0.279     0.870   0.0393 True
+rom   OVAL    KDfit    6.5277   6.5433  0.2393     0.421     1.394   0.0393 True
+base  A1      KD       0.3041   0.3039  0.0471     0.198     0.674   0.0020 True
+base  A1      KDfit    2.0830   2.0953  0.5903     1.313     3.665   0.0540 False
+base  A8      KD       4.4618   4.4653  0.0780     0.823     3.404   0.0361 True
+base  A8      KDfit    5.1499   5.1505  0.0132     0.463     2.406   0.0311 True
+base  CIRCLE  KD       7.6233   7.6375  0.1856     0.304     0.851   0.0748 True
+base  CIRCLE  KDfit    7.6497   7.6644  0.1920     0.334     1.096   0.0753 True
+base  FIG8    KD       7.2346   7.2471  0.1736     0.383     0.891   0.0422 True
+base  FIG8    KDfit    7.1484   7.1588  0.1457     0.346     1.125   0.0421 True
+base  A4      KD      11.0960  11.0910  0.0449     0.749     1.926   0.0426 True
+base  A4      KDfit   12.3007  12.2973  0.0278     0.588     2.194   0.0249 True
+base  A4c2    KD      11.9368  11.9334  0.0278     0.374     1.681   0.0234 True
+base  A4c2    KDfit   13.6755  13.6611  0.1050     1.766     3.033   0.0510 True
+base  OVAL    KD       6.4450   6.4598  0.2288     0.279     0.870   0.0393 True
+base  OVAL    KDfit    6.5277   6.5433  0.2393     0.421     1.394   0.0393 True
+FORWARD CHECK FBL r33: FAIL (42 cells, tolerance 0.5 % relative 3-D RMS)

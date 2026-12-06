@@ -62,11 +62,11 @@ def hhmm(t): return time.strftime('%H:%M', time.localtime(t))
 
 
 def switch_commands_fbl(variant, solo=False, root='experiments/diffcotune/lab_fbl', yaml='<crazyflies.yaml>', uri='<cf5 uri>', frag=None):
-    """Stage F2: the FBL block (crazyswarm2 branch study_FBL_stock, image per docs/fbl/LAB_PLAN.md:10). The gains fragment carries ctrlFbl en 1, inner 1, cd 0.55, dw_en, nn_en and the 6 gains."""
+    """Stage F2: the FBL block (crazyswarm2 branch study_FBL_stock, image per docs/fbl/LAB_PLAN.md:10). The gains fragment carries ctrlFbl en 1, inner 1, cd = fbl_model.C_D (0.50), dw_en, nn_en and the 6 gains."""
     dw, nn = {'base': (0, 0), 'rom': (1, 0), 'both': (1, 1)}[variant]
     return ['stop CS2 (the radio is shared); crazyswarm2 on branch study_FBL_stock (read only: copy its crazyflies.yaml, never edit the repo)',
             'python3 experiments/diffcotune/lab_fbl/session_helpers/fbl_prime_v2b.py prime --uri %s --fragment %s     # cf5 on controller 9 + the ctrlFbl values BEFORE the CS2 launch (the controller init wipes the ctrlFbl values of a fresh boot); after every power cycle of cf5 (lab_fbl bundle: v2b helper, fbl_prime_controller.py fails on this image at ctrlFbl.z_on)' % (uri, frag or '<fragment>'),
-            'python3 experiments/diffcotune/lab_fbl/apply_gains_fbl.py merge --fragment %s --yaml %s     # ctrlFbl: en 1, inner 1, cd 0.55, dw_en %d, nn_en %d + the 6 gains; put the .new file in place' % (frag or '<fragment>', yaml, dw, nn),
+            'python3 experiments/diffcotune/lab_fbl/apply_gains_fbl.py merge --fragment %s --yaml %s     # ctrlFbl: en 1, inner 1, cd = fbl_model.C_D (0.50), dw_en %d, nn_en %d + the 6 gains; put the .new file in place' % (frag or '<fragment>', yaml, dw, nn),
             'launch CS2 (applies the yaml firmware_params); stop CS2 again; python3 experiments/diffcotune/lab_fbl/apply_gains_fbl.py readback --uri %s --fragment %s     # fresh connection: gains, en, inner, cd, dw_en, nn_en, stabilizer.controller 9' % (uri, frag or '<fragment>'),
             'after a flash only: python3 flying_drone_stack/tools/check_active_controller.py %s 9' % uri,
             'relaunch CS2; %s' % ('cf_second disabled (solo scenarios CIRCLE, FIG8)' if solo else 'cf_second enabled (A1, A8, A4)')]

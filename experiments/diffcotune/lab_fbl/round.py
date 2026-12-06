@@ -64,7 +64,8 @@ GAIN_PARAMS = [('Pxy', ['Kpos_Px', 'Kpos_Py']), ('Pz', ['Kpos_Pz']), ('Dxy', ['K
 # Stage F2: FBL gains -> firmware parameters of the ctrlFbl group (controller_omar_indi.c PARAM_GROUP ctrlFbl); kr_xy / kr_z are not tuned and not written (unused with inner 1); the variant switches per block
 FBL_GAIN_PARAMS = [('kp_xy', ['kp_xy']), ('kv_xy', ['kv_xy']), ('ki_xy', ['ki_xy']), ('kp_z', ['kp_z']), ('kv_z', ['kv_z']), ('ki_z', ['ki_z'])]
 FBL_SWITCHES = {'base': (0, 0), 'rom': (1, 0), 'both': (1, 1)}          # variant -> (dw_en, nn_en)
-FBL_FIXED_PARAMS = [('en', 1), ('inner', 1), ('cd', 0.55)]          # as the crazyswarm2 branch study_FBL_stock (en 1, inner 1, cd 0.55)
+import fbl_model as _FM  # noqa  (lab_fbl copy: this folder is first on sys.path)
+FBL_FIXED_PARAMS = [('en', 1), ('inner', 1), ('cd', _FM.C_D)]          # cd comes from ONE place, fbl_model.C_D (0.50 since the refit of 2026-12-06; preflight 8f checks frsim and the sim firmware against it); en 1, inner 1 as the crazyswarm2 branch study_FBL_stock
 if _ctrl == 'FBL': GAIN_PARAMS = FBL_GAIN_PARAMS
 ROBOT = 'cf5'          # the study drone (crazyflies.yaml: cf5 = bottom, scored)
 # the peer input of the S0 model: the LOGGED top-drone path for the two-drone tuning scenarios (decision 13 Nov: on 23 Oct A1 it moves the model from 10.1 to 20.4-20.7 cm against the real 20.5-22.1 cm)
@@ -85,7 +86,7 @@ def gains_to_yaml(phi, path, header=''):
     g = L.gains_of(np.asarray(phi, float))
     lines = ['# DiffCoTune %s gains to fly (Stage 4a / 5). Merge into the cf5 block of the study_%s crazyflies.yaml; written by lab/round.py, not applied by it.' % (L.CTRL, L.CTRL)]
     lines += ['# ' + h for h in header.splitlines() if h]
-    if L.CTRL == 'FBL':          # Stage F2: ctrlFbl fragment: en 1, inner 1, cd 0.55, the variant switches dw_en / nn_en, then the 6 gains
+    if L.CTRL == 'FBL':          # Stage F2: ctrlFbl fragment: en 1, inner 1, cd = fbl_model.C_D (0.50), the variant switches dw_en / nn_en, then the 6 gains
         dw, nn = FBL_SWITCHES[FBL_VARIANT]
         lines += ['# FBL variant: %s (dw_en %d, nn_en %d). kr_xy / kr_z are not written (not tuned, unused with inner 1).' % (FBL_VARIANT, dw, nn), 'robots:', '  %s:' % ROBOT, '    firmware_params:', '      ctrlFbl:']
         for k, v in FBL_FIXED_PARAMS + [('dw_en', dw), ('nn_en', nn)]:

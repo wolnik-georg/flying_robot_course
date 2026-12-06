@@ -1,3 +1,5 @@
+> **2026-12-07: superseded for image, C_D and state dirs by `LAB_HANDOVER_2026-12-07.md`** (image `fbl_v2b_dshot_usd128_nnr01_candidate.bin` sha256 `460752948c25...fe011`, `ctrlFbl.cd` 0.50 for rom / both, state dirs `FBLrom_cd050`, `FBLboth_cd050_nnr01`; base continues in `FBLbase`). The text below is the earlier card.
+
 # FBL lab card (DiffCoTune Split-Alternate, frozen lab variant "ours", rules R3 / RS, 6 rounds of 5 tuning flights): Stage F2, 18 Nov 2026 (desk, not flown)
 
 Same method as the S0-S3 cards (`S0_LAB_CARD.md`, `INTERLEAVED_LAB_CARD.md`): items that are identical (flight commands of the 5 tuning scenarios and the test cell, merging the uSD files, `flights.json`, rules R3 / RS, abort rules, battery, never radio CSVs) are not repeated here; only what differs for FBL is listed. Variants to tune: **base, rom, both** (net is never tuned). One block of 6 rounds per variant; state folder `lab/FBL<variant>/`, one gain set per variant, θ_0 = preset 1 (kp_xy 14.0, kv_xy 9.5, ki_xy 12.0, kp_z 11.25, kv_z 5.4, ki_z 12.0; `simulator/frsim/controllers.py:36`). kr_xy 59.5 / kr_z 35.0 are not tuned and not written (unused with `inner 1`).

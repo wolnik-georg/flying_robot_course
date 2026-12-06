@@ -1,0 +1,19 @@
+== init
+22:07:57 initialised /home/georg/Desktop/flying_robot_course_fbl/experiments/diffcotune/lab_fbl/FBLrom_cd050
+22:07:59 initialised /home/georg/Desktop/flying_robot_course_fbl/experiments/diffcotune/lab_fbl/FBLboth_cd050_nnr01
+== preflight
+base: PREFLIGHT FAILED: 1a frsim bindings | 1 FAIL
+rom: PREFLIGHT FAILED: 1a frsim bindings | 1 FAIL
+both: PREFLIGHT FAILED: 1a frsim bindings | 1 FAIL
+== eq_check
+[["S1", "A8", 1.4952183259130019, 4.6155979204659365, 4.0704511479565175, 37.739879690817865, 49340.31155978913], ["S3", "A4", 0.9474635129361537, 4.633171364437822, 3.008538357647273, 38.90662571015963, 23755.396142523183], ["S0", "A8", 0.3118354683731392, 2.9497498066599617, 4.123042117030703, 25.
+mine (variant both)  DIFFERENT
+[["S1", "A8", 1.4952183259130019, 4.6155979204659365, 4.0704511479565175, 37.739879690817865, 49340.31155978913], ["S3", "A4", 0.9474635129361537, 4.633171364437822, 3.008538357647273, 38.90662571015963, 23755.396142523183], ["S0", "A8", 0.3118354683731392, 2.9497498066599617, 4.123042117030703, 25.
+mine (variant rom ): differs only in [('FBL', 'A1'), ('FBL', 'A4'), ('FBL', 'A8')] (selects the FBL variant, as intended)
+mine (variant base): differs only in [('FBL', 'A1'), ('FBL', 'A4'), ('FBL', 'A8')] (selects the FBL variant, as intended)
+EQ CHECK F5: DIFFERENT
+== forward check (torch model vs host build, new values)
+base  A4c2    KDfit   13.6755  13.6611  0.1050     1.766     3.033   0.0510 True
+base  OVAL    KD       6.4450   6.4598  0.2288     0.279     0.870   0.0393 True
+base  OVAL    KDfit    6.5277   6.5433  0.2393     0.421     1.394   0.0393 True
+FORWARD CHECK FBL r33: FAIL (42 cells, tolerance 0.5 % relative 3-D RMS)

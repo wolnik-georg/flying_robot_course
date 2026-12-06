@@ -53,7 +53,7 @@ DT_LAW = 2e-3                                                             # dt o
 DT_PID = 2e-3                                                             # dt of the stock rate / yaw PIDs
 ROM_ARM, ROM_RHO, ROM_G, ROM_BD, ROM_Z0C, ROM_ALPHA, ROM_S, ROM_RPROP, ROM_NG = 0.050, 1.293, 9.81, 6.84, 3.08, 0.414213562, 0.0997, 0.0225, 10
 ROM_COS = [1.0, 7.660444431e-01, 1.736481777e-01, -5.0e-01, -9.396926208e-01, -9.396926208e-01, -5.0e-01, 1.736481777e-01, 7.660444431e-01, 1.0]
-BETA_ABG, GAMMA_ABG, C_D = 0.4, 0.1, 0.55          # firmware beta, gamma (fbl.beta, fbl.gamma defaults); C_D as controllers.configure sets it
+BETA_ABG, GAMMA_ABG, C_D = 0.4, 0.1, 0.50          # firmware beta, gamma (fbl.beta, fbl.gamma defaults); C_D as controllers.configure sets it
 THRUST_MAX_N = 0.2; MAX_THRUST = 4 * THRUST_MAX_N; U16 = 65535.0; IDLE_COUNTS = 7000.0
 RATE_KP, RATE_KI, RATE_KD, RATE_IL = (200.0, 200.0, 120.0), (400.0, 400.0, 16.7), (2.5, 2.5, 0.0), (33.3, 33.3, 166.7)
 YAW_KP, YAW_KI, YAW_KD, YAW_IL = 6.0, 1.0, 0.35, 360.0
@@ -63,8 +63,8 @@ GYRO_LPF = os.environ.get('FBL_GYRO_LPF', '1') != '0'                      # Sta
 _FR = 1000.0 / 80.0; _OHM = math.tan(math.pi / _FR); _C = 1.0 + 2.0 * math.cos(math.pi / 4.0) * _OHM + _OHM * _OHM
 LPF_B0 = _OHM * _OHM / _C; LPF_B1 = 2.0 * LPF_B0; LPF_A1 = 2.0 * (_OHM * _OHM - 1.0) / _C; LPF_A2 = (1.0 - 2.0 * math.cos(math.pi / 4.0) * _OHM + _OHM * _OHM) / _C   # filter.c lpf2pSetCutoffFreq
 NFS = 29                                                                  # fst: vel_est 0:3, acc_est 3:6, int_err 6:9, init 9, peer_prev 10:13, peer_vel 13:16, peer_pos 16:19, peer_cnt 19, yaw_sp 20, rate_int 21:24, rate_prev 24:27, yaw_int 27, yaw_prev 28
-NN = dict(w1=[[0.869367301, -0.0794358477], [-2.96447873, 0.502544641], [0.36294508, -0.348767281], [-0.80364579, -0.399012148]], b1=[-0.0260919183, -0.538594186, 0.26444912, 0.0790786892],
-          w2=[[-0.278275579, -0.596521318, -0.445636719, -0.226835236], [0.238675922, 0.184005216, -0.162619084, -0.501317501], [-0.832299173, -0.86985296, -0.501201808, 0.467404276]], b2=[-0.35890916, -0.0474214554, -0.237855569])
+NN = dict(w1=[[-2.69519949, 0.103388652], [-0.459309131, -0.318843156], [-0.427995592, -0.880783081], [0.236820161, 0.232925057]], b1=[-0.511568427, -0.114528865, 0.107515834, 0.101733923],
+          w2=[[-0.00934791937, 0.0112318117, -0.564022362, 0.0552367009], [-0.0742920786, 0.068966493, 0.186645389, -0.00772677828], [-1.1559484, 0.542162955, 0.89252764, -0.319223821]], b2=[-0.228486344, 0.0548901111, -0.125235096])
 
 
 RAW_MIX = False                                                          # F4 opt-in switch, set by fbl_model_r33.py

@@ -1,3 +1,5 @@
+> **2026-12-07: superseded for image, C_D and state dirs by `LAB_HANDOVER_2026-12-07.md`** (image `fbl_v2b_dshot_usd128_nnr01_candidate.bin` sha256 `460752948c25...fe011`, `ctrlFbl.cd` 0.50 for rom / both, state dirs `FBLrom_cd050`, `FBLboth_cd050_nnr01`; base continues in `FBLbase`). The text below is the earlier card.
+
 # FBL flash card (image `fbl_v2`, authors-aligned): Stage F2c, 18 Nov 2026 (desk, nothing flashed, nothing flown)
 
 **Not for use before the S0–S3 tuning sessions are done**, unless the user decides otherwise (decision E3 of 18 Nov: flashing is the user's call). This card is the sequence for the day it is flashed. It replaces rows 1, 4 and the image row of `FBL_LAB_CARD.md` (that card still names the 25 Oct image `e3593a6f…`, which does not match the model). Which image is on the drones now: not stated.

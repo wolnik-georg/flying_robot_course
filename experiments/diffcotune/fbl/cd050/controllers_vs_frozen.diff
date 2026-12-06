@@ -1,0 +1,23 @@
+--- /tmp/claude-1000/f6/frozen/simulator/frsim/controllers.py	2026-12-02 17:03:04.000000000 +0100
++++ simulator/frsim/controllers.py	2026-12-06 21:54:32.542208531 +0100
+@@ -11,6 +11,7 @@
+ S0 - S3 share the same 10 gains; FBL has 6 gains. Everything that is not a gain is fixed here (one place per strategy).
+ """
+ 
++import os
+ from dataclasses import dataclass
+ 
+ from . import config
+@@ -129,7 +130,11 @@
+     omar.fbl.inner = 1  # stock rate loop inside FBL, flown from takeoff to landing
+     omar.fbl.abg_on_new = 0
+     omar.fbl.nn_en = 1  # 4-neuron force network of the FBL residual on
+-    omar.fbl.c_d = 0.55  # drag coefficient of the FBL residual model
++    omar.fbl.c_d = 0.50  # drag coefficient of the FBL residual model
++    _fbl_variant = os.environ.get('FRSIM_FBL_VARIANT', 'both')  # Stage F1 (DiffCoTune FBL): base = no residual, rom = ROM only, both = ROM + net (default, unchanged)
++    if _fbl_variant != 'both':
++        omar.fbl.dw_en = 0 if _fbl_variant == 'base' else 1
++        omar.fbl.nn_en = 0
+     fw.cvar.g_rnn_div = 10  # NS2 evaluated every 10th controller tick
+     fw.cvar.g_rnn_en = int(controller.ns2) if controller.tree else 0
+     if controller.tree:
