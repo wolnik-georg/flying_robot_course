@@ -6,14 +6,17 @@ Reporting: keep-best over all rounds so far and, for the record, over the protoc
 | Controller | Ingested | Best round (cost, RMS) | Best, rounds 0-5 only | Next gains |
 |---|---|---|---|---|
 | S0 | 0-7 | r7 (0.00336, 4.19 cm) | r5 (0.01159, 6.31 cm) | round 8 ready |
-| S1 | 0-7 | r2 (0.00188, 2.27 cm) | r2 | round 8 flown, step queued |
-| S2 | 0-5 | r5 (0.01315, 5.48 cm) | r5 | round 6 flown, step running |
+| S1 | 0-7 | r2 (0.00188, 2.27 cm) | r2 | round 8 flown, not yet ingested; round 9 gains ready |
+| S2 | 0-5 | r5 (0.01315, 5.48 cm) | r5 | round 6 flown, not yet ingested; round 7 gains ready |
 | S3 | 0-7 | r5 (0.00191, 2.20 cm) | r5 | round 8 ready |
 | FBL base | 0-2 | r1 (0.00921, 9.08 cm) | r1 | round 3 flown, step queued |
 | FBL rom (pre-refit) | 0-2 | r2 (0.00721, 7.81 cm) | r2 | round 3 ready, NOT flown (paused) |
 | FBL both (pre-refit) | 0-1 | r1 (0.00889, 9.11 cm) | r1 | round 2 flown, step running |
 
-## FBL priority and pause (user decision, 6 Dec)
+## FBL PAUSED 12-06, lag investigation (user order, overrides everything below)
+**FBL paused 12-06, lag investigation; all FBL rounds so far may restart.** No new FBL flights and no new FBL desk steps (base, rom, both). No flash. Steps that were running finished (never killed): FBL base round 3 step -> base round 4 gains and FBL both round 2 step -> both round 3 gains exist ONLY in the desk tree (`results/kd81/FBLbase/round_4`, `FBLboth/round_3`; previews passed) and are NOT copied to the lab tree and must NOT be flown. S0-S3 rounds continue as before.
+
+## FBL priority and pause (user decision, 6 Dec; superseded by the lag-investigation pause above)
 * Priority: FBL base flights and desk steps first. S rounds only in spare time.
 * rom and both: no new flights. They restart from round 0 with a refitted C_D and a retrained net after the user's decision. Running / queued rom and both desk steps finish; every rom and both round is marked **pre-refit** (rounds flown and gains computed before the refit): rom rounds 0-3 (round 3 gains exist, unflown), both rounds 0-2 (round 3 gains not yet computed).
 
