@@ -1,0 +1,103 @@
+{
+"base_heldout_r2": {
+"flights": [
+"base/round_2/A1",
+"base/round_2/A8",
+"base/round_2/A4"
+],
+"rows": [
+1501,
+597,
+767
+],
+"seconds": 28.650000000000027,
+"r_median": 0.034689100334254847,
+"dz_median": 0.379585,
+"label_z_std": 1.2608232702926023
+},
+"rom_all": {
+"flights": [
+"rom/round_0/A1",
+"rom/round_0/A8",
+"rom/round_0/A4",
+"rom/round_1/A1",
+"rom/round_1/A8",
+"rom/round_1/A4",
+"rom/round_2/A1",
+"rom/round_2/A8",
+"rom/round_2/A4"
+],
+"rows": [
+1654,
+601,
+755,
+1722,
+577,
+637,
+1499,
+582,
+763
+],
+"seconds": 87.90000000000008,
+"r_median": 0.024782547777986226,
+"dz_median": 0.37770000000000004,
+"label_z_std": 1.3528488980180773
+},
+"both_all": {
+"flights": [
+"both/round_0/A1",
+"both/round_0/A8",
+"both/round_0/A4",
+"both/round_1/A1",
+"both/round_1/A8",
+"both/round_1/A4",
+"both/round_2/A1",
+"both/round_2/A8",
+"both/round_2/A4"
+],
+"rows": [
+1500,
+582,
+634,
+1757,
+573,
+737,
+1501,
+581,
+753
+],
+"seconds": 86.18000000000008,
+"r_median": 0.026321188309365397,
+"dz_median": 0.381694,
+"label_z_std": 1.3298743393702435
+},
+"base_train_r0r1": {
+"flights": [
+"base/round_0/A1",
+"base/round_0/A8",
+"base/round_0/A4",
+"base/round_1/A1",
+"base/round_1/A8",
+"base/round_1/A4"
+],
+"rows": [
+1629,
+585,
+741,
+1729,
+573,
+697
+],
+"seconds": 59.540000000000056,
+"r_median": 0.022410168607025584,
+"dz_median": 0.38066449999999996,
+"label_z_std": 1.2918542235171013
+}
+}
+A_cd0.55 seed 0 C_D 0.550 val -30.3 % | base_heldout_r2 RMSE net 0.292 rom 0.394 | rom_all RMSE net 0.286 rom 0.384 | both_all RMSE net 0.288 rom 0.370 | base_train_r0r1 RMSE net 0.320 rom 0.420
+A_cd0.55 seed 1 C_D 0.550 val -22.5 % | base_heldout_r2 RMSE net 0.290 rom 0.394 | rom_all RMSE net 0.284 rom 0.384 | both_all RMSE net 0.285 rom 0.370 | base_train_r0r1 RMSE net 0.320 rom 0.420
+A_cd0.55 seed 2 C_D 0.550 val -34.3 % | base_heldout_r2 RMSE net 0.288 rom 0.394 | rom_all RMSE net 0.287 rom 0.384 | both_all RMSE net 0.288 rom 0.370 | base_train_r0r1 RMSE net 0.315 rom 0.420
+B_cd_refit seed 0 C_D 0.500 val +2.8 % | base_heldout_r2 RMSE net 0.297 rom 0.320 | rom_all RMSE net 0.301 rom 0.323 | both_all RMSE net 0.300 rom 0.313 | base_train_r0r1 RMSE net 0.327 rom 0.345
+B_cd_refit seed 1 C_D 0.500 val -16.9 % | base_heldout_r2 RMSE net 0.299 rom 0.320 | rom_all RMSE net 0.303 rom 0.323 | both_all RMSE net 0.298 rom 0.313 | base_train_r0r1 RMSE net 0.328 rom 0.345
+B_cd_refit seed 2 C_D 0.500 val -16.7 % | base_heldout_r2 RMSE net 0.293 rom 0.320 | rom_all RMSE net 0.295 rom 0.323 | both_all RMSE net 0.292 rom 0.313 | base_train_r0r1 RMSE net 0.322 rom 0.345
+done 2195 s
