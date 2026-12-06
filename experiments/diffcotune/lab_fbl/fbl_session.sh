@@ -7,6 +7,9 @@ export CF5=radio://0/80/2M/E7E7E7BB02 CF2=radio://0/80/2M/E7E7E7E7E9
 export S_BRANCH=${S_BRANCH:-main}
 export FBL_STATE=${FBL_STATE:-$HOME/.fbl_session_variant}
 
+# 2026-12-07 (refit: C_D 0.50 for rom / both, retrained net for both): state dir per variant. base continues in FBLbase; rom and both restart in NEW dirs (the old FBLrom / FBLboth stay as the pre-refit record).
+# Override with FBL_DIR_BASE / FBL_DIR_ROM / FBL_DIR_BOTH if needed.
+_fbl_dir() { case "$1" in base) echo ${FBL_DIR_BASE:-FBLbase};; rom) echo ${FBL_DIR_ROM:-FBLrom_cd050};; both) echo ${FBL_DIR_BOTH:-FBLboth_cd050_nnr01};; esac; }
 _fbl_run() { if [ -n "$FBL_DRY" ]; then echo "[dry] $*"; else "$@"; fi; }
 _fbl_cs2_off() { if [ -z "$FBL_DRY" ] && pgrep -f crazyflie_server >/dev/null; then echo "STOP: CS2 is running. Stop it first, then repeat this command."; return 1; fi; }
 
@@ -41,7 +44,7 @@ fbl_switch() {   # fbl_switch base|rom|both solo|duo [round]   (CS2 stopped; aft
   case "$M" in solo|duo) ;; *) echo "usage: fbl_switch <base|rom|both> <solo|duo>"; return 1;; esac
   _fbl_cs2_off || return 1
   _fbl_branch study_FBL_stock || return 1
-  local FR=$B/FBL$V/round_$RN/gains.yaml
+  local FR=$B/$(_fbl_dir $V)/round_$RN/gains.yaml
   [ -f "$FR" ] || { echo "missing $FR (git pull?)"; return 1; }
   if [ "$M" = solo ]; then _fbl_set_cf2 false; else _fbl_set_cf2 true; fi || return 1
   python3 $B/apply_gains_fbl.py merge --fragment $FR --yaml $YAML || return 1
@@ -55,7 +58,7 @@ fbl_switch() {   # fbl_switch base|rom|both solo|duo [round]   (CS2 stopped; aft
 fbl_prime() {   # after every cf5 power cycle (battery swap), CS2 stopped
   local V RN; read V RN < $FBL_STATE 2>/dev/null; [ -n "$V" ] || { echo "run fbl_switch first"; return 1; }
   _fbl_cs2_off || return 1
-  local FR=$B/FBL$V/round_${RN:-0}/gains.yaml
+  local FR=$B/$(_fbl_dir $V)/round_${RN:-0}/gains.yaml
   _fbl_run python3 $B/session_helpers/fbl_prime_v2b.py prime --uri $CF5 --fragment $FR && _fbl_run python3 $B/apply_gains_fbl.py readback --uri $CF5 --fragment $FR && echo "== primed ($V round ${RN:-0}). Launch CS2."
 }
 
