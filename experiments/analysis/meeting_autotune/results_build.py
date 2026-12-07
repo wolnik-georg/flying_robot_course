@@ -202,60 +202,61 @@ def main():
     n_s = sum(len(R[k][n]['flights']) for k in TREE for n in R[k]); n_f = sum(len(R[k][n]['flights']) for k in FBL for n in R[k]); n_flights = len(chk)
     p4 = P['S4']['rows'][-1] if P['S4']['n'] else None
 
+    med = [P[k]['median'] for k in TREE]
     w('# Meeting Document — DRAFT (auto-tuning results)')
     w(''); w('Deadline: 26 Feb 2027, 12 weeks left'); w('')
     w('## Overview')
-    w('- **S0–S3, real 3-D RMS, default → best round:** ' + ', '.join('%s %.2f → **%.2f cm** (r%d, %s %%)' % (k, rms0(k), rmsb(k), b(k), sgn(pct(rmsb(k), rms0(k)))) for k in TREE) + '.')
-    w('- **Who still improves:** S0 and S2 get better in cost every round and are still falling. S1 is flat since round %d and S3 since round %d.' % (b('S1'), b('S3')))
-    w('- **Predicted vs flown, S0–S3:** the simulator is off in level (median S0 %s %%, S1 %s %%, S2 %s %%, S3 %s %%). The predicted step was confirmed by the flight in ' % tuple(sgn(P[k]['median']) for k in TREE)
-      + ', '.join('%s %d of %d' % (k, P[k]['dir_rms'], P[k]['n']) for k in TREE) + ' rounds.')
-    w('- **FBL:** S4 Nominal-FBL %.2f → **%.2f cm** (r%d, %s %%) after %d rounds. S5 and S6 restart from round 0 with a refitted drag coefficient and a retrained network; their %d rounds so far are pre-refit.' % (
-        rms0('S4'), rmsb('S4'), b('S4'), sgn(pct(rmsb('S4'), rms0('S4'))), S['S4']['rounds'][-1], S['S5']['rounds'][-1] + 1))
-    w('- **Data:** %d real flights (S0–S3 %d, FBL %d), uSD logs only, one flight per scenario and round, no crash.' % (n_flights, n_s, n_f))
+    w('- **S0–S3:** tuning lowered the real 3-D RMS of all four: ' + ', '.join('%s %.2f → **%.2f cm**' % (k, rms0(k), rmsb(k)) for k in TREE) + '.')
+    w('- **Trend:** S0 and S2 still improve every round. S1 and S3 are flat since round %d and round %d.' % (b('S1'), b('S3')))
+    w('- **Simulator:** its level is off (median error %s to %s %%), but the predicted improvement was flown in ' % (sgn(min(med)), sgn(max(med)))
+      + ', '.join('%s %d of %d' % (k, P[k]['dir_rms'], P[k]['n']) for k in ('S0', 'S2', 'S3')) + ' rounds. For S1 only in %d of %d.' % (P['S1']['dir_rms'], P['S1']['n']))
+    w('- **FBL:** S4 %.2f → **%.2f cm** after %d rounds. S5 and S6 restart from round 0 with a new drag coefficient and a retrained network.' % (rms0('S4'), rmsb('S4'), S['S4']['rounds'][-1]))
+    w('- **Data:** %d real flights, one per scenario and round, uSD logs only.' % n_flights)
     w('')
     w('**Notation**')
-    w('- **Round:** 5 real flights with one gain set (A1 hold, A8 swap, A4 offset line with 2 drones; CIRCLE, FIG8 solo), then the simulator proposes the next gain set (each gain at most ±10 %). Round 0 = default gains. Plan: 10 rounds (0–9) per strategy.')
-    w('- **3-D RMS:** position error of the bottom drone against the setpoint, from 2 s after the scenario start to its end, over the 5 flights of a round.')
-    w('- **Cost:** position error + attitude error; the tuning minimises it. **Keep-best** = the flown round with the lowest cost (star in the plots).')
-    w('- **Predicted:** 3-D RMS of a gain set in the simulator, stored before that set was flown.')
+    w('- **Round:** 5 real flights with one gain set, then the simulator proposes the next set. Round 0 = default gains. 10 rounds (0–9) are planned.')
+    w('- **Scenarios:** A1 hold, A8 swap, A4 offset line (2 drones); CIRCLE, FIG8 (solo).')
+    w('- **3-D RMS:** position error of the bottom drone against the setpoint, over the 5 flights of a round.')
+    w('- **Cost:** position error + attitude error. The tuning minimises it. **Keep-best** = the flown round with the lowest cost (bold in tables, star in plots).')
+    w('- **Predicted:** 3-D RMS of a gain set in the simulator, stored before the flight.')
     w('- **S4 / S5 / S6** = Nominal-FBL / ROM-FBL / Learned-FBL.')
     w(''); w('---'); w('')
     w('# S0–S3'); w('')
 
     # ---- 1
-    w('## 1. Progress per round: predicted vs flown')
-    w('| | default (r0) | best round | change | rounds flown | prediction error, median (min to max) | step confirmed by the flight | predicted for the next round |'); w('|---|---|---|---|---|---|---|---|')
+    w('## 1. Predicted vs flown per round')
+    w('Does the real flight follow what the simulator predicted for each new gain set?'); w('')
+    w('| | default (r0) | best round | change | prediction error, median (range) | improvement confirmed | predicted for the next round |'); w('|---|---|---|---|---|---|---|')
     for k in TREE:
         p = P[k]; nx = p['next']
-        w('| %s | %.2f cm | **%.2f cm** (r%d) | %s %% | 0–%d | %s %% (%s to %s %%) | %d of %d | r%d: %.2f cm |' % (SHORT[k], rms0(k), rmsb(k), b(k), sgn(pct(rmsb(k), rms0(k))), S[k]['rounds'][-1],
+        w('| %s | %.2f cm | **%.2f cm** (r%d) | %s %% | %s %% (%s to %s) | %d of %d rounds | r%d: %.2f cm |' % (SHORT[k], rms0(k), rmsb(k), b(k), sgn(pct(rmsb(k), rms0(k))),
           sgn(p['median']), sgn(p['lo']), sgn(p['hi']), p['dir_rms'], p['n'], nx['round'], nx['pred']))
-    w(''); w('*Default and best = real 3-D RMS, RMS over the 5 flights. Prediction error = predicted / flown − 1; predicted and flown both as the mean of the 5 scenario values (as in the plot). '
-             'Step confirmed = the simulator predicted the new set to be better than the best flown set (it did in every round) and the flight was better than the flight of that set.*')
+    w(''); w('*Prediction error = predicted / flown − 1. Improvement confirmed = the simulator predicted the new set to be better than the best flown set, and the flight was. '
+             'Plot and prediction error use the mean of the 5 scenario values, so the plotted level is slightly below the RMS in the table.*')
     w(''); w('![predicted against flown per round, S0 to S3](assets/DRAFT_autotuning_results/predicted_vs_flown.png)'); w('')
-    s0lo = min(P['S0']['rows'], key=lambda r: r['err']); s2hi = max(P['S2']['rows'], key=lambda r: r['err']); s2lo = min(P['S2']['rows'], key=lambda r: r['err'])
-    w('- **Level:** S0 and S2 fly worse than predicted, S3 better. S0 moves from %s %% (r%d) to %s %% (r%d), S2 from %s %% (r%d) to %s %% (r%d).' % (
-        sgn(s0lo['err']), s0lo['round'], sgn(P['S0']['rows'][-1]['err']), P['S0']['rows'][-1]['round'], sgn(s2hi['err']), s2hi['round'], sgn(s2lo['err']), s2lo['round']))
-    w('- **S1:** %d of %d rounds are within ±12 %%. The %d outliers (%s) come from the A1 hold alone (predicted %s cm, flown %s cm); their A1 flights had the lowest battery voltage. Why the simulator is off there: not found.' % (
+    w('- **S0, S2:** fly worse than predicted (median %s %% and %s %%), but the predicted improvement came in %d of %d and %d of %d rounds.' % (
+        sgn(P['S0']['median']), sgn(P['S2']['median']), P['S0']['dir_rms'], P['S0']['n'], P['S2']['dir_rms'], P['S2']['n']))
+    w('- **S3:** flies better than predicted (median %s %%); improvement confirmed in %d of %d rounds.' % (sgn(P['S3']['median']), P['S3']['dir_rms'], P['S3']['n']))
+    w('- **S1:** %d of %d predictions are within ±12 %%. The %d outliers (%s) come from the A1 hold alone (predicted %s cm, flown %s cm), in the rounds with the lowest A1 battery voltage; cause not found. Improvement confirmed only in rounds 1 and 2.' % (
         sum(abs(r['err']) <= 12 for r in P['S1']['rows']), P['S1']['n'], len(s1_out), ', '.join('r%d' % r['round'] for r in s1_out), ' / '.join('%.1f' % r['pred_a1'] for r in s1_out), ' / '.join('%.1f' % r['flown_a1'] for r in s1_out)))
-    w('- **Step:** the predicted direction holds for the geometric controllers (S0 %d of %d, S2 %d of %d) and for S3 until it went flat (%d of %d). For S1 only in rounds 1 and 2.' % (
-        P['S0']['dir_rms'], P['S0']['n'], P['S2']['dir_rms'], P['S2']['n'], P['S3']['dir_rms'], P['S3']['n']))
     w('')
 
     # ---- 2
     w('## 2. RMS and cost per round')
+    w('How the real error develops from round to round.'); w('')
     w('| | ' + ' | '.join('r%d' % n for n in range(10)) + ' |'); w('|---|' + '---|' * 10)
     for k in TREE:
         s = S[k]
         w('| %s | ' % SHORT[k] + ' | '.join((('**%.2f**' if n == b(k) else '%.2f') % s['rms'][n]) if n in s['rounds'] else '' for n in range(10)) + ' |')
-    w(''); w('*Real 3-D RMS in cm; bold = keep-best. Empty = not flown yet.*')
+    w(''); w('*Real 3-D RMS in cm; bold = keep-best; empty = not flown yet.*')
     w(''); w('![RMS and cost per round, S0 to S3](assets/DRAFT_autotuning_results/progress.png)'); w('')
-    w('- **S0, S2:** the cost falls in every round, by a factor of %.0f and %.0f so far, mostly in the attitude part. In RMS S0 rose once (round %s).' % (S['S0']['cost'][0] / S['S0']['cost'][b('S0')], S['S2']['cost'][0] / S['S2']['cost'][b('S2')], ', '.join(str(n) for n in s0_rms_up)))
-    w('- **S1, S3:** no round after round %d (S1, %d rounds) and round %d (S3, %d rounds) has a lower cost; their RMS stays within %s to %s %% and %s to %s %% of the best round.' % (
-        b('S1'), flat['S1']['n'], b('S3'), flat['S3']['n'], sgn(min(flat['S1']['rms'])), sgn(max(flat['S1']['rms'])), sgn(min(flat['S3']['rms'])), sgn(max(flat['S3']['rms']))))
+    w('- **S0, S2:** the cost falls in every round (factor %.0f and %.0f so far) and is still falling.' % (S['S0']['cost'][0] / S['S0']['cost'][b('S0')], S['S2']['cost'][0] / S['S2']['cost'][b('S2')]))
+    w('- **S1, S3:** no better round since round %d (S1, %d rounds flown after it) and round %d (S3, %d rounds).' % (b('S1'), flat['S1']['n'], b('S3'), flat['S3']['n']))
     w('')
 
     # ---- 3
-    w('## 3. Per scenario: where the gain comes from')
+    w('## 3. Per scenario')
+    w('Which scenarios the improvement comes from.'); w('')
     w('| | ' + ' | '.join(D.SCEN) + ' |'); w('|---|' + '---|' * 5)
     for k in TREE:
         s = S[k]
@@ -263,41 +264,40 @@ def main():
     w(''); w('*Real 3-D RMS in cm, default → keep-best round, one flight per cell.*')
     w(''); w('![per scenario, default against best, S0 to S3](assets/DRAFT_autotuning_results/per_scenario.png)'); w('')
     g = lambda k, sc: (S[k]['per'][sc][0], S[k]['per'][sc][b(k)])
-    w('- **Geometric:** most of the gain is the A1 hold (S0 %.1f → %.1f cm, S2 %.1f → %.1f cm). CIRCLE and FIG8 change least.' % (g('S0', 'A1') + g('S2', 'A1')))
-    w('- **INDI:** small gains in every scenario; largest for S1 in A8 (%.1f → %.1f cm) and for S3 in A1 (%.1f → %.1f cm).' % (g('S1', 'A8') + g('S3', 'A1')))
+    w('- **S0, S2:** mostly the A1 hold (S0 %.1f → %.1f cm, S2 %.1f → %.1f cm).' % (g('S0', 'A1') + g('S2', 'A1')))
+    w('- **S1, S3:** small gains in every scenario.')
+    assert all(g(k, sc)[1] < g(k, sc)[0] for k in ('S1', 'S3') for sc in D.SCEN)
     w(''); w('---'); w('')
     w('# FBL (S4–S6)'); w('')
 
     # ---- 4
-    w('## 4. Progress per round: predicted vs flown')
+    w('## 4. Predicted vs flown per round')
+    w('The same view as section 1 for the three FBL variants, with fewer rounds so far.'); w('')
     nr = max(S[k]['rounds'][-1] for k in FBL) + 1
     w('| | ' + ' | '.join('r%d' % n for n in range(nr)) + ' | change | predicted vs flown |'); w('|---|' + '---|' * (nr + 2))
     for k in FBL:
         s = S[k]
-        pv = ('r%d: %.2f predicted, %.2f flown (%s %%)' % (p4['round'], p4['pred'], p4['flown'], sgn(p4['err'])) if (k == 'S4' and p4) else 'no valid prediction')
+        pv = ('r%d: %.2f cm predicted, %.2f cm flown (%s %%)' % (p4['round'], p4['pred'], p4['flown'], sgn(p4['err'])) if (k == 'S4' and p4) else 'none valid')
         w('| %s | ' % (SHORT[k] + (', pre-refit' if k != 'S4' else '')) + ' | '.join((('**%.2f**' if n == b(k) else '%.2f') % s['rms'][n]) if n in s['rounds'] else '' for n in range(nr)) + ' | %s %% | %s |' % (sgn(pct(rmsb(k), rms0(k))), pv))
-    w(''); w('*Real 3-D RMS in cm; bold = keep-best. Predicted vs flown as in section 1. The predictions of rounds 1 and 2 are not shown: the simulator ran the wrong FBL variant for them (fixed since).*')
+    w(''); w('*Real 3-D RMS in cm; bold = keep-best. Pre-refit = flown before the restart. The predictions for rounds 1 and 2 are left out: the simulator ran the wrong FBL variant for them (fixed).*')
     w(''); w('![FBL: predicted against flown per round](assets/DRAFT_autotuning_results/fbl_progress.png)'); w('')
-    w('- **S4:** %.2f → %.2f cm in %d rounds; the next round is predicted at %.2f cm. FBL still has the highest position error of the seven (%.1f–%.1f cm against %.1f–%.1f cm for S0–S3), mostly in CIRCLE and FIG8 (%.1f and %.1f cm).' % (
-        rms0('S4'), rmsb('S4'), S['S4']['rounds'][-1], P['S4']['next']['pred'], min(rmsb(k) for k in FBL), max(rmsb(k) for k in FBL), min(rmsb(k) for k in TREE), max(rmsb(k) for k in TREE), S['S4']['per']['CIRCLE'][b('S4')], S['S4']['per']['FIG8'][b('S4')]))
-    if p4:
-        w('- **Prediction:** one valid point so far: the simulator predicted %.2f cm, the flight gave %.2f cm (%s %%).' % (p4['pred'], p4['flown'], sgn(p4['err'])))
-    w('- **Variants:** at round 0 (same gains) on the two-drone scenarios, ROM is %s %% against Nominal and Learned %s %% against ROM; the paper reports %s %% and a further %s %% (p. %d). With one flight per cell this is not a measured difference yet.' % (
+    w('- **S4:** %.2f → %.2f cm in %d rounds, still the highest error of the seven strategies (S0–S3: %.1f–%.1f cm). Next round predicted: %.2f cm.' % (
+        rms0('S4'), rmsb('S4'), S['S4']['rounds'][-1], min(rmsb(k) for k in TREE), max(rmsb(k) for k in TREE), P['S4']['next']['pred']))
+    w('- **Variants:** at round 0, on the two-drone scenarios, ROM is %s %% against Nominal and Learned %s %% against ROM. The paper reports %s %% and %s %% (p. %d). One flight per cell: not a measured difference yet.' % (
         sgn(Fv['S5']['vs_prev']), sgn(Fv['S6']['vs_prev']), sgn(PAPER['rom_vs_nominal_rmse']), sgn(PAPER['learned_vs_rom_rmse']), PAPER['page']))
-    w('- **Restart:** S5 and S6 start again from round 0 with the refitted drag coefficient (C_D 0.50) and, for S6, the retrained network. S4 continues with round %d.' % (S['S4']['rounds'][-1] + 1)
-      + ('' if not restart_flown else ' Restart rounds exist but are not in this doc.'))
+    w('- **Restart:** S5 and S6 start again at round 0 with C_D 0.50 and, for S6, the retrained network. S4 continues with round %d.' % (S['S4']['rounds'][-1] + 1))
     w('')
     w('---'); w('')
-    w('- **Limits:** n = 1 flight per scenario and round. Two pairs of repeated single flights (S0, A4) differed by %.0f %% and %.0f %%; no repeat exists for INDI or FBL. All values are the tuning pipeline\'s and were recomputed from the uSD files for all %d flights (largest difference %.1f %% in RMS, %.1f %% in cost for one flight).' % (
-        REPEAT_PCT[1], REPEAT_PCT[0], n_flights, wf_r['rms'], wf_c['cost']))
+    w('- **Limits:** one flight per scenario and round. Two repeated flight pairs (S0, A4) differed by %.0f %% and %.0f %%, so smaller changes between rounds cannot be told from flight-to-flight scatter. All values were recomputed from the uSD logs (largest difference to the tuning pipeline: %.1f %% in RMS, %.1f %% in cost).' % (
+        REPEAT_PCT[1], REPEAT_PCT[0], wf_r['rms'], wf_c['cost']))
     w('')
     w('## Questions:')
-    w('- Which result goes into the comparison: keep-best over all rounds, or over the protocol rounds 0–5 (S0: %.2f against %.2f cm)?' % (rmsb('S0'), S['S0']['rms'][S['S0']['best05']]))
-    w('- One flight per scenario and round: how many repeats of the final gain sets are needed before the comparative study?')
-    w('- FBL against the paper: is the comparison on A1 / A8 / A4 enough, or should we fly the paper\'s cases (0.4 m and 0.3 m separation, 5 repeats)?')
+    w('- Final result: keep-best over all rounds, or over the protocol rounds 0–5 only (S0: %.2f against %.2f cm)?' % (rmsb('S0'), S['S0']['rms'][S['S0']['best05']]))
+    w('- How many repeats of the final gain sets before the comparative study?')
+    w('- FBL against the paper: are A1 / A8 / A4 enough, or should we fly the paper\'s cases (0.4 m and 0.3 m separation, 5 repeats)?')
     w('')
     w('## Next Steps:')
-    w('- Continue S0–S3 up to round 9 (next: ' + ', '.join('%s r%d' % (k, S[k]['rounds'][-1] + 1) for k in TREE) + ')')
+    w('- S0–S3 up to round 9 (next: ' + ', '.join('%s r%d' % (k, S[k]['rounds'][-1] + 1) for k in TREE) + ')')
     w('- FBL: round 0 of S5 and S6 (restart), round %d of S4' % (S['S4']['rounds'][-1] + 1))
     w('- Freeze the final gain sets, then start the comparative study')
     DOC.write_text('\n'.join(L) + '\n')
