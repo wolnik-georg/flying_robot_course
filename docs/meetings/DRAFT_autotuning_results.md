@@ -8,7 +8,6 @@ Deadline: 26 Feb 2027, 12 weeks left
 - **Trend:** S0 and S2 still improve every round. S1 and S3 are flat since round 2 and round 5.
 - **Predictions:** the predicted RMS is off by −23 to +21 % (median per controller), the predicted cost is always too low (−86 to −32 %). The predicted improvement was still flown in S0 6 of 7, S2 6 of 6, S3 6 of 7 rounds; for S1 only in 2 of 8.
 - **FBL:** S4 9.25 → **7.25 cm**, cost 9.7 → **8.7**, after 3 rounds. S5 and S6 restart from round 0 with a new drag coefficient and a retrained network.
-- **Data:** 180 real flights (S0–S4), one per scenario and round, uSD logs only.
 
 **Notation**
 - **Round:** 5 real flights with one gain set, then the next set is computed. Round 0 = default gains. 10 rounds (0–9) are planned.
@@ -36,9 +35,9 @@ Does the real flight follow what was predicted for each new gain set, in RMS and
 
 ![predicted against flown per round, RMS and cost, S0 to S3](assets/DRAFT_autotuning_results/predicted_vs_flown.png)
 
-- **RMS:** S0 and S2 fly worse than predicted (median −22 % and −23 %), S3 better (+21 %); the predicted improvement still came in 6 of 7, 6 of 6 and 6 of 7 rounds.
+- **RMS:** S0 and S2 fly worse than predicted (median −22 % and −23 %), S3 better (+21 %).
 - **Cost:** the predicted cost is below the flown cost in every round, for all four (median S0 −65 %, S1 −42 %, S2 −86 %, S3 −32 %).
-- **S1:** 5 of 8 RMS predictions are within ±12 %. The 3 outliers (r4, r7, r8) come from the A1 stack alone (predicted 12.1 / 12.7 / 7.0 cm, flown 3.0 / 2.0 / 1.8 cm), in the rounds with the lowest A1 battery voltage; cause not found. Improvement confirmed only in rounds 1 and 2.
+- **S1:** 5 of 8 RMS predictions are within ±12 %. The 3 outliers (r4, r7, r8) come from the A1 stack alone (predicted 12.1 / 12.7 / 7.0 cm, flown 3.0 / 2.0 / 1.8 cm).
 
 ## 2. RMS and cost per round
 How the real error develops from round to round, and which part of the cost falls.

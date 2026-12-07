@@ -250,7 +250,6 @@ def main():
     w('- **Predictions:** the predicted RMS is off by %s to %s %% (median per controller), the predicted cost is always too low (%s to %s %%). The predicted improvement was still flown in ' % (sgn(min(med)), sgn(max(med)), sgn(min(medc)), sgn(max(medc)))
       + ', '.join('%s %d of %d' % (k, P[k]['dir_rms'], P[k]['n']) for k in ('S0', 'S2', 'S3')) + ' rounds; for S1 only in %d of %d.' % (P['S1']['dir_rms'], P['S1']['n']))
     w('- **FBL:** S4 %.2f → **%.2f cm**, cost %.1f → **%.1f**, after %d rounds. S5 and S6 restart from round 0 with a new drag coefficient and a retrained network.' % (rms0('S4'), rmsb('S4'), c0('S4'), cb('S4'), S['S4']['rounds'][-1]))
-    w('- **Data:** %d real flights (S0–S4), one per scenario and round, uSD logs only.' % sum(len(R[k][n]['flights']) for k in TREE + ['S4'] for n in R[k]))
     w('')
     w('**Notation**')
     w('- **Round:** 5 real flights with one gain set, then the next set is computed. Round 0 = default gains. 10 rounds (0–9) are planned.')
@@ -273,10 +272,9 @@ def main():
     w(''); w('*Prediction error = predicted / flown − 1. Improvement confirmed = the new set was predicted to be better than the best flown set, and the flight was (in RMS). '
              'The RMS plot and its error use the mean of the 5 scenario values, so the plotted level is slightly below the RMS in the table.*')
     w(''); w('![predicted against flown per round, RMS and cost, S0 to S3](assets/DRAFT_autotuning_results/predicted_vs_flown.png)'); w('')
-    w('- **RMS:** S0 and S2 fly worse than predicted (median %s %% and %s %%), S3 better (%s %%); the predicted improvement still came in %d of %d, %d of %d and %d of %d rounds.' % (
-        sgn(P['S0']['median']), sgn(P['S2']['median']), sgn(P['S3']['median']), P['S0']['dir_rms'], P['S0']['n'], P['S2']['dir_rms'], P['S2']['n'], P['S3']['dir_rms'], P['S3']['n']))
+    w('- **RMS:** S0 and S2 fly worse than predicted (median %s %% and %s %%), S3 better (%s %%).' % (sgn(P['S0']['median']), sgn(P['S2']['median']), sgn(P['S3']['median'])))
     w('- **Cost:** the predicted cost is below the flown cost in every round, for all four (median %s).' % ', '.join('%s %s %%' % (k, sgn(P[k]['cost_median'])) for k in TREE))
-    w('- **S1:** %d of %d RMS predictions are within ±12 %%. The %d outliers (%s) come from the A1 stack alone (predicted %s cm, flown %s cm), in the rounds with the lowest A1 battery voltage; cause not found. Improvement confirmed only in rounds 1 and 2.' % (
+    w('- **S1:** %d of %d RMS predictions are within ±12 %%. The %d outliers (%s) come from the A1 stack alone (predicted %s cm, flown %s cm).' % (
         sum(abs(r['err']) <= 12 for r in P['S1']['rows']), P['S1']['n'], len(s1_out), ', '.join('r%d' % r['round'] for r in s1_out), ' / '.join('%.1f' % r['pred_a1'] for r in s1_out), ' / '.join('%.1f' % r['flown_a1'] for r in s1_out)))
     w('')
 
