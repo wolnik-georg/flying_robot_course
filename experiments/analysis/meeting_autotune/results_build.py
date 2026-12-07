@@ -2,7 +2,7 @@
 
     cd experiments/analysis/meeting_autotune && nice -n 19 ~/.pyenv/versions/flying_robots/bin/python results_build.py
 
-Writes docs/meetings/DRAFT_autotuning_results.md, docs/meetings/assets/DRAFT_autotuning_results/*.png and results_numbers.json (next to this file).
+Writes docs/meetings/2026-12-09.md, docs/meetings/assets/2026-12-09/*.png and results_numbers.json (next to this file).
 Reads only (see results_data.py): merged uSD flights and FBL gain files of the main folder, round reports and previews in results/kd81 of the simulator worktree.
 No simulation is run. Table values are the pipeline's stored values; every one of them is recomputed here from the uSD file and the largest difference is printed and written into the doc.
 """
@@ -21,8 +21,8 @@ import matplotlib.ticker
 
 plt.rcParams.update({'font.size': 11, 'axes.spines.top': False, 'axes.spines.right': False, 'axes.grid': True, 'grid.alpha': .3,
                      'savefig.dpi': 140, 'figure.dpi': 100})
-ASSETS = D.WT / 'docs/meetings/assets/DRAFT_autotuning_results'
-DOC = D.WT / 'docs/meetings/DRAFT_autotuning_results.md'
+ASSETS = D.WT / 'docs/meetings/assets/2026-12-09'
+DOC = D.WT / 'docs/meetings/2026-12-09.md'
 KEYS = [c['key'] for c in D.CTRL]
 TREE = ['S0', 'S1', 'S2', 'S3']
 FBL = ['S4', 'S5', 'S6']
@@ -242,8 +242,8 @@ def main():
     p4 = P['S4']['rows'][-1] if P['S4']['n'] else None
     med = [P[k]['median'] for k in TREE]; medc = [P[k]['cost_median'] for k in TREE]
 
-    w('# Meeting Document — DRAFT (auto-tuning results)')
-    w(''); w('Deadline: 26 Feb 2027, 12 weeks left'); w('')
+    w('# Meeting Document — 2026-12-09')
+    w(''); w('Deadline: 26 Feb 2027, 11 weeks left'); w('')
     w('## Overview')
     w('- **S0–S3, 3-D RMS:** tuning lowered it for all four: ' + ', '.join('%s %.2f → **%.2f cm**' % (k, rms0(k), rmsb(k)) for k in TREE) + '.')
     w('- **S0–S3, cost (position + attitude):** ' + ', '.join('%s %.1f → **%.1f**' % (k, c0(k), cb(k)) for k in TREE) + ' (in 10⁻³).')
@@ -272,7 +272,7 @@ def main():
         w('| %s | %.2f → **%.2f cm** (r%d) | %.1f → **%.1f** | %s %% (%s to %s) | %s %% (%s to %s) | %d of %d rounds | r%d: %.2f cm, cost %.1f |' % (SHORT[k], rms0(k), rmsb(k), b(k), c0(k), cb(k),
           sgn(p['median']), sgn(p['lo']), sgn(p['hi']), sgn(p['cost_median']), sgn(p['cost_lo']), sgn(p['cost_hi']), p['dir_rms'], p['n'], nx['round'], nx['pred'], 1e3 * nx['pred_cost']))
     w(''); w('*Prediction error = predicted / flown − 1.*')
-    w(''); w('![predicted against flown per round, RMS and cost, S0 to S3](assets/DRAFT_autotuning_results/predicted_vs_flown.png)'); w('')
+    w(''); w('![predicted against flown per round, RMS and cost, S0 to S3](assets/2026-12-09/predicted_vs_flown.png)'); w('')
     w('- **RMS:** S0 and S2 fly worse than predicted (median %s %% and %s %%), S3 better (%s %%).' % (sgn(P['S0']['median']), sgn(P['S2']['median']), sgn(P['S3']['median'])))
     w('- **Cost:** the predicted cost is below the flown cost in every round, for all four (median %s).' % ', '.join('%s %s %%' % (k, sgn(P[k]['cost_median'])) for k in TREE))
     w('- **S1:** %d of %d RMS predictions are within ±12 %%. The %d outliers (%s) come from the A1 stack alone (predicted %s cm, flown %s cm).' % (
@@ -287,7 +287,7 @@ def main():
         s = S[k]
         w('| %s | ' % SHORT[k] + ' | '.join((('**%.2f (%.1f)**' if n == b(k) else '%.2f (%.1f)') % (s['rms'][n], 1e3 * s['cost'][n])) if n in s['rounds'] else '' for n in range(10)) + ' |')
     w(''); w('*Real 3-D RMS in cm (cost in 10⁻³); bold = keep-best; empty = not flown yet.*')
-    w(''); w('![RMS and the two cost parts per round, S0 to S3](assets/DRAFT_autotuning_results/progress.png)'); w('')
+    w(''); w('![RMS and the two cost parts per round, S0 to S3](assets/2026-12-09/progress.png)'); w('')
     pa = lambda k, key: (1e3 * S[k][key][0], 1e3 * S[k][key][b(k)])
     w('- **S0, S2:** the cost falls in every round and is still falling. Most of it is the attitude part (S0 %.1f → %.1f, S2 %.1f → %.1f); the position part falls too (S0 %.1f → %.1f, S2 %.1f → %.1f).' % (
         pa('S0', 'att') + pa('S2', 'att') + pa('S0', 'pos') + pa('S2', 'pos')))
@@ -303,7 +303,7 @@ def main():
         s = S[k]
         w('| %s, r0 → r%d | ' % (SHORT[k], b(k)) + ' | '.join('%.1f → %.1f' % (s['per'][sc][0], s['per'][sc][b(k)]) for sc in D.SCEN) + ' |')
     w(''); w('*Real 3-D RMS in cm, default → keep-best round, one flight per cell.*')
-    w(''); w('![per scenario, default against best, S0 to S3](assets/DRAFT_autotuning_results/per_scenario.png)'); w('')
+    w(''); w('![per scenario, default against best, S0 to S3](assets/2026-12-09/per_scenario.png)'); w('')
     g = lambda k, sc: (S[k]['per'][sc][0], S[k]['per'][sc][b(k)])
     w('- **S0, S2:** mostly the A1 stack (S0 %.1f → %.1f cm, S2 %.1f → %.1f cm).' % (g('S0', 'A1') + g('S2', 'A1')))
     w('- **S1, S3:** small gains in every scenario.')
@@ -326,7 +326,7 @@ def main():
     w('| cost predicted | ' + ' | '.join(cell(n, lambda n: '%.1f%s' % (1e3 * f4[n]['pred_cost'], mark(n))) for n in cols) + ' |')
     w('| cost error | ' + ' | '.join(cell(n, lambda n: ('%s %%%s' % (sgn(f4[n]['cost_err']), mark(n))) if f4[n]['flown'] is not None else '') for n in cols) + ' |')
     w(''); w('*RMS in cm as the mean of the 5 scenario values (over the 5 flights: %s cm); cost in 10⁻³; bold = keep-best; error = predicted / flown − 1. † = predicted with the wrong FBL variant in the simulator (fixed since), not valid.*' % ' / '.join('%.2f' % v for v in s['rms']))
-    w(''); w('![S4 Nominal-FBL: predicted against flown per round, RMS and cost](assets/DRAFT_autotuning_results/fbl_progress.png)'); w('')
+    w(''); w('![S4 Nominal-FBL: predicted against flown per round, RMS and cost](assets/2026-12-09/fbl_progress.png)'); w('')
     v4 = [r for r in F4 if r['valid'] and r['flown'] is not None]; nx4 = F4[-1]
     w('- **Flown:** RMS %.2f → %.2f cm and cost %.1f → %.1f in %d rounds; still above S0–S3 in RMS (%.1f–%.1f cm).' % (rms0('S4'), rmsb('S4'), c0('S4'), cb('S4'), s['rounds'][-1], min(rmsb(k) for k in TREE), max(rmsb(k) for k in TREE)))
     w('- **Predicted:** %d valid prediction so far (%s): RMS %s %%, cost %s %%, both too low, as for S0 and S2. Next round r%d is predicted at %.2f cm, cost %.1f.' % (
