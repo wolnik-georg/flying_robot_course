@@ -145,6 +145,8 @@ def load_controller(c, log=print, last=9):
             ptxt = (KD / c['state'] / ('round_%d' % (n + 1)) / 'PREVIEW.txt')
             r['preview'] = dict(new=pv['mean_rms_cm']['new'], best=pv['mean_rms_cm']['best'], passed=pv['passed'], per=preview_per_scenario(pv['text']),
                                 txt_matches=bool(ptxt.exists() and ('new set %.2f cm, best flown set %.2f cm' % (pv['mean_rms_cm']['new'], pv['mean_rms_cm']['best'])) in ptxt.read_text()))
+        if rep.get('tune') and rep['tune'].get('J_best') is not None:          # cost of the flown set (J0) and of the new set (J_best) in the tuning model, stored by the desk step
+            r['tune'] = dict(J0=rep['tune']['J0'], J_best=rep['tune']['J_best'])
         rounds[n] = r
         log('%s round %d: own %.2f cm / cost %.5f, pipeline %.2f cm / %.5f' % (c['key'], n, r['own']['rms3d_cm'], r['own']['cost'], r['pipe']['rms3d_cm'], r['pipe']['cost']))
     return rounds
