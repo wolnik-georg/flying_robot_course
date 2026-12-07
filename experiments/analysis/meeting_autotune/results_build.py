@@ -247,17 +247,16 @@ def main():
     w('- **S0–S3, 3-D RMS:** tuning lowered it for all four: ' + ', '.join('%s %.2f → **%.2f cm**' % (k, rms0(k), rmsb(k)) for k in TREE) + '.')
     w('- **S0–S3, cost (position + attitude):** ' + ', '.join('%s %.1f → **%.1f**' % (k, c0(k), cb(k)) for k in TREE) + ' (in 10⁻³).')
     w('- **Trend:** S0 and S2 still improve every round. S1 and S3 are flat since round %d and round %d.' % (b('S1'), b('S3')))
-    w('- **Predictions:** the predicted RMS is off by %s to %s %% (median per controller), the predicted cost is always too low (%s to %s %%). The predicted improvement was still flown in ' % (sgn(min(med)), sgn(max(med)), sgn(min(medc)), sgn(max(medc)))
-      + ', '.join('%s %d of %d' % (k, P[k]['dir_rms'], P[k]['n']) for k in ('S0', 'S2', 'S3')) + ' rounds; for S1 only in %d of %d.' % (P['S1']['dir_rms'], P['S1']['n']))
-    w('- **FBL:** S4 %.2f → **%.2f cm**, cost %.1f → **%.1f**, after %d rounds. S5 and S6 restart from round 0 with a new drag coefficient and a retrained network.' % (rms0('S4'), rmsb('S4'), c0('S4'), cb('S4'), S['S4']['rounds'][-1]))
     w('')
     w('**Notation**')
     w('- **Round:** 5 real flights with one gain set, then the next set is computed. Round 0 = default gains. 10 rounds (0–9) are planned.')
     w('- **Scenarios:** A1 stack (hold), A8 swap, A4 offset (line beside the stack), each with 2 drones; CIRCLE and FIG8 solo.')
     w('- **3-D RMS:** position error of the bottom drone against the setpoint, over the 5 flights of a round, in cm.')
-    w('- **Cost:** what the tuning minimises = position part (mean squared 3-D error) + attitude part (mean of 1 − cos of the attitude error), in 10⁻³. **Keep-best** = the flown round with the lowest cost (bold in tables, star in plots).')
-    w('- **Predicted** (stored before the flight): RMS = the new gain set flown in the simulator; cost = the new gain set in the tuning model that computed it.')
-    w('- **FBL:** S4 Nominal-FBL = FBL without a downwash model. S5 ROM-FBL (physics downwash model) and S6 ROM + Learned-FBL (ROM plus the learned network) are not shown: they restart.')
+    w('- **Cost:** what the tuning minimises = position part + attitude part, in 10⁻³. **Keep-best** = the flown round with the lowest cost (bold in tables, star in plots).')
+    w('- **Position part:** mean squared 3-D position error, in m² (the 3-D RMS is its square root).')
+    w('- **Attitude part:** mean of 1 − cos θ, θ = angle between flown and reference attitude. For small errors 1 − cos θ ≈ θ²/2, so it is the squared error for rotations; standard form, smooth, no jump at ±180°.')
+    w('- **Prediction error:** (predicted − flown) / flown = predicted / flown − 1, in %. The flight is the reference; negative = the prediction was lower than the flight (too optimistic).')
+    w('- **FBL:** S4 Nominal-FBL = FBL without a downwash model. S5 ROM-FBL (physics downwash model) and S6 ROM + Learned-FBL (ROM plus the learned network)')
     w(''); w('---'); w('')
     w('# S0–S3'); w('')
 
@@ -269,8 +268,7 @@ def main():
         p = P[k]; nx = p['next']
         w('| %s | %.2f → **%.2f cm** (r%d) | %.1f → **%.1f** | %s %% (%s to %s) | %s %% (%s to %s) | %d of %d rounds | r%d: %.2f cm, cost %.1f |' % (SHORT[k], rms0(k), rmsb(k), b(k), c0(k), cb(k),
           sgn(p['median']), sgn(p['lo']), sgn(p['hi']), sgn(p['cost_median']), sgn(p['cost_lo']), sgn(p['cost_hi']), p['dir_rms'], p['n'], nx['round'], nx['pred'], 1e3 * nx['pred_cost']))
-    w(''); w('*Prediction error = predicted / flown − 1. Improvement confirmed = the new set was predicted to be better than the best flown set, and the flight was (in RMS). '
-             'The RMS plot and its error use the mean of the 5 scenario values, so the plotted level is slightly below the RMS in the table.*')
+    w(''); w('*Prediction error = predicted / flown − 1.*')
     w(''); w('![predicted against flown per round, RMS and cost, S0 to S3](assets/DRAFT_autotuning_results/predicted_vs_flown.png)'); w('')
     w('- **RMS:** S0 and S2 fly worse than predicted (median %s %% and %s %%), S3 better (%s %%).' % (sgn(P['S0']['median']), sgn(P['S2']['median']), sgn(P['S3']['median'])))
     w('- **Cost:** the predicted cost is below the flown cost in every round, for all four (median %s).' % ', '.join('%s %s %%' % (k, sgn(P[k]['cost_median'])) for k in TREE))

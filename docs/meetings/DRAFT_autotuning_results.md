@@ -6,16 +6,16 @@ Deadline: 26 Feb 2027, 12 weeks left
 - **S0–S3, 3-D RMS:** tuning lowered it for all four: S0 10.53 → **4.19 cm**, S1 3.29 → **2.27 cm**, S2 9.92 → **4.76 cm**, S3 3.48 → **2.20 cm**.
 - **S0–S3, cost (position + attitude):** S0 39.1 → **3.4**, S1 3.4 → **1.9**, S2 44.9 → **8.4**, S3 5.4 → **1.9** (in 10⁻³).
 - **Trend:** S0 and S2 still improve every round. S1 and S3 are flat since round 2 and round 5.
-- **Predictions:** the predicted RMS is off by −23 to +21 % (median per controller), the predicted cost is always too low (−86 to −32 %). The predicted improvement was still flown in S0 6 of 7, S2 6 of 6, S3 6 of 7 rounds; for S1 only in 2 of 8.
-- **FBL:** S4 9.25 → **7.25 cm**, cost 9.7 → **8.7**, after 3 rounds. S5 and S6 restart from round 0 with a new drag coefficient and a retrained network.
 
 **Notation**
 - **Round:** 5 real flights with one gain set, then the next set is computed. Round 0 = default gains. 10 rounds (0–9) are planned.
 - **Scenarios:** A1 stack (hold), A8 swap, A4 offset (line beside the stack), each with 2 drones; CIRCLE and FIG8 solo.
 - **3-D RMS:** position error of the bottom drone against the setpoint, over the 5 flights of a round, in cm.
-- **Cost:** what the tuning minimises = position part (mean squared 3-D error) + attitude part (mean of 1 − cos of the attitude error), in 10⁻³. **Keep-best** = the flown round with the lowest cost (bold in tables, star in plots).
-- **Predicted** (stored before the flight): RMS = the new gain set flown in the simulator; cost = the new gain set in the tuning model that computed it.
-- **FBL:** S4 Nominal-FBL = FBL without a downwash model. S5 ROM-FBL (physics downwash model) and S6 ROM + Learned-FBL (ROM plus the learned network) are not shown: they restart.
+- **Cost:** what the tuning minimises = position part + attitude part, in 10⁻³. **Keep-best** = the flown round with the lowest cost (bold in tables, star in plots).
+- **Position part:** mean squared 3-D position error, in m² (the 3-D RMS is its square root).
+- **Attitude part:** mean of 1 − cos θ, θ = angle between flown and reference attitude. For small errors 1 − cos θ ≈ θ²/2, so it is the squared error for rotations; standard form, smooth, no jump at ±180°.
+- **Prediction error:** (predicted − flown) / flown = predicted / flown − 1, in %. The flight is the reference; negative = the prediction was lower than the flight (too optimistic).
+- **FBL:** S4 Nominal-FBL = FBL without a downwash model. S5 ROM-FBL (physics downwash model) and S6 ROM + Learned-FBL (ROM plus the learned network)
 
 ---
 
@@ -31,7 +31,7 @@ Does the real flight follow what was predicted for each new gain set, in RMS and
 | S2 geometric + NS2 | 9.92 → **4.76 cm** (r6) | 44.9 → **8.4** | −23 % (−43 to −5) | −86 % (−90 to −26) | 6 of 6 rounds | r7: 2.50 cm, cost 0.9 |
 | S3 INDI + NS2 | 3.48 → **2.20 cm** (r5) | 5.4 → **1.9** | +21 % (+15 to +31) | −32 % (−52 to −19) | 6 of 7 rounds | r8: 2.31 cm, cost 1.0 |
 
-*Prediction error = predicted / flown − 1. Improvement confirmed = the new set was predicted to be better than the best flown set, and the flight was (in RMS). The RMS plot and its error use the mean of the 5 scenario values, so the plotted level is slightly below the RMS in the table.*
+*Prediction error = predicted / flown − 1.*
 
 ![predicted against flown per round, RMS and cost, S0 to S3](assets/DRAFT_autotuning_results/predicted_vs_flown.png)
 
