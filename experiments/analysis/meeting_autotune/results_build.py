@@ -333,7 +333,6 @@ def main():
           REPEAT_PCT[1], REPEAT_PCT[0], n_flights, wf_r['rms'], wf_c['cost'], wf_c['key'], wf_c['round'], wf_c['scenario'], wr_c['cost']))
     w('')
     w('## Questions:')
-    w('- S1 and S3 are flat since round %d and round %d: stop their tuning at the keep-best set, or fly all 10 rounds for every strategy?' % (b('S1'), b('S3')))
     w('- Which result goes into the comparison: keep-best over all rounds, or over the protocol rounds 0–5 (S0: %.2f against %.2f cm)?' % (rmsb('S0'), S['S0']['rms'][S['S0']['best05']]))
     w('- One flight per scenario and round: how many repeats of the final gain sets are needed before the comparative study?')
     w('- FBL against the paper: is the comparison on A1 / A8 / A4 enough, or should we fly the paper\'s cases (0.4 m and 0.3 m separation, 5 repeats)?')

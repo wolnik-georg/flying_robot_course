@@ -113,7 +113,6 @@ Deadline: 26 Feb 2027, 12 weeks left
 - **Limits:** n = 1 flight per scenario and round, so a difference between two rounds is not a measured difference unless it is large. The repeat spread (10 % and 21 %) comes from 2 pairs of single geometric flights (S0, A4); it is not measured for INDI or FBL. Round 0 of S0 used the second attempt in A1 and A4. All table values are the pipeline's; recomputed here from the uSD files for all 210 flights: largest difference 1.1 % in RMS and 1.9 % in cost for one flight (S2 r6 FIG8), 0.5 % in cost for a round.
 
 ## Questions:
-- S1 and S3 are flat since round 2 and round 5: stop their tuning at the keep-best set, or fly all 10 rounds for every strategy?
 - Which result goes into the comparison: keep-best over all rounds, or over the protocol rounds 0–5 (S0: 4.19 against 6.31 cm)?
 - One flight per scenario and round: how many repeats of the final gain sets are needed before the comparative study?
 - FBL against the paper: is the comparison on A1 / A8 / A4 enough, or should we fly the paper's cases (0.4 m and 0.3 m separation, 5 repeats)?
