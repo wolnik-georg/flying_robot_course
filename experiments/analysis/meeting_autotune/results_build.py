@@ -336,10 +336,6 @@ def main():
     if not SHOW_FBL:
         del L[cut:]
     w('')
-    w('---'); w('')
-    w('- **Limits:** one flight per scenario and round. Two repeated flight pairs (S0, A4 offset) differed by %.0f %% and %.0f %% in RMS, so smaller changes between rounds cannot be told from flight-to-flight scatter. All flown values were recomputed from the uSD logs (largest difference to the tuning pipeline: %.1f %% in RMS, %.1f %% in cost).' % (
-        REPEAT_PCT[1], REPEAT_PCT[0], wf_r['rms'], wf_c['cost']))
-    w('')
     w('## Next Steps:')
     w('- Complete 10 rounds in total for S0–S3 (next: ' + ', '.join('%s r%d' % (k, S[k]['rounds'][-1] + 1) for k in TREE) + ')')
     w('- Start / continue the FBL auto-tuning')

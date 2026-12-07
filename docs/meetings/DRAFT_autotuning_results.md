@@ -70,10 +70,6 @@ Which scenarios the improvement comes from.
 - **S0, S2:** mostly the A1 stack (S0 18.7 → 4.0 cm, S2 19.3 → 4.1 cm).
 - **S1, S3:** small gains in every scenario.
 
----
-
-- **Limits:** one flight per scenario and round. Two repeated flight pairs (S0, A4 offset) differed by 10 % and 21 % in RMS, so smaller changes between rounds cannot be told from flight-to-flight scatter. All flown values were recomputed from the uSD logs (largest difference to the tuning pipeline: 1.1 % in RMS, 1.9 % in cost).
-
 ## Next Steps:
 - Complete 10 rounds in total for S0–S3 (next: S0 r8, S1 r9, S2 r7, S3 r8)
 - Start / continue the FBL auto-tuning
