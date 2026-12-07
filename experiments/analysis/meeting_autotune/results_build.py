@@ -25,7 +25,7 @@ DOC = D.WT / 'docs/meetings/DRAFT_autotuning_results.md'
 KEYS = [c['key'] for c in D.CTRL]
 TREE = ['S0', 'S1', 'S2', 'S3']
 FBL = ['S4', 'S5', 'S6']
-SHORT = {'S0': 'S0 geometric', 'S1': 'S1 INDI', 'S2': 'S2 geometric + NS2', 'S3': 'S3 INDI + NS2', 'S4': 'S4 Nominal-FBL', 'S5': 'S5 ROM-FBL', 'S6': 'S6 Learned-FBL'}
+SHORT = {'S0': 'S0 geometric', 'S1': 'S1 INDI', 'S2': 'S2 geometric + NS2', 'S3': 'S3 INDI + NS2', 'S4': 'S4 Nominal-FBL', 'S5': 'S5 ROM-FBL', 'S6': 'S6 ROM + Learned-FBL'}
 COL = {c['key']: c['color'] for c in D.CTRL}
 # paper: Hsieh et al., docs/papers/hsieh2026flatness.pdf, Sec. 5.2 "Results", p. 12 (read 2026-12-07)
 PAPER = dict(rom_vs_nominal_rmse=-24.0, rom_vs_nominal_zmax=-30.0, learned_vs_rom_rmse=-29.0, learned_vs_rom_zmax=-43.0, learned_rmse_cm=5.0, learned_zmax_cm=10.0, page=12)
@@ -219,7 +219,7 @@ def main():
     w('- **3-D RMS:** position error of the bottom drone against the setpoint, over the 5 flights of a round.')
     w('- **Cost:** position error + attitude error. The tuning minimises it. **Keep-best** = the flown round with the lowest cost (bold in tables, star in plots).')
     w('- **Predicted:** 3-D RMS of a gain set in the simulator, stored before the flight.')
-    w('- **S4 / S5 / S6** = Nominal-FBL / ROM-FBL / Learned-FBL.')
+    w('- **FBL variants:** S4 Nominal-FBL = no downwash model. S5 ROM-FBL = physics downwash model (ROM). S6 ROM + Learned-FBL = ROM plus the learned network ("Learned-FBL" in the paper).')
     w(''); w('---'); w('')
     w('# S0–S3'); w('')
 
@@ -283,7 +283,7 @@ def main():
     w(''); w('![FBL: predicted against flown per round](assets/DRAFT_autotuning_results/fbl_progress.png)'); w('')
     w('- **S4:** %.2f → %.2f cm in %d rounds, still the highest error of the seven strategies (S0–S3: %.1f–%.1f cm). Next round predicted: %.2f cm.' % (
         rms0('S4'), rmsb('S4'), S['S4']['rounds'][-1], min(rmsb(k) for k in TREE), max(rmsb(k) for k in TREE), P['S4']['next']['pred']))
-    w('- **Variants:** at round 0, on the two-drone scenarios, ROM is %s %% against Nominal and Learned %s %% against ROM. The paper reports %s %% and %s %% (p. %d). One flight per cell: not a measured difference yet.' % (
+    w('- **Variants:** at round 0, on the two-drone scenarios, S5 (ROM) is %s %% against S4 and S6 (ROM + learned) %s %% against S5. The paper reports %s %% and %s %% (p. %d). One flight per cell: not a measured difference yet.' % (
         sgn(Fv['S5']['vs_prev']), sgn(Fv['S6']['vs_prev']), sgn(PAPER['rom_vs_nominal_rmse']), sgn(PAPER['learned_vs_rom_rmse']), PAPER['page']))
     w('- **Restart:** S5 and S6 start again at round 0 with C_D 0.50 and, for S6, the retrained network. S4 continues with round %d.' % (S['S4']['rounds'][-1] + 1))
     w('')

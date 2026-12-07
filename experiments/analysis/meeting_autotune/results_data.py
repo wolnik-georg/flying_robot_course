@@ -39,7 +39,7 @@ CTRL = [
     dict(key='S3', label='S3 INDI + NS2', state='S3', color='#8e44c9'),
     dict(key='S4', label='S4 Nominal-FBL', state='FBLbase', fbl='base', color='#8a6d1c'),
     dict(key='S5', label='S5 ROM-FBL (pre-refit)', state='FBLrom', fbl='rom', color='#c2255c'),
-    dict(key='S6', label='S6 Learned-FBL (pre-refit)', state='FBLboth', fbl='both', color='#495057'),
+    dict(key='S6', label='S6 ROM + Learned-FBL (pre-refit)', state='FBLboth', fbl='both', color='#495057'),
 ]
 RESTART = [dict(key='S5', state='FBLrom_cd050', fbl='rom_cd050'), dict(key='S6', state='FBLboth_cd050_nnr01', fbl='both_cd050_nnr01')]
 BY = {c['key']: c for c in CTRL}

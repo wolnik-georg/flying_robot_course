@@ -15,7 +15,7 @@ Deadline: 26 Feb 2027, 12 weeks left
 - **3-D RMS:** position error of the bottom drone against the setpoint, over the 5 flights of a round.
 - **Cost:** position error + attitude error. The tuning minimises it. **Keep-best** = the flown round with the lowest cost (bold in tables, star in plots).
 - **Predicted:** 3-D RMS of a gain set in the simulator, stored before the flight.
-- **S4 / S5 / S6** = Nominal-FBL / ROM-FBL / Learned-FBL.
+- **FBL variants:** S4 Nominal-FBL = no downwash model. S5 ROM-FBL = physics downwash model (ROM). S6 ROM + Learned-FBL = ROM plus the learned network ("Learned-FBL" in the paper).
 
 ---
 
@@ -84,14 +84,14 @@ The same view as section 1 for the three FBL variants, with fewer rounds so far.
 |---|---|---|---|---|---|---|
 | S4 Nominal-FBL | 9.25 | 9.08 | 7.96 | **7.25** | −22 % | r3: 3.96 cm predicted, 6.76 cm flown (−41 %) |
 | S5 ROM-FBL, pre-refit | 8.79 | 8.80 | **7.81** |  | −11 % | none valid |
-| S6 Learned-FBL, pre-refit | 9.24 | 9.11 | **7.96** |  | −14 % | none valid |
+| S6 ROM + Learned-FBL, pre-refit | 9.24 | 9.11 | **7.96** |  | −14 % | none valid |
 
 *Real 3-D RMS in cm; bold = keep-best. Pre-refit = flown before the restart. The predictions for rounds 1 and 2 are left out: the simulator ran the wrong FBL variant for them (fixed).*
 
 ![FBL: predicted against flown per round](assets/DRAFT_autotuning_results/fbl_progress.png)
 
 - **S4:** 9.25 → 7.25 cm in 3 rounds, still the highest error of the seven strategies (S0–S3: 2.2–4.8 cm). Next round predicted: 4.03 cm.
-- **Variants:** at round 0, on the two-drone scenarios, ROM is −15 % against Nominal and Learned +9 % against ROM. The paper reports −24 % and −29 % (p. 12). One flight per cell: not a measured difference yet.
+- **Variants:** at round 0, on the two-drone scenarios, S5 (ROM) is −15 % against S4 and S6 (ROM + learned) +9 % against S5. The paper reports −24 % and −29 % (p. 12). One flight per cell: not a measured difference yet.
 - **Restart:** S5 and S6 start again at round 0 with C_D 0.50 and, for S6, the retrained network. S4 continues with round 4.
 
 ---
