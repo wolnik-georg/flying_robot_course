@@ -38,6 +38,7 @@ SPREAD = max(REPEAT_PCT)
 
 # freeze of the doc (user, 2026-12-07): the last round per strategy that is read; later rounds are added only when the user says so
 FREEZE = {'S0': 7, 'S1': 8, 'S2': 6, 'S3': 7, 'S4': 3, 'S5': 2, 'S6': 2}
+SHOW_FBL = False   # user 2026-12-07: FBL part out of the doc for now; True brings section 4, its plot, the notation line and the next step back
 
 
 def save(fig, name):
@@ -219,7 +220,7 @@ def main():
         a.set_xticks(xs); a.set_xticklabels(TREE); a.set_title(SCN[sc] + (' (2 drones)' if sc in D.DOWNWASH else ' (solo)'), fontsize=11)
     ax[0].set_ylabel('real 3-D RMS [cm]'); fig.text(.5, -.03, 'Light = default gains (round 0), full = keep-best round. One flight per bar.', ha='center', fontsize=9)
     save(fig, 'per_scenario.png')
-    for old in ('standing.png', 'fbl_variants.png'):
+    for old in ('standing.png', 'fbl_variants.png') + (() if SHOW_FBL else ('fbl_progress.png',)):
         if (ASSETS / old).exists():
             (ASSETS / old).unlink()
 
@@ -256,9 +257,11 @@ def main():
     w('- **Position part:** mean squared 3-D position error, in m² (the 3-D RMS is its square root).')
     w('- **Attitude part:** mean of 1 − cos θ, θ = angle between flown and reference attitude. For small errors 1 − cos θ ≈ θ²/2, so it is the squared error for rotations; standard form, smooth, no jump at ±180°.')
     w('- **Prediction error:** (predicted − flown) / flown = predicted / flown − 1, in %. The flight is the reference; negative = the prediction was lower than the flight (too optimistic).')
-    w('- **FBL:** S4 Nominal-FBL = FBL without a downwash model. S5 ROM-FBL (physics downwash model) and S6 ROM + Learned-FBL (ROM plus the learned network)')
+    if SHOW_FBL:
+        w('- **FBL:** S4 Nominal-FBL = FBL without a downwash model. S5 ROM-FBL (physics downwash model) and S6 ROM + Learned-FBL (ROM plus the learned network)')
     w(''); w('---'); w('')
-    w('# S0–S3'); w('')
+    if SHOW_FBL:
+        w('# S0–S3'); w('')
 
     # ---- 1
     w('## 1. Predicted vs flown per round')
@@ -305,6 +308,7 @@ def main():
     w('- **S0, S2:** mostly the A1 stack (S0 %.1f → %.1f cm, S2 %.1f → %.1f cm).' % (g('S0', 'A1') + g('S2', 'A1')))
     w('- **S1, S3:** small gains in every scenario.')
     assert all(g(k, sc)[1] < g(k, sc)[0] for k in ('S1', 'S3') for sc in D.SCEN)
+    cut = len(L)
     w(''); w('---'); w('')
     w('# FBL (S4 Nominal-FBL)'); w('')
 
@@ -329,18 +333,17 @@ def main():
         len(v4), ', '.join('r%d' % r['round'] for r in v4), ' / '.join(sgn(r['err']) for r in v4), ' / '.join(sgn(r['cost_err']) for r in v4), nx4['round'], nx4['pred'], 1e3 * nx4['pred_cost']))
     w('- **S5, S6:** not shown. They restart from round 0 with a new drag coefficient (C_D 0.50) and, for S6, the retrained network.')
     assert all(r['err'] < 0 and r['cost_err'] < 0 for r in v4) and P['S0']['median'] < 0 and P['S2']['median'] < 0
+    if not SHOW_FBL:
+        del L[cut:]
     w('')
     w('---'); w('')
     w('- **Limits:** one flight per scenario and round. Two repeated flight pairs (S0, A4 offset) differed by %.0f %% and %.0f %% in RMS, so smaller changes between rounds cannot be told from flight-to-flight scatter. All flown values were recomputed from the uSD logs (largest difference to the tuning pipeline: %.1f %% in RMS, %.1f %% in cost).' % (
         REPEAT_PCT[1], REPEAT_PCT[0], wf_r['rms'], wf_c['cost']))
     w('')
-    w('## Questions:')
-    w('- Final result: keep-best over all rounds, or over the protocol rounds 0–5 only (S0: %.2f against %.2f cm)?' % (rmsb('S0'), S['S0']['rms'][S['S0']['best05']]))
-    w('- How many repeats of the final gain sets before the comparative study?')
-    w('')
     w('## Next Steps:')
     w('- S0–S3 up to round 9 (next: ' + ', '.join('%s r%d' % (k, S[k]['rounds'][-1] + 1) for k in TREE) + ')')
-    w('- FBL: round 0 of S5 and S6 (restart), round %d of S4' % (S['S4']['rounds'][-1] + 1))
+    if SHOW_FBL:
+        w('- FBL: round 0 of S5 and S6 (restart), round %d of S4' % (S['S4']['rounds'][-1] + 1))
     w('- Freeze the final gain sets, then start the comparative study')
     DOC.write_text('\n'.join(L) + '\n')
 

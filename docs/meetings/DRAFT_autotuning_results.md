@@ -15,11 +15,8 @@ Deadline: 26 Feb 2027, 12 weeks left
 - **Position part:** mean squared 3-D position error, in m² (the 3-D RMS is its square root).
 - **Attitude part:** mean of 1 − cos θ, θ = angle between flown and reference attitude. For small errors 1 − cos θ ≈ θ²/2, so it is the squared error for rotations; standard form, smooth, no jump at ±180°.
 - **Prediction error:** (predicted − flown) / flown = predicted / flown − 1, in %. The flight is the reference; negative = the prediction was lower than the flight (too optimistic).
-- **FBL:** S4 Nominal-FBL = FBL without a downwash model. S5 ROM-FBL (physics downwash model) and S6 ROM + Learned-FBL (ROM plus the learned network)
 
 ---
-
-# S0–S3
 
 ## 1. Predicted vs flown per round
 Does the real flight follow what was predicted for each new gain set, in RMS and in cost?
@@ -75,37 +72,8 @@ Which scenarios the improvement comes from.
 
 ---
 
-# FBL (S4 Nominal-FBL)
-
-## 4. Predicted vs flown per round
-The same comparison as section 1 for S4 Nominal-FBL: every prediction against its flight, in RMS and in cost.
-
-| S4 Nominal-FBL | r0 | r1 | r2 | r3 | r4 |
-|---|---|---|---|---|---|
-| RMS flown | 8.62 | 8.64 | 7.47 | **6.76** | not flown |
-| RMS predicted |  | 4.80 † | 4.19 † | 3.96 | 4.03 |
-| RMS error |  | −44 % † | −44 % † | −41 % |  |
-| cost flown | 9.7 | 9.2 | 10.4 | **8.7** | not flown |
-| cost predicted |  | 3.3 † | 2.5 † | 2.1 | 2.2 |
-| cost error |  | −64 % † | −76 % † | −76 % |  |
-
-*RMS in cm as the mean of the 5 scenario values (over the 5 flights: 9.25 / 9.08 / 7.96 / 7.25 cm); cost in 10⁻³; bold = keep-best; error = predicted / flown − 1. † = predicted with the wrong FBL variant in the simulator (fixed since), not valid.*
-
-![S4 Nominal-FBL: predicted against flown per round, RMS and cost](assets/DRAFT_autotuning_results/fbl_progress.png)
-
-- **Flown:** RMS 9.25 → 7.25 cm and cost 9.7 → 8.7 in 3 rounds; still above S0–S3 in RMS (2.2–4.8 cm).
-- **Predicted:** 1 valid prediction so far (r3): RMS −41 %, cost −76 %, both too low, as for S0 and S2. Next round r4 is predicted at 4.03 cm, cost 2.2.
-- **S5, S6:** not shown. They restart from round 0 with a new drag coefficient (C_D 0.50) and, for S6, the retrained network.
-
----
-
 - **Limits:** one flight per scenario and round. Two repeated flight pairs (S0, A4 offset) differed by 10 % and 21 % in RMS, so smaller changes between rounds cannot be told from flight-to-flight scatter. All flown values were recomputed from the uSD logs (largest difference to the tuning pipeline: 1.1 % in RMS, 1.9 % in cost).
-
-## Questions:
-- Final result: keep-best over all rounds, or over the protocol rounds 0–5 only (S0: 4.19 against 6.31 cm)?
-- How many repeats of the final gain sets before the comparative study?
 
 ## Next Steps:
 - S0–S3 up to round 9 (next: S0 r8, S1 r9, S2 r7, S3 r8)
-- FBL: round 0 of S5 and S6 (restart), round 4 of S4
 - Freeze the final gain sets, then start the comparative study
