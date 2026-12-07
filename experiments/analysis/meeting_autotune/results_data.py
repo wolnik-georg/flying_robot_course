@@ -113,9 +113,10 @@ def preview_per_scenario(text):
     return out
 
 
-def load_controller(c, log=print):
+def load_controller(c, log=print, last=9):
+    """Rounds 0 .. last of one controller (last = freeze of the doc: later rounds are not read)."""
     rounds = {}
-    for n in range(10):
+    for n in range(last + 1):
         rp = KD / c['state'] / ('round_%d' % n) / 'report.json'
         if not rp.exists():
             continue
