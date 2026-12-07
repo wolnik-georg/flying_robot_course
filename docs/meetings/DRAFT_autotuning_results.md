@@ -8,13 +8,13 @@ Deadline: 26 Feb 2027, 12 weeks left
 - **Trend:** S0 and S2 still improve every round. S1 and S3 are flat since round 2 and round 5.
 
 **Notation**
-- **Round:** 5 real flights with one gain set, then the next set is computed. Round 0 = default gains. 10 rounds (0–9) are planned.
-- **Scenarios:** A1 stack (hold), A8 swap, A4 offset (line beside the stack), each with 2 drones; CIRCLE and FIG8 solo.
-- **3-D RMS:** position error of the bottom drone against the setpoint, over the 5 flights of a round, in cm.
-- **Cost:** what the tuning minimises = position part + attitude part, in 10⁻³. **Keep-best** = the flown round with the lowest cost (bold in tables, star in plots).
-- **Position part:** mean squared 3-D position error, in m² (the 3-D RMS is its square root).
-- **Attitude part:** mean of 1 − cos θ, θ = angle between flown and reference attitude. For small errors 1 − cos θ ≈ θ²/2, so it is the squared error for rotations; standard form, smooth, no jump at ±180°.
-- **Prediction error:** (predicted − flown) / flown = predicted / flown − 1, in %. The flight is the reference; negative = the prediction was lower than the flight (too optimistic).
+- **Round:** 5 real flights with one gain set, then the next set is computed. Round 0 = default gains.
+- **Scenarios:** A1 stack, A8 swap, A4 offset (2 drones each); CIRCLE, FIG8 (solo).
+- **3-D RMS:** position error of the bottom drone against the setpoint, in cm.
+- **Cost:** what the tuning minimises = position part + attitude part, in 10⁻³. **Keep-best** = round with the lowest cost (bold, star).
+- **Position part:** mean squared position error.
+- **Attitude part:** mean of 1 − cos θ (θ = attitude error angle) ≈ θ²/2, the squared error for rotations.
+- **Prediction error:** predicted / flown − 1; negative = predicted lower than flown.
 
 ---
 
@@ -75,5 +75,5 @@ Which scenarios the improvement comes from.
 - **Limits:** one flight per scenario and round. Two repeated flight pairs (S0, A4 offset) differed by 10 % and 21 % in RMS, so smaller changes between rounds cannot be told from flight-to-flight scatter. All flown values were recomputed from the uSD logs (largest difference to the tuning pipeline: 1.1 % in RMS, 1.9 % in cost).
 
 ## Next Steps:
-- S0–S3 up to round 9 (next: S0 r8, S1 r9, S2 r7, S3 r8)
-- Freeze the final gain sets, then start the comparative study
+- Complete 10 rounds in total for S0–S3 (next: S0 r8, S1 r9, S2 r7, S3 r8)
+- Start / continue the FBL auto-tuning
