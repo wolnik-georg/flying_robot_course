@@ -1,0 +1,134 @@
+{
+ "inp": "C",
+ "better": "A",
+ "flights": {
+  "train": [
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/base/round_0/A1.csv",
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/base/round_0/A8.csv",
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/base/round_0/A4.csv",
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/base/round_1/A1.csv",
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/base/round_1/A8.csv",
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/base/round_1/A4.csv"
+  ],
+  "val": [
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/base/round_2/A1.csv",
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/base/round_2/A8.csv",
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/base/round_2/A4.csv"
+  ],
+  "test_base": [
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/base/round_3/A1.csv",
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/base/round_3/A8.csv",
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/base/round_3/A4.csv",
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/base/round_4/A1.csv",
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/base/round_4/A8.csv",
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/base/round_4/A4.csv"
+  ],
+  "rom": [
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/rom_cd050/round_0/A1.csv",
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/rom_cd050/round_0/A8.csv",
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/rom_cd050/round_0/A4.csv",
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/rom_cd050/round_1/A1.csv",
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/rom_cd050/round_1/A8.csv",
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/rom_cd050/round_1/A4.csv"
+  ],
+  "both": [
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/both_cd050_nnr01/round_0/A1.csv",
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/both_cd050_nnr01/round_0/A8.csv",
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/both_cd050_nnr01/round_0/A4.csv",
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/both_cd050_nnr01/round_1/A1.csv",
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/both_cd050_nnr01/round_1/A8.csv",
+   "/home/georg/Desktop/flying_robot_course/experiments/logs/usd_merged/rounds_kd/FBL/both_cd050_nnr01/round_1/A4.csv"
+  ]
+ },
+ "grid": [
+  0.236,
+  0.4,
+  0.425,
+  0.43,
+  0.45,
+  0.475,
+  0.5,
+  0.525,
+  0.55,
+  0.575,
+  0.6,
+  0.625,
+  0.65,
+  0.675,
+  0.7
+ ],
+ "cd_train_losses": {
+  "0.236": 1.7742355339578353e-05,
+  "0.4": 5.246787168289302e-06,
+  "0.425": 4.090471065865131e-06,
+  "0.43": 3.882968940160936e-06,
+  "0.45": 3.132160372842918e-06,
+  "0.475": 2.3718512238701805e-06,
+  "0.5": 1.8095413452101639e-06,
+  "0.525": 1.44522664413671e-06,
+  "0.55": 1.2789041647920385e-06,
+  "0.575": 1.3105703828841797e-06,
+  "0.6": 1.540222342555353e-06,
+  "0.625": 1.9678561784530757e-06,
+  "0.65": 2.5934691620932426e-06,
+  "0.675": 3.417057541810209e-06,
+  "0.7": 4.438617906998843e-06
+ },
+ "cd_refit": 0.55,
+ "cd_all15": 0.55,
+ "cd_all15_losses": {
+  "0.236": 1.6293106455123052e-05,
+  "0.4": 5.063342541689053e-06,
+  "0.425": 4.0214458749687765e-06,
+  "0.43": 3.834334165730979e-06,
+  "0.45": 3.1567783480568323e-06,
+  "0.475": 2.4693372324691154e-06,
+  "0.5": 1.9591202544688713e-06,
+  "0.525": 1.6261238897641306e-06,
+  "0.55": 1.4703460919918143e-06,
+  "0.575": 1.4917833368599531e-06,
+  "0.6": 1.6904334643186303e-06,
+  "0.625": 2.0662932911363896e-06,
+  "0.65": 2.619359975142288e-06,
+  "0.675": 3.349631242599571e-06,
+  "0.7": 4.257103228155756e-06
+ },
+ "cd_lofo": {
+  "base/round_0/A1.csv": 0.55,
+  "base/round_0/A8.csv": 0.55,
+  "base/round_0/A4.csv": 0.55,
+  "base/round_1/A1.csv": 0.55,
+  "base/round_1/A8.csv": 0.55,
+  "base/round_1/A4.csv": 0.55,
+  "base/round_2/A1.csv": 0.55,
+  "base/round_2/A8.csv": 0.55,
+  "base/round_2/A4.csv": 0.55,
+  "base/round_3/A1.csv": 0.55,
+  "base/round_3/A8.csv": 0.55,
+  "base/round_3/A4.csv": 0.55,
+  "base/round_4/A1.csv": 0.55,
+  "base/round_4/A8.csv": 0.55,
+  "base/round_4/A4.csv": 0.55
+ },
+ "val_loss_rom": 1.3823474773744238e-06,
+ "runs": {
+  "0": {
+   "val_loss": 1.223199546984688e-06
+  },
+  "1": {
+   "val_loss": 1.2249912515471806e-06
+  },
+  "2": {
+   "val_loss": 1.2221070164741832e-06
+  },
+  "3": {
+   "val_loss": 1.2250482086528791e-06
+  },
+  "4": {
+   "val_loss": 1.223583012688323e-06
+  }
+ },
+ "pick_seed": 2,
+ "pick_file": "net_C_cd0.550_s2.pth",
+ "seconds": 1489.8022637367249
+}

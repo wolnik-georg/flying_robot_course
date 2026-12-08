@@ -1,0 +1,13 @@
+/home/georg/Desktop/learned_fbl_core/KNODE/Training/Velocity_Field/torque_batch_fo.py:72: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  z_bm_f = torch.tensor(z_bm_batch, dtype=torch.float64)
+B C_D refit (train r0-1) 0.425 | all 15 0.425 | LOFO [0.425]
+/home/georg/Desktop/learned_fbl_core/KNODE/Training/Velocity_Field/torque_batch_fo.py:72: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  z_bm_f = torch.tensor(z_bm_batch, dtype=torch.float64)
+/home/georg/.local/lib/python3.10/site-packages/torch/autograd/graph.py:825: UserWarning: CUDA initialization: CUDA unknown error - this may be due to an incorrectly set up environment, e.g. changing env variable CUDA_VISIBLE_DEVICES after program start. Setting the available devices to be zero. (Triggered internally at ../c10/cuda/CUDAFunctions.cpp:108.)
+  return Variable._execution_engine.run_backward(  # Calls into the C++ engine to run the backward pass
+seed 0 val 1.4117e-06
+seed 1 val 1.3983e-06
+seed 2 val 1.4021e-06
+seed 3 val 1.3964e-06
+seed 4 val 1.4263e-06
+pick seed 3 val 1.3964e-06 rom 1.7664e-06 done 1469 s
