@@ -1,19 +1,21 @@
-# KD rounds: state of the auto-tuning per controller (lab agent, 6 Dec 2026, 18:55)
+# KD rounds: state of the auto-tuning per controller (lab agent, 8 Dec 2026)
+
+Naming from 8 Dec: "rom" and "both" mean the restarted runs (C_D 0.50, both with the retrained net); the old ones are always called "pre-refit". Folder names keep the suffixes.
 
 Plan: 10 rounds per controller (rounds 0-9). Best round = lowest total real cost (position part + attitude part), not lowest RMS. Cost / RMS are the mean over the 5 tuning scenarios (A1, A8, A4, CIRCLE, FIG8) of the real flights.
 Reporting: keep-best over all rounds so far and, for the record, over the protocol rounds 0-5 only. S rounds 6+ were first labelled "extension round N (beyond protocol)"; with the 10-round plan they are regular rounds (the commit messages of 6 Dec still say extension).
 
 | Controller | Ingested | Best round (cost, RMS) | Best, rounds 0-5 only | Next gains |
 |---|---|---|---|---|
-| S0 | 0-7 | r7 (0.00336, 4.19 cm) | r5 (0.01159, 6.31 cm) | round 8 ready |
-| S1 | 0-7 | r2 (0.00188, 2.27 cm) | r2 | round 8 flown, not yet ingested; round 9 gains ready |
-| S2 | 0-5 | r5 (0.01315, 5.48 cm) | r5 | round 6 flown, not yet ingested; round 7 gains ready |
-| S3 | 0-7 | r5 (0.00191, 2.20 cm) | r5 | round 8 ready |
-| FBL base | 0-2 | r1 (0.00921, 9.08 cm) | r1 | round 3 flown, step queued |
-| FBL rom (pre-refit, old folder) | 0-2 | r2 (0.00721, 7.81 cm) | r2 | round 3 ready, NOT flown (paused) |
-| FBL both (pre-refit, old folder) | 0-1 | r1 (0.00889, 9.11 cm) | r1 | round 2 flown, step running |
-| FBL rom_cd050 (new) | none | - | - | round 0 gains ready, not flown |
-| FBL both_cd050_nnr01 (new) | none | - | - | round 0 gains ready, not flown |
+| S0 | 0-8 | r7 (0.00336, 4.19 cm) | r5 (0.01159, 6.31 cm) | round 9 ready (last) |
+| S1 | 0-9 | r2 (0.00188, 2.27 cm) | r2 | finished (round 9 was the last; 0.00252, 2.15 cm) |
+| S2 | 0-8 | r6 (0.00836, 4.76 cm) | r5 (0.01315, 5.48 cm) | round 9 ready (last) |
+| S3 | 0-8 | r8 (0.00161, 1.92 cm) | r5 (0.00191, 2.20 cm) | round 9 ready (last) |
+| FBL base | 0-4 | r3 (0.00873, 7.25 cm) | r1 (0.00921, 9.08 cm) | round 5 ready |
+| FBL rom (pre-refit, old folder) | 0-3 | r2 (0.00721, 7.81 cm) | r2 | record only, not continued |
+| FBL both (pre-refit, old folder) | 0-2 | r1 (0.00889, 9.11 cm) | r1 | record only, not continued |
+| FBL rom (new; folder `FBLrom_cd050`) | 0-1 | r1 (0.00893, 8.49 cm) | r1 | round 2 ready |
+| FBL both (new; folder `FBLboth_cd050_nnr01`) | 0-1 | **r0** (0.00867, 8.97 cm); r1 0.00872, 8.56 cm | r0 | round 2 ready |
 
 ## 2026-12-07: FBL pause lifted, image change, restart of rom and both
 * **FBL pause lifted 12-07; lag = estimator drag default 0, kept for all controllers** ("lag investigation closed 12-06: no setup change"). The 12-06 pause section below is superseded.
