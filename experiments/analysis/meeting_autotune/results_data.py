@@ -32,14 +32,16 @@ SCENARIO_S = {'A1': 15.0, 'A8': 26.0, 'A4': 15.0, 'CIRCLE': 9.064926, 'FIG8': 11
 SCORE_AFTER_S = 2.0
 
 # key, label, state dir in results/kd81, merged-flight folder of round n, colour (S0-S3 as in docs/meetings/2026-11-26)
+# S5 / S6 = the variants restarted from round 0 on 7 Dec (C_D 0.50, S6 with the retrained net, KD_ROUNDS.md); the pre-refit FBLrom / FBLboth rounds are not read.
+# valid_from = first desk step whose preview is valid (S4: steps before the variant fix b3b88c51 flew the wrong variant; S5 / S6 restarted after the fix)
 CTRL = [
     dict(key='S0', label='S0 geometric', state='S0', color='#2a6fdb'),
     dict(key='S1', label='S1 INDI', state='S1', color='#d9480f'),
     dict(key='S2', label='S2 geometric + NS2', state='S2', color='#0f9d76'),
     dict(key='S3', label='S3 INDI + NS2', state='S3', color='#8e44c9'),
-    dict(key='S4', label='S4 Nominal-FBL', state='FBLbase', fbl='base', color='#8a6d1c'),
-    dict(key='S5', label='S5 ROM-FBL (pre-refit)', state='FBLrom', fbl='rom', color='#c2255c'),
-    dict(key='S6', label='S6 ROM + Learned-FBL (pre-refit)', state='FBLboth', fbl='both', color='#495057'),
+    dict(key='S4', label='S4 Nominal-FBL', state='FBLbase', fbl='base', color='#8a6d1c', valid_from=2),
+    dict(key='S5', label='S5 ROM-FBL', state='FBLrom_cd050', fbl='rom_cd050', color='#c2255c', valid_from=0),
+    dict(key='S6', label='S6 ROM + Learned-FBL', state='FBLboth_cd050_nnr01', fbl='both_cd050_nnr01', color='#495057', valid_from=0),
 ]
 RESTART = [dict(key='S5', state='FBLrom_cd050', fbl='rom_cd050'), dict(key='S6', state='FBLboth_cd050_nnr01', fbl='both_cd050_nnr01')]
 BY = {c['key']: c for c in CTRL}
