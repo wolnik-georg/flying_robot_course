@@ -37,7 +37,7 @@ SPREAD = max(REPEAT_PCT)
 
 
 # freeze of the doc (user, 2026-12-07): the last round per strategy that is read; later rounds are added only when the user says so
-FREEZE = {'S0': 7, 'S1': 8, 'S2': 6, 'S3': 7, 'S4': 3, 'S5': 2, 'S6': 2}
+FREEZE = {'S0': 8, 'S1': 9, 'S2': 8, 'S3': 8, 'S4': 3, 'S5': 2, 'S6': 2}
 SHOW_FBL = False   # user 2026-12-07: FBL part out of the doc for now; True brings section 4, its plot, the notation line and the next step back
 
 
@@ -233,7 +233,19 @@ def main():
         later = [n for n in S[k]['rounds'] if n > b(k)]
         flat[k] = dict(n=len(later), rms=[pct(S[k]['rms'][n], rmsb(k)) for n in later], cost=[pct(S[k]['cost'][n], S[k]['cost'][b(k)]) for n in later])
     N['flat'] = flat
-    assert all(np.diff(S['S0']['cost']) < 0) and all(np.diff(S['S2']['cost']) < 0)
+    last = lambda k: S[k]['rounds'][-1]
+    after = lambda k: [n for n in S[k]['rounds'] if n > b(k)]
+    lowrms = lambda k: min(S[k]['rounds'], key=lambda n: S[k]['rms'][n])
+    prevbest = lambda k: min([n for n in S[k]['rounds'] if n < b(k)], key=lambda n: S[k]['cost'][n])
+    def trend(k):
+        if not after(k):
+            return '%s new keep-best in round %d (cost %.1f → %.1f vs round %d)' % (k, b(k), 1e3 * S[k]['cost'][prevbest(k)], cb(k), prevbest(k))
+        return '%s keep-best still round %d (%d round%s flown after it)' % (k, b(k), len(after(k)), '' if len(after(k)) == 1 else 's')
+    rms_not_best = [k for k in TREE if lowrms(k) != b(k)]
+    assert last('S1') == 9 and all(last(k) < 9 for k in ('S0', 'S2', 'S3'))
+    for k in ('S0', 'S2'):
+        assert all(np.diff(S[k]['cost'][:b(k) + 1]) < 0) and after(k) and all(S[k]['cost'][n] > S[k]['cost'][b(k)] for n in after(k))
+    assert P['S0']['median'] < 0 and P['S2']['median'] < 0 and P['S3']['median'] > 0
     for k in ('S0', 'S2'):
         assert S[k]['att'][0] - S[k]['att'][b(k)] > S[k]['pos'][0] - S[k]['pos'][b(k)]
     assert rmsb('S4') > max(rmsb(k) for k in TREE)
@@ -247,7 +259,9 @@ def main():
     w('## Overview')
     w('- **S0–S3, 3-D RMS:** tuning lowered it for all four: ' + ', '.join('%s %.2f → **%.2f cm**' % (k, rms0(k), rmsb(k)) for k in TREE) + '.')
     w('- **S0–S3, cost (position + attitude):** ' + ', '.join('%s %.1f → **%.1f**' % (k, c0(k), cb(k)) for k in TREE) + ' (in 10⁻³).')
-    w('- **Trend:** S0 and S2 still improve every round. S1 and S3 are flat since round %d and round %d.' % (b('S1'), b('S3')))
+    w('- **Trend:** ' + ', '.join(trend(k) for k in TREE) + '. S1 has flown all 10 rounds.')
+    if rms_not_best:
+        w('- **Lowest RMS ≠ keep-best:** ' + ', '.join('%s r%d has the lowest RMS (%.2f cm) but a higher cost than r%d (%.1f vs %.1f)' % (k, lowrms(k), S[k]['rms'][lowrms(k)], b(k), 1e3 * S[k]['cost'][lowrms(k)], cb(k)) for k in rms_not_best) + '.')
     w('')
     w('**Notation**')
     w('- **Round:** 5 real flights with one gain set, then the next set is computed. Round 0 = default gains.')
@@ -269,8 +283,9 @@ def main():
     w('| | RMS, default → best | cost, default → best | RMS prediction error, median (range) | cost prediction error, median (range) | improvement confirmed | predicted for the next round |'); w('|---|---|---|---|---|---|---|')
     for k in TREE:
         p = P[k]; nx = p['next']
-        w('| %s | %.2f → **%.2f cm** (r%d) | %.1f → **%.1f** | %s %% (%s to %s) | %s %% (%s to %s) | %d of %d rounds | r%d: %.2f cm, cost %.1f |' % (SHORT[k], rms0(k), rmsb(k), b(k), c0(k), cb(k),
-          sgn(p['median']), sgn(p['lo']), sgn(p['hi']), sgn(p['cost_median']), sgn(p['cost_lo']), sgn(p['cost_hi']), p['dir_rms'], p['n'], nx['round'], nx['pred'], 1e3 * nx['pred_cost']))
+        nxt = ('r%d: %.2f cm, cost %.1f' % (nx['round'], nx['pred'], 1e3 * nx['pred_cost'])) if nx and nx['round'] <= 9 else '– (10 rounds done)'
+        w('| %s | %.2f → **%.2f cm** (r%d) | %.1f → **%.1f** | %s %% (%s to %s) | %s %% (%s to %s) | %d of %d rounds | %s |' % (SHORT[k], rms0(k), rmsb(k), b(k), c0(k), cb(k),
+          sgn(p['median']), sgn(p['lo']), sgn(p['hi']), sgn(p['cost_median']), sgn(p['cost_lo']), sgn(p['cost_hi']), p['dir_rms'], p['n'], nxt))
     w(''); w('*Prediction error = predicted / flown − 1.*')
     w(''); w('![predicted against flown per round, RMS and cost, S0 to S3](assets/2026-12-09/predicted_vs_flown.png)'); w('')
     w('- **RMS:** S0 and S2 fly worse than predicted (median %s %% and %s %%), S3 better (%s %%).' % (sgn(P['S0']['median']), sgn(P['S2']['median']), sgn(P['S3']['median'])))
@@ -289,10 +304,11 @@ def main():
     w(''); w('*Real 3-D RMS in cm (cost in 10⁻³); bold = keep-best; empty = not flown yet.*')
     w(''); w('![RMS and the two cost parts per round, S0 to S3](assets/2026-12-09/progress.png)'); w('')
     pa = lambda k, key: (1e3 * S[k][key][0], 1e3 * S[k][key][b(k)])
-    w('- **S0, S2:** the cost falls in every round and is still falling. Most of it is the attitude part (S0 %.1f → %.1f, S2 %.1f → %.1f); the position part falls too (S0 %.1f → %.1f, S2 %.1f → %.1f).' % (
-        pa('S0', 'att') + pa('S2', 'att') + pa('S0', 'pos') + pa('S2', 'pos')))
-    w('- **S1, S3:** no better round since round %d (S1, %d rounds flown after it) and round %d (S3, %d rounds). Position part %.1f → %.1f and %.1f → %.1f, attitude part %.1f → %.1f and %.1f → %.1f.' % (
-        (b('S1'), flat['S1']['n'], b('S3'), flat['S3']['n']) + pa('S1', 'pos') + pa('S3', 'pos') + pa('S1', 'att') + pa('S3', 'att')))
+    up = lambda k: ', '.join('r%d %s %%' % (n, sgn(pct(S[k]['cost'][n], S[k]['cost'][b(k)]))) for n in after(k))
+    w('- **S0, S2:** the cost fell in every round up to round %d (S0) and round %d (S2); the rounds after were higher (S0 %s; S2 %s). Most of the drop is the attitude part (S0 %.1f → %.1f, S2 %.1f → %.1f); the position part falls too (S0 %.1f → %.1f, S2 %.1f → %.1f).' % (
+        (b('S0'), b('S2'), up('S0'), up('S2')) + pa('S0', 'att') + pa('S2', 'att') + pa('S0', 'pos') + pa('S2', 'pos')))
+    w('- **S1, S3:** %s; %s. Position part %.1f → %.1f and %.1f → %.1f, attitude part %.1f → %.1f and %.1f → %.1f.' % (
+        (trend('S1'), trend('S3')) + pa('S1', 'pos') + pa('S3', 'pos') + pa('S1', 'att') + pa('S3', 'att')))
     w('')
 
     # ---- 3
@@ -337,7 +353,7 @@ def main():
         del L[cut:]
     w('')
     w('## Next Steps:')
-    w('- Complete 10 rounds in total for S0–S3 (next: ' + ', '.join('%s r%d' % (k, S[k]['rounds'][-1] + 1) for k in TREE) + ')')
+    w('- Complete 10 rounds in total for S0–S3 (' + ', '.join('%s done' % k for k in TREE if last(k) == 9) + '; next: ' + ', '.join('%s r%d' % (k, last(k) + 1) for k in TREE if last(k) < 9) + ')')
     w('- Start / continue the FBL auto-tuning')
     DOC.write_text('\n'.join(L) + '\n')
 
