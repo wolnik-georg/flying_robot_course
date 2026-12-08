@@ -28,12 +28,12 @@ Weight at 0.0427 kg = 0.419 N; hover thrust: rpm 0.407 N (2.8 % under), command 
 (C_D grid minima are inside the grid for all three; validation losses are not comparable across inputs, the thrust input enters the model.)
 
 ## Step 3. Common score (label = bias-corrected z residual of input C; rows t > 2 s; m/s^2; RMSE / mean error (prediction - label); test sets pooled over base r3-4, rom_cd050, both_cd050_nnr01 flights separately below)
-Pooled over the three test sets per scenario (sample-weighted; per set in `step3.json`):
+Pooled over the three test sets per scenario (RMS / mean weighted by rows, recomputed from `step3.json`; per set in `step3.json`):
 | scenario (rows in zone) | ROM alone A / B / C | ROM + net A / B / C | net output in zone A / B / C | net output with no drone above A / B / C |
 |---|---|---|---|---|
-| A8 (zone 3540) | 0.273/+0.08, 0.336/+0.14, 0.262/+0.04 | 0.404/+0.32, 0.530/+0.46, 0.259/+0.04 | +0.23, +0.32, -0.00 | +0.12, +0.31, +0.10 |
-| A4 (zone 3191) | 0.363/+0.14, 0.564/+0.31, 0.287/+0.02 | 0.395/+0.27, 0.627/+0.51, 0.286/-0.02 | +0.13, +0.19, -0.05 | +0.04, +0.27, +0.06 |
-| A1 (zone 8584) | 0.508/+0.40, 0.862/+0.80, 0.333/+0.14 | 0.538/+0.45, 0.901/+0.85, 0.321/+0.11 | +0.04, +0.05, -0.03 | no rows |
+| A8 (zone 3540) | 0.273/+0.08, 0.336/+0.15, 0.263/+0.04 | 0.404/+0.32, 0.530/+0.47, 0.260/+0.04 | +0.23, +0.32, -0.00 | +0.12, +0.31, +0.10 |
+| A4 (zone 3191) | 0.368/+0.14, 0.564/+0.31, 0.285/+0.02 | 0.401/+0.27, 0.625/+0.51, 0.284/-0.03 | +0.13, +0.19, -0.05 | +0.04, +0.27, +0.06 |
+| A1 (zone 8584) | 0.513/+0.41, 0.871/+0.81, 0.333/+0.14 | 0.544/+0.45, 0.910/+0.86, 0.321/+0.12 | +0.04, +0.05, -0.03 | no rows |
 Per test set (RMSE / mean error, ROM alone -> ROM + net):
 | set, scenario | A | B | C |
 |---|---|---|---|
@@ -41,7 +41,7 @@ Per test set (RMSE / mean error, ROM alone -> ROM + net):
 | base r3-4 A4 | 0.322/+0.13 -> 0.358/+0.25 | 0.499/+0.29 -> 0.564/+0.48 | 0.252/+0.02 -> 0.250/-0.04 |
 | rom_cd050 A8 | 0.286/+0.05 -> 0.394/+0.29 | 0.348/+0.11 -> 0.515/+0.44 | 0.277/+0.00 -> 0.277/+0.01 |
 | both_cd050_nnr01 A8 | 0.254/+0.11 -> 0.402/+0.34 | 0.334/+0.17 -> 0.539/+0.49 | 0.230/+0.07 -> 0.229/+0.06 |
-Facts: (1) on the bias-corrected label the flown net (A) makes the z residual WORSE than its own ROM (A8 RMSE 0.28 -> 0.42, mean error +0.10 -> +0.32); the same for B. (2) The net of C, trained on the correct thrust input, gives no gain: RMSE change -2 % ... +0 % (A8 0.278 -> 0.272, A4 0.252 -> 0.250, A1 0.334 -> 0.331) and its zone output is ~0 (-0.05 ... +0.01), i.e. there is no downwash left for it to learn beyond the ROM. Its output with no drone above is +0.06 ... +0.10 (not 0). (3) ROM alone on the common label: C_D 0.55 (C) has the smallest RMSE and mean error everywhere (A8 +0.04, A4 +0.02); 0.50 (A) +0.08 / +0.14; 0.425 (B) +0.14 / +0.31 (A1: +0.14 / +0.40 / +0.80). Note: the common label is the label of input C, so the score favours C by construction; the label-free one-step losses (table step 2) agree for the ROM alone on A vs C (1.40 vs 1.38e-06) and put B worst (1.77e-06). Seed spread of the score: not run (only the picked nets are scored; validation loss spread across seeds 0.1-2 %).
+Facts: (1) on the bias-corrected label the flown net (A) makes the z residual WORSE than its own ROM (A8 RMSE 0.273 -> 0.404 pooled, mean error +0.08 -> +0.32); the same for B. (2) The net of C, trained on the correct thrust input, gives no gain: RMSE change -4 % ... 0 % pooled (A8 0.263 -> 0.260, A4 0.285 -> 0.284, A1 0.333 -> 0.321) and its zone output is ~0 (-0.05 ... +0.01), i.e. there is no downwash left for it to learn beyond the ROM. Its output with no drone above is +0.06 ... +0.10 (not 0). (3) ROM alone on the common label: C_D 0.55 (C) has the smallest RMSE and mean error everywhere (A8 +0.04, A4 +0.02); 0.50 (A) +0.08 / +0.14; 0.425 (B) +0.15 / +0.31 (A1, C / A / B: +0.14 / +0.41 / +0.81). Note: the common label is the label of input C, so the score favours C by construction; the label-free one-step losses (table step 2) agree for the ROM alone on A vs C (1.40 vs 1.38e-06) and put B worst (1.77e-06). Seed spread of the score: not run (only the picked nets are scored; validation loss spread across seeds 0.1-2 %).
 
 Expected mean height shift rom -> both in the zone through the round's z loop (`step3.py`; calibration: flown net with input A gives A8 -0.59 / -0.54 cm, the 2026-12-08 replay model gave -0.63 / -0.57), cm; "net + C_D" = net and the C_D change against the flown ROM 0.50:
 | flights | measured | net A (C_D 0.50) | net B (C_D 0.425) | net C (C_D 0.55) |
@@ -61,9 +61,9 @@ Facts: the heights do NOT decide C_D: all predictions are within 0.4 cm of the m
 ## Step 4. Decision sheet (proposal, nothing applied)
 | input | C_D | net better than ROM on the common score | net output with no drone above | what would have to restart |
 |---|---|---|---|---|
-| A (flown, 10-22 choice) | 0.50 | NO: worse (A8 RMSE +0.14, mean error +0.22 m/s^2) | +0.12 (A8), +0.04 (A4) | nothing (as flown) |
-| B (command, authors) | 0.425 | NO: worse (A8 +0.20, A4 +0.06 RMSE); ROM alone worst of the three | +0.31 (A8), +0.27 (A4) | rom and both (C_D) + image for both |
-| C (rpm x per-flight scale) | 0.55 | NO gain: -2 % ... 0 % RMSE (within the 1 % seed noise seen on the older refit); zone output ~0 | +0.10 (A8), +0.06 (A4) | rom and both (C_D) + image for both |
+| A (flown, 10-22 choice) | 0.50 | NO: worse (A8 RMSE +0.13, mean error +0.24 m/s^2) | +0.12 (A8), +0.04 (A4) | nothing (as flown) |
+| B (command, authors) | 0.425 | NO: worse (A8 +0.19, A4 +0.06 RMSE); ROM alone worst of the three | +0.31 (A8), +0.27 (A4) | rom and both (C_D) + image for both |
+| C (rpm x per-flight scale) | 0.55 | NO gain: -4 % ... 0 % RMSE (A1 -4 %, A8 / A4 -1 % ... 0; seed spread of this score not run); zone output ~0 | +0.10 (A8), +0.06 (A4) | rom and both (C_D) + image for both |
 Costs:
 | option | what it changes | restart |
 |---|---|---|
