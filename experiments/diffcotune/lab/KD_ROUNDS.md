@@ -11,11 +11,11 @@ Reporting: keep-best over all rounds so far and, for the record, over the protoc
 | S1 | 0-9 | r2 (0.00188, 2.27 cm) | r2 | finished (round 9 was the last; 0.00252, 2.15 cm) |
 | S2 | 0-9 | **r9** (0.00643, 3.46 cm) | r5 (0.01315, 5.48 cm) | finished (round 9 was the last) |
 | S3 | 0-9 | r8 (0.00161, 1.92 cm); r9 0.00206, 1.95 cm | r5 (0.00191, 2.20 cm) | finished (round 9 was the last) |
-| FBL base | 0-4 | r3 (0.00873, 7.25 cm) | r1 (0.00921, 9.08 cm) | round 5 ready |
+| FBL base | 0-5 | r3 (0.00873, 7.25 cm); r5 0.01114 (6.77 cm) | r1 (0.00921, 9.08 cm) | round 6 ready |
 | FBL rom (pre-refit, old folder) | 0-3 | r2 (0.00721, 7.81 cm) | r2 | record only, not continued |
 | FBL both (pre-refit, old folder) | 0-2 | r1 (0.00889, 9.11 cm) | r1 | record only, not continued |
 | FBL rom (new; folder `FBLrom_cd050`) | 0-3 | r1 (0.00893, 8.49 cm); r2 0.00894 (7.84 cm), r3 0.00929 (7.52 cm) | r1 | round 4 ready |
-| FBL both (new; folder `FBLboth_cd050_nnr01`) | 0-2 | **r0** (0.00867, 8.97 cm); r1 0.00872, r2 0.00953 (8.06 cm) | r0 | round 3 ready |
+| FBL both (new; folder `FBLboth_cd050_nnr01`) | 0-3 | **r0** (0.00867, 8.97 cm); r3 0.01164 (7.30 cm) | r0 | round 4 ready |
 
 ## 2026-12-07: FBL pause lifted, image change, restart of rom and both
 * **FBL pause lifted 12-07; lag = estimator drag default 0, kept for all controllers** ("lag investigation closed 12-06: no setup change"). The 12-06 pause section below is superseded.
