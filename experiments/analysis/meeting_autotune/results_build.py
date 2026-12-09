@@ -38,10 +38,8 @@ SPREAD = max(REPEAT_PCT)
 
 
 # freeze of the doc (user, 2026-12-07): the last round per strategy that is read; later rounds are added only when the user says so
-FREEZE = {'S0': 9, 'S1': 9, 'S2': 9, 'S3': 9, 'S4': 4, 'S5': 2, 'S6': 2}
-# flown, merged, desk step not finished when the doc was built (meeting-doc prompt of 9 Dec; checked in main(): flights merged, no report): shown as pending, not read
-PENDING = {'S4': 5, 'S5': 3, 'S6': 3}
-PENDING_TXT = 'flown 9 Dec, desk step pending'
+FREEZE = {'S0': 9, 'S1': 9, 'S2': 9, 'S3': 9, 'S4': 5, 'S5': 3, 'S6': 3}
+# second update of 9 Dec: the FBL rounds flown on 9 Dec (S4 r5, S5 r3, S6 r3) are included; nothing is pending
 
 
 def save(fig, name):
@@ -216,10 +214,7 @@ def main():
         return '%s keep-best still round %d (%d round%s flown after it)' % (k, b(k), len(after(k)), '' if len(after(k)) == 1 else 's')
     rms_not_best = [k for k in ALL if lowrms(k) != b(k)]
     assert all(last(k) == 9 for k in TREE)
-    for k, n in PENDING.items():
-        assert last(k) == n - 1 and D.flight_dir(D.BY[k], n).exists(), (k, n)
-    # a pending round whose desk step finished after the 9 Dec freeze stays out (user decides); its label says so instead of 'desk step pending'
-    ptxt = lambda k: 'flown 9 Dec, not yet included' if (D.KD / D.BY[k]['state'] / ('round_%d' % PENDING[k]) / 'report.json').exists() else PENDING_TXT
+    assert (last('S4'), last('S5'), last('S6')) == (5, 3, 3)
     nonbest = lambda k: [n for n in S[k]['rounds'][1:] if S[k]['cost'][n] >= min(S[k]['cost'][:n])]   # rounds without a new lowest cost
     for k in ('S0', 'S2'):
         assert b(k) == last(k) and S[k]['att'][0] - S[k]['att'][b(k)] > S[k]['pos'][0] - S[k]['pos'][b(k)]
@@ -265,16 +260,17 @@ def main():
     w('| | RMS, default → best | cost, default → best | RMS prediction error, median (range) | cost prediction error, median (range) | improvement confirmed | predicted for the next round |'); w('|---|---|---|---|---|---|---|')
     for k in ALL:
         p = P[k]; nx = p['next']
-        nxt = (('r%d: %.2f cm, cost %.1f' % (nx['round'], nx['pred'], 1e3 * nx['pred_cost'])) + (' (%s)' % ptxt(k) if PENDING.get(k) == nx['round'] else '')) if nx and nx['round'] <= 9 else '– (10 rounds done)'
+        nxt = ('r%d: %.2f cm, cost %.1f' % (nx['round'], nx['pred'], 1e3 * nx['pred_cost'])) if nx and nx['round'] <= 9 else '– (10 rounds done)'
         w('| %s | %.2f → **%.2f cm** (r%d) | %.1f → **%.1f** | %s %% (%s to %s) | %s %% (%s to %s) | %d of %d rounds | %s |' % (SHORT[k], rms0(k), rmsb(k), b(k), c0(k), cb(k),
           sgn(p['median']), sgn(p['lo']), sgn(p['hi']), sgn(p['cost_median']), sgn(p['cost_lo']), sgn(p['cost_hi']), p['dir_rms'], p['n'], nxt))
-    w(''); w('*Prediction error = predicted / flown − 1. S4: the predictions for r1–r2 are not counted (made with the wrong FBL variant in the simulator, fixed since).*'); w('')
+    w(''); w('*Prediction error = predicted / flown − 1. Predicted and flown RMS here are the mean of the 5 scenario RMS values (how the preview is computed); the other tables use the RMS over all 5 flights together, so values differ slightly (e.g. S0 r9: %.2f vs %.2f cm). S4: the predictions for r1–r2 are not counted (made with the wrong FBL variant in the simulator, fixed since).*' % (S['S0']['mean_of_rms'][9], S['S0']['rms'][9])); w('')
     r9 = lambda k: next(r for r in P[k]['rows'] if r['round'] == 9)
     w('- **RMS:** S0 and S2 fly worse than predicted (median %s %% and %s %%; r9: S0 %.2f predicted, %.2f cm flown; S2 %.2f, %.2f cm), S3 better (%s %%).' % (sgn(P['S0']['median']), sgn(P['S2']['median']), r9('S0')['pred'], r9('S0')['flown'], r9('S2')['pred'], r9('S2')['flown'], sgn(P['S3']['median'])))
     w('- **Cost:** the predicted cost is below the flown cost in every round, for all seven (median %s).' % ', '.join('%s %s %%' % (k, sgn(P[k]['cost_median'])) for k in ALL))
     w('- **S1:** %d of %d RMS predictions are within ±12 %%. The %d outliers (%s) come from the A1 stack alone (predicted %s cm, flown %s cm).' % (
         sum(abs(r['err']) <= 12 for r in P['S1']['rows']), P['S1']['n'], len(s1_out), ', '.join('r%d' % r['round'] for r in s1_out), ' / '.join('%.1f' % r['pred_a1'] for r in s1_out), ' / '.join('%.1f' % r['flown_a1'] for r in s1_out)))
-    w('- **FBL:** all %d predictions so far are too low, as for S0 and S2: RMS %s, cost %s.' % (len(fv), ', '.join('%s r%d %s %%' % (k, r['round'], sgn(r['err'])) for k in FBL for r in P[k]['rows'] if not r.get('missing')), ', '.join('%s %%' % sgn(r['cost_err']) for r in fv)))
+    w('- **FBL:** the preview is too optimistic: predicted %.1f–%.1f cm, flown %.1f–%.1f cm. All %d predictions are too low, as for S0 and S2: RMS %s, cost %s.' % (min(r['pred'] for r in fv), max(r['pred'] for r in fv), min(r['flown'] for r in fv), max(r['flown'] for r in fv),
+        len(fv), ', '.join('%s r%d %s %%' % (k, r['round'], sgn(r['err'])) for k in FBL for r in P[k]['rows'] if not r.get('missing')), ', '.join('%s %%' % sgn(r['cost_err']) for r in fv)))
     w('')
 
     # ---- 2
@@ -284,7 +280,7 @@ def main():
     w('| | ' + ' | '.join('r%d' % n for n in range(10)) + ' |'); w('|---|' + '---|' * 10)
     for k in ALL:
         s = S[k]
-        w('| %s | ' % SHORT[k] + ' | '.join((('**%.2f (%.1f)**' if n == b(k) else '%.2f (%.1f)') % (s['rms'][n], 1e3 * s['cost'][n])) if n in s['rounds'] else (ptxt(k) if PENDING.get(k) == n else '') for n in range(10)) + ' |')
+        w('| %s | ' % SHORT[k] + ' | '.join((('**%.2f (%.1f)**' if n == b(k) else '%.2f (%.1f)') % (s['rms'][n], 1e3 * s['cost'][n])) if n in s['rounds'] else '' for n in range(10)) + ' |')
     w(''); w('*Real 3-D RMS in cm (cost in 10⁻³); bold = keep-best; empty = not flown yet.*'); w('')
     pa = lambda k, key: (1e3 * S[k][key][0], 1e3 * S[k][key][b(k)])
     up = lambda k: ', '.join('r%d %s %%' % (n, sgn(pct(S[k]['cost'][n], S[k]['cost'][b(k)]))) for n in after(k))
@@ -293,7 +289,13 @@ def main():
     w('- **S1, S3:** %s; %s. Position part %.1f → %.1f and %.1f → %.1f, attitude part %.1f → %.1f and %.1f → %.1f.' % (
         (trend('S1'), trend('S3')) + pa('S1', 'pos') + pa('S3', 'pos') + pa('S1', 'att') + pa('S3', 'att')))
     w('- **S3 r9:** RMS about equal to r8 (%.2f vs %.2f cm), but the attitude part rose (%.1f → %.1f), so the cost is %.0f %% higher and r8 stays keep-best.' % (S['S3']['rms'][9], S['S3']['rms'][8], 1e3 * S['S3']['att'][8], 1e3 * S['S3']['att'][9], pct(S['S3']['cost'][9], S['S3']['cost'][8])))
-    w('- **FBL:** %s. S4 r4 has the lowest RMS, but its attitude part rose (%.1f → %.1f vs r3), so its cost rose by %s %%.' % ('; '.join(trend(k) for k in FBL), 1e3 * S['S4']['att'][3], 1e3 * S['S4']['att'][4], sgn(pct(S['S4']['cost'][4], S['S4']['cost'][3]))))
+    for k in FBL:
+        assert lowrms(k) == last(k) and S[k]['cost'][last(k)] > S[k]['cost'][b(k)] and S[k]['att'][last(k)] > S[k]['att'][b(k)]
+    w('- **FBL:** the RMS falls in every variant (%s), but the cost does not go below the early rounds, because the attitude part rises (keep-best → last round: %s); keep-best stays %s.' % (
+        ', '.join('%s %.2f → %.2f cm, r0 → r%d' % (k, rms0(k), S[k]['rms'][last(k)], last(k)) for k in FBL),
+        ', '.join('%s %.1f → %.1f' % (k, 1e3 * S[k]['att'][b(k)], 1e3 * S[k]['att'][last(k)]) for k in FBL), ', '.join('%s r%d' % (k, b(k)) for k in FBL)))
+    d56 = max(abs(S['S5']['rms'][n] - S['S6']['rms'][n]) for n in S['S5']['rounds'])
+    w('- **S5 vs S6:** not distinguishable in RMS: at most %.2f cm apart in every round (r0–r%d).' % (d56, last('S5')))
     w('')
 
     # ---- 3
@@ -311,10 +313,15 @@ def main():
     assert all(g(k, sc)[1] < g(k, sc)[0] for k in ('S1', 'S3') for sc in D.SCEN)
     big = lambda k: max(D.SCEN, key=lambda sc: g(k, sc)[0] - g(k, sc)[1])
     w('- **FBL:** ' + ', '.join(('%s largest drop in the %s (%.1f → %.1f cm)' % ((k, SCN[big(k)]) + g(k, big(k)))) if b(k) > 0 else '%s unchanged (keep-best = round 0)' % k for k in FBL) + '.')
+    lo4 = [sc for sc in D.SCEN if all(S[k]['per'][sc][0] < S['S4']['per'][sc][0] for k in ('S5', 'S6'))]
+    assert set(lo4) == {'A8', 'A4', 'CIRCLE'}
+    v0 = lambda sc: tuple(S[k]['per'][sc][0] for k in ('S5', 'S6', 'S4'))
+    w('- **S5, S6 vs S4 (default gains, r0; S5 / S6 vs S4):** lower in the A8 swap (%.1f / %.1f vs %.1f cm) and the A4 offset (%.1f / %.1f vs %.1f cm); about equal in CIRCLE (%.1f / %.1f vs %.1f cm); slightly higher in the A1 stack (%.1f / %.1f vs %.1f cm) and FIG8 (%.1f / %.1f vs %.1f cm).' % (
+        v0('A8') + v0('A4') + v0('CIRCLE') + v0('A1') + v0('FIG8')))
     w('')
     w('## Next Steps:')
     w('- S0–S3: all 10 rounds done (keep-best ' + ', '.join('%s r%d' % (k, b(k)) for k in TREE) + ')')
-    w('- Continue the FBL auto-tuning (' + '; '.join('%s r%d %s' % (k, n, ptxt(k)) for k, n in PENDING.items()) + ')')
+    w('- Continue the FBL auto-tuning (next gains computed, not flown: ' + ', '.join('%s r%d' % (k, P[k]['next']['round']) for k in FBL) + ')')
     DOC.write_text('\n'.join(L) + '\n')
 
     json.dump(N, open(D.HERE / 'results_numbers.json', 'w'), indent=1, sort_keys=True, default=float)
