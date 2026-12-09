@@ -7,7 +7,7 @@ Reporting: keep-best over all rounds so far and, for the record, over the protoc
 
 | Controller | Ingested | Best round (cost, RMS) | Best, rounds 0-5 only | Next gains |
 |---|---|---|---|---|
-| S0 | 0-8 | r7 (0.00336, 4.19 cm) | r5 (0.01159, 6.31 cm) | round 9 ready (last) |
+| S0 | 0-9 | **r9** (0.00166, 3.22 cm) | r5 (0.01159, 6.31 cm) | finished (round 9 was the last) |
 | S1 | 0-9 | r2 (0.00188, 2.27 cm) | r2 | finished (round 9 was the last; 0.00252, 2.15 cm) |
 | S2 | 0-8 | r6 (0.00836, 4.76 cm) | r5 (0.01315, 5.48 cm) | round 9 ready (last) |
 | S3 | 0-8 | r8 (0.00161, 1.92 cm) | r5 (0.00191, 2.20 cm) | round 9 ready (last) |
