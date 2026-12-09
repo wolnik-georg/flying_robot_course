@@ -10,7 +10,7 @@ Reporting: keep-best over all rounds so far and, for the record, over the protoc
 | S0 | 0-9 | **r9** (0.00166, 3.22 cm) | r5 (0.01159, 6.31 cm) | finished (round 9 was the last) |
 | S1 | 0-9 | r2 (0.00188, 2.27 cm) | r2 | finished (round 9 was the last; 0.00252, 2.15 cm) |
 | S2 | 0-9 | **r9** (0.00643, 3.46 cm) | r5 (0.01315, 5.48 cm) | finished (round 9 was the last) |
-| S3 | 0-8 | r8 (0.00161, 1.92 cm) | r5 (0.00191, 2.20 cm) | round 9 ready (last) |
+| S3 | 0-9 | r8 (0.00161, 1.92 cm); r9 0.00206, 1.95 cm | r5 (0.00191, 2.20 cm) | finished (round 9 was the last) |
 | FBL base | 0-4 | r3 (0.00873, 7.25 cm) | r1 (0.00921, 9.08 cm) | round 5 ready |
 | FBL rom (pre-refit, old folder) | 0-3 | r2 (0.00721, 7.81 cm) | r2 | record only, not continued |
 | FBL both (pre-refit, old folder) | 0-2 | r1 (0.00889, 9.11 cm) | r1 | record only, not continued |
