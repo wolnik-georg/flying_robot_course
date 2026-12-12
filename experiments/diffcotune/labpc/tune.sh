@@ -52,12 +52,12 @@ start() {   # variant round job-name flights
   cs2 && die "CS2 is running. Tuning never runs next to flights: stop CS2 first"
   [ -f "$HERE/jobs/$NAME/round_$N/state.json" ] || die "job $NAME is not prepared. git pull, or ask the lab agent"
   for f in A1 A8 A4 CIRCLE FIG8; do [ -f "$L/$f.csv" ] || die "flight file missing: $L/$f.csv (git pull?)"; done
-  [ -e "$RES" ] && die "results/$NAME already exists. Rename or remove it to run this step again"
+  grep -qsx FINISHED "$RES/summary.txt" && die "results/$NAME is already finished. Rename or remove it to run this step again"
   [ "$(free_kb)" -ge $NEED_KB ] || die "only $(( $(free_kb)/1000000 )) GB memory free, 19 GB needed: close programs"
   install_env
   [ "$(free_kb)" -ge $NEED_KB ] || die "only $(( $(free_kb)/1000000 )) GB memory free, 19 GB needed: close programs"
   cs2 && die "CS2 was started meanwhile: stop CS2 first"
-  rm -rf "$BASE/state/$NAME"; mkdir -p "$BASE/state" "$RES"; cp -r "$HERE/jobs/$NAME" "$BASE/state/$NAME"
+  rm -rf "$BASE/state/$NAME" "$RES"; mkdir -p "$BASE/state" "$RES"; cp -r "$HERE/jobs/$NAME" "$BASE/state/$NAME"
   { echo "lab PC, $(date '+%Y-%m-%d %H:%M'), commit $(git -C "$REPO" rev-parse --short HEAD)"; lscpu | grep 'Model name'; uname -r; ldd --version | head -1; g++ --version | head -1; clean python3 -V; } > "$RES/environment.txt" 2>&1
   systemd-run --user --quiet --collect --unit=$UNIT -p MemoryMax=16G -p Nice=19 --setenv=TUNE_BASE="$BASE" --setenv=USER="$USER" /bin/bash "$HERE/tune.sh" _job "$V" "$N" "$NAME" "$L" || die "could not start"
   echo "== $NAME is running (about 45 min). Keep the PC on, do not log out, do not start CS2."
