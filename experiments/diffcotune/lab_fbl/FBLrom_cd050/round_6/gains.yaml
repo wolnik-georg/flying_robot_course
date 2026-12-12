@@ -1,0 +1,18 @@
+# DiffCoTune FBL gains to fly (Stage 4a / 5). Merge into the cf5 block of the study_FBL crazyflies.yaml; written by lab/round.py, not applied by it.
+# round 6: theta_6 from round 5 (method version A + B, keep-best round 1)
+# FBL variant: rom (dw_en 1, nn_en 0). kr_xy / kr_z are not written (not tuned, unused with inner 1).
+robots:
+  cf5:
+    firmware_params:
+      ctrlFbl:
+        en: 1
+        inner: 1
+        cd: 0.5
+        dw_en: 1
+        nn_en: 0
+        kp_xy: 20.789660549294695
+        kv_xy: 6.170620500000001
+        ki_xy: 21.25873200000001
+        kp_z: 19.93006125000001
+        kv_z: 9.566429400000006
+        ki_z: 20.709694654937742
