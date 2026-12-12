@@ -1,0 +1,14 @@
+laptop (reference) 2026-12-09
+cpu: Intel(R) Core(TM) Ultra 7 155H
+kernel: 6.8.0-138-generic
+os: Ubuntu 22.04.5 LTS
+glibc: ldd (Ubuntu GLIBC 2.35-0ubuntu3.15) 2.35
+python: Python 3.10.12 (/home/georg/.pyenv/shims/python3)
+torch: 2.5.1+cu121
+numpy: 2.2.6
+scipy: 1.15.3
+compiler: g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+step code commit: 06f9ab95 (feature/diffcotune-fbl)
+solo rerun kdFBLtestbase4 (laptop, 2026-12-09): cgroup peak 13.21 GB, anon peak 12.60 GB, 44 min wall, 23 processes max, gains sha identical to the original
+recording rerun kdFBLtestrec (laptop, 2026-12-09, with file-access recorder): cgroup peak 12.85 GB, anon peak 12.78 GB, 44 min, gains identical
+original step (laptop, 2026-12-07, next to S steps, memory tight): about 3 h CPU-time-limited wall, gains the reference

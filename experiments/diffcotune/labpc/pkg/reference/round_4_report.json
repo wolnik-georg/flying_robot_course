@@ -1,0 +1,410 @@
+{
+ "round": 4,
+ "controller": "FBL",
+ "phi": [
+  0.38124071921729974,
+  -0.39138019332422647,
+  0.38124071921729974,
+  0.38124071921729974,
+  0.38124071921729974,
+  0.38124071921729974
+ ],
+ "psi_before": [
+  0.0,
+  0.0,
+  0.18128701063708796,
+  -0.690660322500537
+ ],
+ "flights": [
+  {
+   "scenario": "A1",
+   "file": "A1.csv",
+   "attempt": 1,
+   "role": "tuning",
+   "gate_ok": true,
+   "gate_reasons": [],
+   "rows": 7501,
+   "rate_hz": 499.99999999999955,
+   "gap_fraction": 0.0,
+   "frame": {
+    "theta_deg": 0.0,
+    "t_xy": [
+     0.0,
+     0.0
+    ],
+    "lag_s": 0.0,
+    "source": "not observable (no motion), 0",
+    "lag_source": "not observable, 0"
+   },
+   "reference_check": {
+    "max_abs_m": 0.0,
+    "max_abs_scored_m": 0.0,
+    "offset_m": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "max_abs_scored_after_offset_m": 0.0,
+    "best_lag_ms": 0,
+    "max_abs_scored_after_offset_and_lag_m": 0.0
+   },
+   "crashed": false,
+   "floor": false,
+   "tilt_max_deg": 16.237072876261763,
+   "rms3d_cm": 4.641448705531662,
+   "pos_cost_m2": 0.002154304608608154,
+   "att_cost": 0.041915219193989744,
+   "cost_m2": 0.0440695238025979,
+   "used": true
+  },
+  {
+   "scenario": "A8",
+   "file": "A8.csv",
+   "attempt": 1,
+   "role": "tuning",
+   "gate_ok": true,
+   "gate_reasons": [],
+   "rows": 13406,
+   "rate_hz": 500.0000000000551,
+   "gap_fraction": 0.0,
+   "frame": {
+    "theta_deg": 3.0412251707203194e-33,
+    "t_xy": [
+     -9.99999999999803e-07,
+     -5.039733333349186e-05
+    ],
+    "lag_s": 0.148,
+    "source": "fitted",
+    "lag_source": "fitted from the logged command"
+   },
+   "reference_check": {
+    "max_abs_m": 0.09479015469220664,
+    "max_abs_scored_m": 0.001902854766466077,
+    "offset_m": [
+     1.9693516023662483e-19,
+     -4.7424007532215207e-05,
+     0.0
+    ],
+    "max_abs_scored_after_offset_m": 0.0019502787739982923,
+    "best_lag_ms": 0,
+    "max_abs_scored_after_offset_and_lag_m": 0.0019502787739982923
+   },
+   "crashed": false,
+   "floor": false,
+   "tilt_max_deg": 7.483906472386355,
+   "rms3d_cm": 4.8423361643903045,
+   "pos_cost_m2": 0.0023448219528962207,
+   "att_cost": 0.0006064107418508994,
+   "cost_m2": 0.00295123269474712,
+   "used": true
+  },
+  {
+   "scenario": "A4",
+   "file": "A4.csv",
+   "attempt": 1,
+   "role": "tuning",
+   "gate_ok": true,
+   "gate_reasons": [],
+   "rows": 7999,
+   "rate_hz": 499.99999999999955,
+   "gap_fraction": 0.0,
+   "frame": {
+    "theta_deg": -90.0,
+    "t_xy": [
+     0.5998407670487476,
+     0.0625
+    ],
+    "lag_s": 0.088,
+    "source": "given",
+    "lag_source": "fitted from the logged command"
+   },
+   "reference_check": {
+    "max_abs_m": 0.12651205178122688,
+    "max_abs_scored_m": 0.0017124644227801689,
+    "offset_m": [
+     -0.00014727232114031827,
+     0.0,
+     0.0
+    ],
+    "max_abs_scored_after_offset_m": 0.0018597367439204871,
+    "best_lag_ms": 0,
+    "max_abs_scored_after_offset_and_lag_m": 0.0018597367439204871
+   },
+   "crashed": false,
+   "floor": false,
+   "tilt_max_deg": 8.028152169478536,
+   "rms3d_cm": 7.171248706796181,
+   "pos_cost_m2": 0.00514268080147259,
+   "att_cost": 0.00047841730273141754,
+   "cost_m2": 0.005621098104204007,
+   "used": true
+  },
+  {
+   "scenario": "CIRCLE",
+   "file": "CIRCLE.csv",
+   "attempt": 1,
+   "role": "tuning",
+   "gate_ok": true,
+   "gate_reasons": [],
+   "rows": 7173,
+   "rate_hz": 499.99999999999955,
+   "gap_fraction": 0.0,
+   "frame": {
+    "theta_deg": -90.0,
+    "t_xy": [
+     0.4499591139139427,
+     8.657447985095656e-05
+    ],
+    "lag_s": -0.002,
+    "source": "given",
+    "lag_source": "fitted from the logged command"
+   },
+   "reference_check": {
+    "max_abs_m": 0.654602950799256,
+    "max_abs_scored_m": 0.0033835927249108253,
+    "offset_m": [
+     -4.033140572734517e-05,
+     8.657455429594229e-05,
+     0.0
+    ],
+    "max_abs_scored_after_offset_m": 0.003356888381614167,
+    "best_lag_ms": 0,
+    "max_abs_scored_after_offset_and_lag_m": 0.003356888381614167
+   },
+   "crashed": false,
+   "floor": false,
+   "tilt_max_deg": 5.064918247086406,
+   "rms3d_cm": 9.366253690085395,
+   "pos_cost_m2": 0.008772670818703828,
+   "att_cost": 0.000511163751873297,
+   "cost_m2": 0.009283834570577125,
+   "used": true
+  },
+  {
+   "scenario": "FIG8",
+   "file": "FIG8.csv",
+   "attempt": 1,
+   "role": "tuning",
+   "gate_ok": true,
+   "gate_reasons": [],
+   "rows": 8307,
+   "rate_hz": 499.99999999999955,
+   "gap_fraction": 0.0,
+   "frame": {
+    "theta_deg": -90.0,
+    "t_xy": [
+     -0.3000330520579152,
+     -2.7619392699074208e-05
+    ],
+    "lag_s": 0.0,
+    "source": "given",
+    "lag_source": "fitted from the logged command"
+   },
+   "reference_check": {
+    "max_abs_m": 0.6420960849700033,
+    "max_abs_scored_m": 0.003002030115721605,
+    "offset_m": [
+     -3.5280518872103e-05,
+     -2.5938525522827157e-05,
+     0.0
+    ],
+    "max_abs_scored_after_offset_m": 0.0030279686412444324,
+    "best_lag_ms": 0,
+    "max_abs_scored_after_offset_and_lag_m": 0.0030279686412444324
+   },
+   "crashed": false,
+   "floor": false,
+   "tilt_max_deg": 6.242788914346596,
+   "rms3d_cm": 8.754909055812846,
+   "pos_cost_m2": 0.007664843257555377,
+   "att_cost": 0.0005933780918679457,
+   "cost_m2": 0.008258221349423323,
+   "used": true
+  }
+ ],
+ "missing": [],
+ "seconds_ingest": 2.5845296382904053,
+ "real": {
+  "cost": 0.014036782104309895,
+  "rms3d_cm": 7.222094078483909,
+  "pos_cost": 0.0052158642878472345,
+  "att_cost": 0.00882091781646266,
+  "z_rms_cm": 1.9316707341680501,
+  "crashed": 0,
+  "floor": 0,
+  "tries": [
+   0,
+   0,
+   0,
+   0,
+   0
+  ]
+ },
+ "eligible": true,
+ "r3_version": "R3-2026-11-16",
+ "per_scenario_cm": {
+  "A1": 4.641448705531662,
+  "A8": 4.8423361643903045,
+  "CIRCLE": 9.366253690085395,
+  "FIG8": 8.754909055812846,
+  "A4": 7.171248706796181
+ },
+ "test_cm": {},
+ "osc_detector": {
+  "A1": {
+   "att_deg": 2.533258487848657,
+   "rate_dps": 34.80428873736864,
+   "flagged": false
+  },
+  "A8": {
+   "att_deg": 1.1677515288569094,
+   "rate_dps": 19.758875304130946,
+   "flagged": false
+  },
+  "CIRCLE": {
+   "att_deg": 0.14695691011728848,
+   "rate_dps": 3.2953045277363486,
+   "flagged": false
+  },
+  "FIG8": {
+   "att_deg": 0.1311663632322272,
+   "rate_dps": 2.663442244355517,
+   "flagged": false
+  },
+  "A4": {
+   "att_deg": 0.5762228825324037,
+   "rate_dps": 10.23941064901309,
+   "flagged": false
+  }
+ },
+ "osc_flagged": [],
+ "ro_version": "RO-2026-12-01 (audit proposal)",
+ "extension_rounds_used": 0,
+ "rs_version": "RS-2026-11-17",
+ "prev_r3": false,
+ "restart_from_best": false,
+ "rs_stop": false,
+ "keep_best": {
+  "cost": 0.008730605224640569,
+  "rms3d_cm": 7.246706194809225,
+  "round": 3,
+  "phi": [
+   0.2859305394129748,
+   -0.31608154697347884,
+   0.2859305394129748,
+   0.2859305394129748,
+   0.2859305394129748,
+   0.2859305394129748
+  ]
+ },
+ "top_path": {
+  "A1": "logged",
+  "A8": "logged",
+  "CIRCLE": "planned",
+  "FIG8": "planned",
+  "A4": "planned"
+ },
+ "flight_voltage_v": {
+  "A1": 3.695842933333333,
+  "A8": 3.7484670583076922,
+  "CIRCLE": 3.551855715136805,
+  "FIG8": 3.4969034101590744,
+  "A4": 3.673574769733333
+ },
+ "fit_downwash_only": true,
+ "plant": {
+  "model": "r33 (FBL, KD)",
+  "beta_start": [
+   1.0,
+   34.4,
+   1.185,
+   1.4
+  ]
+ },
+ "fit": {
+  "epochs": 51,
+  "J0": 0.4240497154133155,
+  "J_best": 0.2903687854010949,
+  "best_epoch": 33,
+  "J_end": null,
+  "reason": "max epochs"
+ },
+ "seconds_fit": 5643.489443540573,
+ "psi_after_fit": [
+  0.0,
+  0.0,
+  0.3129481260363869,
+  -0.5099259902273897
+ ],
+ "tune": {
+  "epochs": 51,
+  "J0": 0.0034783296693493325,
+  "J_best": 0.0024313854860337713,
+  "J_end": null,
+  "best_epoch": 37,
+  "hits": [
+   0,
+   40,
+   40,
+   33,
+   0,
+   20
+  ],
+  "noise_seeds": [
+   6008,
+   6009
+  ],
+  "epochs_used": 51,
+  "reason": "max epochs"
+ },
+ "seconds_tune": 1462.9171285629272,
+ "preview": {
+  "verdict": "PREVIEW PASSED",
+  "passed": true,
+  "fails": [],
+  "mean_rms_cm": {
+   "new": 4.164341446452717,
+   "best": 4.709865951440176
+  },
+  "seconds": 37.00806522369385,
+  "notes_worse": [],
+  "text": "PREVIEW PASSED\npredicted 3-D RMS (mean over the 5 tuning scenarios and 2 seeds): new set 4.16 cm, best flown set 4.71 cm (37 s)\n  A1      new: 1.4 cm | 1.9 cm                      best: 1.7 cm | 1.9 cm\n  A8      new: 3.4 cm | 3.5 cm                      best: 4.0 cm | 4.1 cm\n  CIRCLE  new: 5.8 cm | 5.6 cm                      best: 6.2 cm | 6.0 cm\n  FIG8    new: 5.7 cm | 5.5 cm                      best: 6.0 cm | 5.9 cm\n  A4      new: 4.2 cm | 4.7 cm                      best: 5.3 cm | 5.9 cm"
+ },
+ "phi_next": [
+  0.37027771156411854,
+  -0.29607001351990153,
+  0.4765508990216247,
+  0.4765508990216247,
+  0.44015013511863377,
+  0.4765508990216247
+ ],
+ "psi_after": [
+  0.0,
+  0.0,
+  0.3129481260363869,
+  -0.5099259902273897
+ ],
+ "theta_factors_next": {
+  "kp_xy": 0.9891,
+  "kv_xy": 1.1,
+  "ki_xy": 1.1,
+  "kp_z": 1.1,
+  "kv_z": 1.0607,
+  "ki_z": 1.1
+ },
+ "theta_factors_vs_default": {
+  "kp_xy": 1.4641,
+  "kv_xy": 0.6761,
+  "ki_xy": 1.4641,
+  "kp_z": 1.4641,
+  "kv_z": 1.4641,
+  "ki_z": 1.4641
+ },
+ "last_round": false,
+ "recommendation_if_last": null,
+ "seconds_total": 7149.83936882019,
+ "seed_info": {
+  "noise_seed_base": 6000,
+  "note": "noise seeds of the tuning step of round l: base + 2 l, base + 2 l + 1"
+ }
+}
