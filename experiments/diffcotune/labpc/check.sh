@@ -1,7 +1,6 @@
 #!/bin/bash
 # Lab PC check for the auto-tuning: reads hardware and software, installs and changes nothing.
-#   bash experiments/diffcotune/labpc/check.sh            check, save the result file, commit and push that one file
-#   bash experiments/diffcotune/labpc/check.sh --no-push  check and save only
+#   bash experiments/diffcotune/labpc/check.sh     shows the result and saves it to results/ (no git: the user commits, pulls and pushes)
 cd "$(dirname "$(readlink -f "$0")")" || exit 1
 OUT=results/check_$(date +%Y-%m-%d_%H-%M-%S).txt; mkdir -p results
 NEED_GB=19     # free memory one FBL step needs at its start (it uses about 13 GB)
@@ -46,6 +45,3 @@ print('%.2f s' % (time.perf_counter()-t))" 2>&1 | tail -1)"
 }
 check 2>&1 | tee "$OUT"
 echo; echo "saved: experiments/diffcotune/labpc/$OUT"
-[ "$1" = "--no-push" ] && exit 0
-if git add -f "$OUT" && git commit -q -m "Lab PC check result" -- "$OUT" && git pull -q --no-rebase --no-edit && git push -q; then echo "pushed. Tell the lab agent: check done"
-else echo "NOT pushed. Please run: git pull && git push"; fi
