@@ -15,7 +15,7 @@ Reporting: keep-best over all rounds so far and, for the record, over the protoc
 | FBL rom (pre-refit, old folder) | 0-3 | r2 (0.00721, 7.81 cm) | r2 | record only, not continued |
 | FBL both (pre-refit, old folder) | 0-2 | r1 (0.00889, 9.11 cm) | r1 | record only, not continued |
 | FBL rom (new; folder `FBLrom_cd050`) | 0-4 | r1 (0.00893, 8.49 cm); r2 0.00894 (7.84 cm), r3 0.00929 (7.52 cm), r4 0.00902 (6.93 cm) | r1 | round 5 ready |
-| FBL both (new; folder `FBLboth_cd050_nnr01`) | 0-3 | **r0** (0.00867, 8.97 cm); r3 0.01164 (7.30 cm) | r0 | round 4 ready |
+| FBL both (new; folder `FBLboth_cd050_nnr01`) | 0-4 | **r0** (0.00867, 8.97 cm); r3 0.01164 (7.30 cm), r4 0.00946 (6.92 cm) | r0 | round 5 ready |
 
 ## 2026-12-07: FBL pause lifted, image change, restart of rom and both
 * **FBL pause lifted 12-07; lag = estimator drag default 0, kept for all controllers** ("lag investigation closed 12-06: no setup change"). The 12-06 pause section below is superseded.
