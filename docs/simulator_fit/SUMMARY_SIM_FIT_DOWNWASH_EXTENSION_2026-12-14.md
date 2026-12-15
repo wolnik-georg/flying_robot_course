@@ -19,7 +19,7 @@ Basis of the reason:
 | element | [Krishna et al. 2025] | ours | why | basis |
 |---|---|---|---|---|
 | simulator numbers | link masses; gear ratio, joint friction | thrust gain, motor lag, RPM delay, $s_{dw}$, $s_{pl}$ | the unknown here is the downwash; the mass is measured | A |
-| which are fitted | all | only $s_{dw}$, $s_{pl}$ | when thrust gain, motor lag and RPM delay were fitted too, the fit gave an impossible thrust gain (0.71 against 1.01–1.16 measured); the tuning with this simulator then pushed the gains quickly towards oscillation of the real vehicle | M |
+| which are fitted | all | only $s_{dw}$, $s_{pl}$ | when thrust gain, motor lag and RPM delay were fitted too, the fit gave an impossible thrust gain (0.71 against 1.01–1.16 measured); the tuning with this simulator then pushed the gains towards oscillation of the real vehicle | M |
 | flights per round | one flight of one task | one flight in each of five scenarios, equal weight | one gain set must work in all scenarios | A |
 
 ### Tuning step
@@ -37,7 +37,7 @@ Basis of the reason:
 
 | element | [Krishna et al. 2025] | ours | why | basis |
 |---|---|---|---|---|
-| number of rounds | five | ten | as in DiffTune [Cheng et al. 2024], which tunes a real quadrotor in ten trials | D |
+| number of rounds | five | ten | project decision; the same number as in DiffTune [Cheng et al. 2024], which tunes a real quadrotor in ten trials | D |
 
 [Krishna et al. 2025] test a cart-pole, a two-legged and a four-legged robot; no flying robot.
 
@@ -191,6 +191,7 @@ Equation: [Eq. (4) of the main file](SUMMARY_SIM_FIT_DOWNWASH_2026-12-14.md#c-li
 - Notation of [Jain et al. 2019], with three changes: the propeller index $j$ is their $i$, $\rho_{air}$ is their $\rho$, and $\sigma(z)$ rewrites their exponent $-c_{rad} r^2/(z - z_0)^2$.
 - [Jain et al. 2019] state the model for the established jet, $z \gt 3L$.
 - The lift loss is zero when the upper vehicle is not above.
+- The simulator evaluates a local form of this model with three numbers fitted on our flights.
 
 **Form in the paper**
 
