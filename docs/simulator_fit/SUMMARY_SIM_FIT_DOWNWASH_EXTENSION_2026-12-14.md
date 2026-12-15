@@ -109,7 +109,7 @@ Each entry below ends with a block "From the paper to Eq. (n)": the paper equati
 | (8) | the squared norm of the state equals the sum of its four parts |
 | (2), (7) | conversion from grams to newtons; the scale is positive for every $\psi$ and $\psi = 0$ gives the start value |
 
-Not covered by the check: that the paper equations are copied correctly, and Eqs. (1), (9), which are only renamed.
+Not covered by the machine check: Eqs. (1), (9), which are only renamed, and the copying of the paper equations. The paper equations and quotes in this section were compared one by one with the rendered pages of the paper PDFs (15 Dec 2026).
 
 ### Overview: our additions to the paper equations
 
@@ -138,15 +138,15 @@ Equation: [Eq. (1) of the main file](SUMMARY_SIM_FIT_DOWNWASH_2026-12-14.md#a-re
 
 **From the paper to Eq. (1)**
 
-*Paper equations.* [Shi et al. 2022], page 3, text before Eq. 2, the relative state between robot $i$ and robot $j$ in general ("e.g."), with a relative attitude term in the place of the dots:
+*Paper equations.* [Shi et al. 2022], page 3, subsection B "Heterogeneous Swarm Dynamics", the relative state between robot $i$ and robot $j$ in general ("e.g."), with the rotation matrices $R$ of the two robots:
 
-$$x^{(ij)} = [ p^{(j)} - p^{(i)};\ v^{(j)} - v^{(i)};\ \ldots ]$$
+$$x^{(ij)} = [ p^{(j)} - p^{(i)};\ v^{(j)} - v^{(i)};\ R^{(i)} R^{(j)\top} ]$$
 
-[Shi et al. 2022], page 11, Section VII, the relative state used in their experiments:
+[Shi et al. 2022], page 11, Section VII-B, the relative state used in their experiments:
 
 $$x^{(ij)} = [ p^{(j)} - p^{(i)};\ v^{(j)} - v^{(i)} ] \in \mathbb{R}^6$$
 
-*Step 1: take the form of the experiments.* The attitude term is left out, as in the experiments of the paper ("the attitude information ... are not dominant").
+*Step 1: take the form of the experiments.* The attitude term $R^{(i)} R^{(j)\top}$ is left out, as in the experiments of the paper ("the attitude information $R$ and $\omega$ are not dominant for $f_a$").
 
 *Step 2: name the two robots.* Robot $i$ is the lower, simulated vehicle with $p^{(i)} = p$, $v^{(i)} = v$. Robot $j$ is the upper vehicle with $p^{(j)} = p_{top}$, $v^{(j)} = v_{top}$:
 
@@ -189,9 +189,9 @@ $$\begin{bmatrix} f_a^{\mathcal{I}(i)}\big(r^{(i)}_{type_1}, \cdots, r^{(i)}_{ty
 
 [Shi et al. 2022], page 6, Example 3, the same form for one large robot (3) next to two small robots (1, 2) and the environment (4):
 
-$$\begin{bmatrix} f_a^{(3)} \cr \tau_a^{(3)} \end{bmatrix} \approx \rho_{large}\Big(\phi_{small}(x^{(31)}) + \phi_{small}(x^{(32)}) + \phi_{env}(x^{(34)})\Big)$$
+$$\begin{bmatrix} f_a^{(3)} \cr \tau_a^{(3)} \end{bmatrix} = \begin{bmatrix} f_a^{large}\big(r^{(3)}_{small}, r^{(3)}_{large}, r^{(3)}_{env}\big) \cr \tau_a^{large}\big(r^{(3)}_{small}, r^{(3)}_{large}, r^{(3)}_{env}\big) \end{bmatrix} \approx \rho_{large}\Big(\phi_{small}(x^{(31)}) + \phi_{small}(x^{(32)}) + \phi_{env}(x^{(34)})\Big)$$
 
-[Shi et al. 2022], page 11, Section VII, statements on the experiments: the torque is not learned ("we only learn $f_a$"), and of the force only the vertical component ("we only learn the z-component of $f_a$"). For a neighbour of the type "environment" the paper sets $p^{(j)} = 0$ and $v^{(j)} = 0$.
+[Shi et al. 2022], page 11, Section VII-B, statements on the experiments: the torque is not learned ("we only learn $f_a$"), and of the force only the vertical component ("we only learn the z-component of $f_a$"). For a neighbour of the type "environment" the paper sets $p^{(j)} = 0$ and $v^{(j)} = 0$.
 
 *Step 1: Eq. 9 for our case.* Two types of neighbours ($K = 2$): one upper vehicle and the environment. The double sum has two terms, as in Example 3 with one small robot:
 
