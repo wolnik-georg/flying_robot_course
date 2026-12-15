@@ -73,11 +73,19 @@ $$\psi^{*} = \arg\min_{\psi}\ J_{fit}(\psi) \quad \text{subject to} \quad x_{k+1
 - $f$ contains Eqs. (1)–(6). $\psi$ enters it only through $s_{dw}$ in Eq. (2) and $s_{pl}$ in Eq. (4).
 - Solved with the Adam optimiser (learning rate 0.01, 50 updates); the gradient comes from the automatic differentiation of PyTorch through the whole simulated flight.
 
-**Form in the paper**
+**From the paper to Eq. (9)**
 
-[Krishna et al. 2025], page 3, Section IV-B, Eq. 8:
+*Paper equation.* [Krishna et al. 2025], page 3, Section IV-B, Eq. 8, the first sub-problem of "Split-Alternate" in tuning iteration $l$:
 
 $$\beta_{l+1} = \arg\min_{\beta}\ J^{sysId}\big(\theta_l, \beta, \lbrace x_t^{sys}\rbrace _l\big) \quad \text{s.t.} \quad x_{t+1} = f(x_t, u_t; \beta),\ \ u_t = \pi(x_t; \theta_l)$$
+
+*Step 1: rename.* Model parameters $\beta \to \psi$, solution $\beta_{l+1} \to \psi^{*}$, cost $J^{sysId} \to J_{fit}$ of Eq. (8), time index $t \to k$:
+
+$$\psi^{*} = \arg\min_{\psi}\ J_{fit}(\psi) \quad \text{subject to} \quad x_{k+1} = f(x_k, u_k; \psi), \qquad u_k = \pi(x_k; \theta_l)$$
+
+*Step 2: state the range of the index.* $k = 0, 1, \ldots$ over the simulated flight.
+
+*Result.* This is Eq. (9). Nothing is added to the paper equation.
 
 | paper | ours |
 |---|---|
@@ -115,9 +123,27 @@ Equation: [Eq. (1) of the main file](SUMMARY_SIM_FIT_DOWNWASH_2026-12-14.md#a-re
 - $p$, $v$: position (m) and velocity (m/s) of the lower, simulated vehicle, world frame, $z$ up
 - $p_{top}$, $v_{top}$: the same for the upper vehicle
 
-**Form in the paper**
+**From the paper to Eq. (1)**
 
-[Shi et al. 2022], page 3, text before Eq. 2: the relative state between robot $i$ and robot $j$ is, as an example, $x^{(ij)} = [ p^{(j)} - p^{(i)};\ v^{(j)} - v^{(i)};\ \ldots ]$, with a relative attitude term in the place of the dots, which we do not use.
+*Paper equations.* [Shi et al. 2022], page 3, text before Eq. 2, the relative state between robot $i$ and robot $j$ in general ("e.g."), with a relative attitude term in the place of the dots:
+
+$$x^{(ij)} = [ p^{(j)} - p^{(i)};\ v^{(j)} - v^{(i)};\ \ldots ]$$
+
+[Shi et al. 2022], page 11, Section VII, the relative state used in their experiments:
+
+$$x^{(ij)} = [ p^{(j)} - p^{(i)};\ v^{(j)} - v^{(i)} ] \in \mathbb{R}^6$$
+
+*Step 1: take the form of the experiments.* The attitude term is left out, as in the experiments of the paper ("the attitude information ... are not dominant").
+
+*Step 2: name the two robots.* Robot $i$ is the lower, simulated vehicle with $p^{(i)} = p$, $v^{(i)} = v$. Robot $j$ is the upper vehicle with $p^{(j)} = p_{top}$, $v^{(j)} = v_{top}$:
+
+$$x^{(ij)} = [ p_{top} - p;\ v_{top} - v ]$$
+
+*Step 3: name the two parts.*
+
+$$\Delta p = p_{top} - p, \qquad \Delta v = v_{top} - v$$
+
+*Result.* This is Eq. (1) of the main file.
 
 | paper | ours |
 |---|---|
@@ -142,13 +168,45 @@ Equation: [Eqs. (2) and (3) of the main file](SUMMARY_SIM_FIT_DOWNWASH_2026-12-1
 
 - One network, trained together. $\phi_S$ turns the relative state of the upper vehicle into 20 numbers. $\phi_G$ does the same for the floor (own height and velocity). $\rho$ turns their sum into the force in grams.
 
-**Form in the paper**
+**From the paper to Eq. (2)**
 
-[Shi et al. 2022], page 6, Eq. 9:
+*Paper equations.* [Shi et al. 2022], page 6, Eq. 9, the general form for robot $i$ with $K$ types of neighbours:
 
 $$\begin{bmatrix} f_a^{\mathcal{I}(i)}\big(r^{(i)}_{type_1}, \cdots, r^{(i)}_{type_K}\big) \cr \tau_a^{\mathcal{I}(i)}\big(r^{(i)}_{type_1}, \cdots, r^{(i)}_{type_K}\big) \end{bmatrix} \approx \rho_{\mathcal{I}(i)}\left(\sum_{k=1}^{K}\ \sum_{x^{(ij)} \in r^{(i)}_{type_k}} \phi_{\mathcal{I}(j)}\big(x^{(ij)}\big)\right) := \begin{bmatrix} \hat f_a^{(i)} \cr \hat\tau_a^{(i)} \end{bmatrix}$$
 
-and its example for one large robot next to two small robots and the environment (Example 3, same page): $\rho_{large}\big(\phi_{small}(x^{(31)}) + \phi_{small}(x^{(32)}) + \phi_{env}(x^{(34)})\big)$.
+[Shi et al. 2022], page 6, Example 3, the same form for one large robot (3) next to two small robots (1, 2) and the environment (4):
+
+$$\begin{bmatrix} f_a^{(3)} \cr \tau_a^{(3)} \end{bmatrix} \approx \rho_{large}\Big(\phi_{small}(x^{(31)}) + \phi_{small}(x^{(32)}) + \phi_{env}(x^{(34)})\Big)$$
+
+[Shi et al. 2022], page 11, Section VII, statements on the experiments: the torque is not learned ("we only learn $f_a$"), and of the force only the vertical component ("we only learn the z-component of $f_a$"). For a neighbour of the type "environment" the paper sets $p^{(j)} = 0$ and $v^{(j)} = 0$.
+
+*Step 1: Eq. 9 for our case.* Two types of neighbours ($K = 2$): one upper vehicle and the environment. The double sum has two terms, as in Example 3 with one small robot:
+
+$$\begin{bmatrix} \hat f_a \cr \hat\tau_a \end{bmatrix} = \rho\Big(\phi_{env}(x^{env}) + \phi_{small}(x^{top})\Big)$$
+
+*Step 2: vertical force only.* As in the experiments of the paper, the network has one output, the vertical component of the force:
+
+$$\hat f_{a,z} = \rho\Big(\phi_{env}(x^{env}) + \phi_{small}(x^{top})\Big)$$
+
+*Step 3: insert the inputs.* For the upper vehicle, $x^{top} = (\Delta p, \Delta v)$ from Eq. (1). For the environment, $p^{(j)} = 0$ and $v^{(j)} = 0$ give the relative state $(-p, -v)$; our network uses only the height of the position, $(-p_z, -v)$. With our names $\phi_S = \phi_{small}$ and $\phi_G = \phi_{env}$:
+
+$$\hat f_{a,z} = \rho\Big(\phi_G(-p_z, -v) + \phi_S(\Delta p, \Delta v)\Big)$$
+
+*Step 4: units.* Our network is trained with the force in grams. A force of $n$ grams is $n \cdot g / 1000$ newtons:
+
+$$F = \frac{g}{1000}\ \rho\Big(\phi_G(-p_z, -v) + \phi_S(\Delta p, \Delta v)\Big)$$
+
+*Step 5: gate (ours).* The term of the upper vehicle is multiplied by $\gamma$ of Eq. (3), which is 1 when the upper vehicle is close above and 0 otherwise:
+
+$$F = \frac{g}{1000}\ \rho\Big(\phi_G(-p_z, -v) + \gamma \phi_S(\Delta p, \Delta v)\Big)$$
+
+*Step 6: scale (ours).* The result is multiplied by the fitted scale $s_{dw}$ of Eq. (7):
+
+$$F_{dw} = s_{dw} \frac{g}{1000}\ \rho\Big(\phi_G(-p_z, -v) + \gamma \phi_S(\Delta p, \Delta v)\Big)$$
+
+*Result.* This is Eq. (2) of the main file. Steps 1 to 3 follow the paper; steps 4 to 6 are ours.
+
+Eq. (3) has no paper equation. Its limits are taken from the Neural-Swarm part of the Crazyswarm2 simulator (`neuralswarm.py`).
 
 | paper | ours |
 |---|---|
@@ -159,9 +217,7 @@ and its example for one large robot next to two small robots and the environment
 | $x^{(ij)}$ for the environment | $(-p_z, -v)$ |
 | $\hat f_a^{(i)}$: force, three components | $F_{dw}$: vertical component only |
 | $\hat\tau_a^{(i)}$: torque | not used |
-| – | $s_{dw}$, $g/1000$ and $\gamma$ are ours |
-
-Eq. (3) has no paper form.
+| – | $s_{dw}$, $g / 1000$ and $\gamma$ are ours |
 
 ### (c) Lift loss of a rotor in the jet of the upper vehicle
 
@@ -193,19 +249,47 @@ Equation: [Eq. (4) of the main file](SUMMARY_SIM_FIT_DOWNWASH_2026-12-14.md#c-li
 - The lift loss is zero when the upper vehicle is not above.
 - The simulator evaluates a local form of this model with three numbers fitted on our flights.
 
-**Form in the paper**
+**From the paper to Eq. (4)**
 
-[Jain et al. 2019], page 2, Section II-A, Eqs. 1 and 2 (air speed in the jet):
+*Paper equations.* [Jain et al. 2019], page 2, Section II-A, Eq. 1, the air speed on the axis of the jet at the distance $z$ below the upper vehicle:
 
 $$V_{max}(z) = \sqrt{\frac{T}{2\rho A_p}}\ \frac{c_{ax} L}{(z - z_0)}$$
 
+[Jain et al. 2019], page 2, Section II-A, Eq. 2, the air speed at the horizontal distance $r$ from the axis:
+
 $$V(z, r) = V_{max}(z) \exp\left(-c_{rad}\left(\frac{r}{z - z_0}\right)^{2}\right)$$
 
-[Jain et al. 2019], page 3, Section II-C, Eq. 6 (change of the thrust of a propeller in the oncoming air speed $v_{on}$):
+[Jain et al. 2019], page 3, Section II-C, Eq. 6, the change of the thrust of propeller $i$ in an oncoming air speed $v_{on}$:
 
-$$\Delta f_{pi}(\omega_{pi}, v_{on}) = - b_v v_{on} \omega_{pi}^{2}$$
+$$\Delta f_{pi}(\omega_{pi}, v_{on}) = -b_v v_{on} \omega_{pi}^{2}$$
 
-Eq. (4) of the main file is Eq. 6 with $v_{on} = V(z, r)$ of Eq. 2 and $V_{max}$ of Eq. 1 written out.
+[Jain et al. 2019], page 3, Eq. 7, says which air speed a propeller sees: $v_{on}(z_i, r_i)$, the air speed of the jet at the position $(z_i, r_i)$ of propeller $i$.
+
+*Step 1: insert Eq. 1 into Eq. 2.*
+
+$$V(z, r) = \sqrt{\frac{T}{2\rho A_p}}\ \frac{c_{ax} L}{z - z_0}\ \exp\left(-c_{rad}\frac{r^{2}}{(z - z_0)^{2}}\right)$$
+
+*Step 2: insert this air speed into Eq. 6.* The oncoming air speed of a propeller at $(z, r)$ is $v_{on} = V(z, r)$:
+
+$$\Delta f_{pi} = -b_v \omega_{pi}^{2} \sqrt{\frac{T}{2\rho A_p}}\ \frac{c_{ax} L}{z - z_0}\ \exp\left(-c_{rad}\frac{r^{2}}{(z - z_0)^{2}}\right)$$
+
+*Step 3: write the exponent with a width.* Define $\sigma(z) = (z - z_0) / \sqrt{2 c_{rad}}$. Then $2\sigma(z)^2 = (z - z_0)^2 / c_{rad}$, so
+
+$$c_{rad}\frac{r^{2}}{(z - z_0)^{2}} = \frac{r^{2}}{2\sigma(z)^{2}}$$
+
+and the exponential is a Gaussian of width $\sigma(z)$:
+
+$$\Delta f_{pi} = -b_v \omega_{pi}^{2} \sqrt{\frac{T}{2\rho A_p}}\ c_{ax} L\ \frac{1}{z - z_0}\ \exp\left(-\frac{r^{2}}{2\sigma(z)^{2}}\right)$$
+
+*Step 4: rename.* Propeller index $i \to j$, air density $\rho \to \rho_{air}$ (in our files $\rho$ is a part of the network):
+
+$$\Delta f_{p_j} = -b_v \omega_{p_j}^{2} \sqrt{\frac{T}{2\rho_{air} A_p}}\ c_{ax} L\ \frac{1}{z - z_0}\ \exp\left(-\frac{r^{2}}{2\sigma(z)^{2}}\right)$$
+
+*Step 5: scale (ours).* The lift loss of rotor $j$ is this change of thrust times the fitted scale $s_{pl}$ of Eq. (7):
+
+$$\delta F_j = s_{pl} \Delta f_{p_j}$$
+
+*Result.* Steps 4 and 5 together are Eq. (4) of the main file. Steps 1 to 3 only combine and rewrite the paper equations; step 4 renames; step 5 is ours.
 
 | paper | ours |
 |---|---|
@@ -234,18 +318,36 @@ Equation: [Eq. (5) of the main file](SUMMARY_SIM_FIT_DOWNWASH_2026-12-14.md#d-to
 - Left out: the frame drag of [Jain et al. 2019], Eqs. 3–4. It was 2–3 % of the torque in a fit of the complete model on our data.
 - Roll and pitch only. [Gielis et al. 2023] measure these as the clearest effects after the vertical force (Sec. 4.3), and yaw torque and side forces as dominated by noise (Sec. 4.1).
 
-**Form in the paper**
+**From the paper to Eq. (5)**
 
-[Jain et al. 2019], page 3, Section II-C, Eq. 8:
+*Paper equation.* [Jain et al. 2019], page 3, Section II-C, Eq. 8, the torque from the changes of thrust of the $n$ propellers; $r_i$ is the position vector of propeller $i$, $r$ that of the centre of mass, $z_B$ the unit vector along the body $z$ axis:
 
 $$T_P = \sum_{i=1}^{n} (r_i - r) \times (z_B) \Delta f_{pi}$$
 
-Eq. (5) of the main file is this cross product written in components, for $n = 4$: with $r_i - r = (x_j, y_j, 0)$ and $z_B = (0, 0, 1)$ in the body frame, $(x_j, y_j, 0) \times (0, 0, 1) \delta F_j = (y_j \delta F_j,\ -x_j \delta F_j,\ 0)$.
+*Step 1: four rotors, body frame.* $n = 4$, index $j$. In the body frame the lever arm of rotor $j$ is $r_j - r = (x_j, y_j, z_j)^{\top}$ and $z_B = (0, 0, 1)^{\top}$:
+
+$$T_P = \sum_{j=1}^{4} \begin{pmatrix} x_j \cr y_j \cr z_j \end{pmatrix} \times \begin{pmatrix} 0 \cr 0 \cr 1 \end{pmatrix} \Delta f_{p_j}$$
+
+*Step 2: work out the cross product.* With $a \times b = (a_2 b_3 - a_3 b_2,\ a_3 b_1 - a_1 b_3,\ a_1 b_2 - a_2 b_1)^{\top}$:
+
+$$\begin{pmatrix} x_j \cr y_j \cr z_j \end{pmatrix} \times \begin{pmatrix} 0 \cr 0 \cr 1 \end{pmatrix} = \begin{pmatrix} y_j \cdot 1 - z_j \cdot 0 \cr z_j \cdot 0 - x_j \cdot 1 \cr x_j \cdot 0 - y_j \cdot 0 \end{pmatrix} = \begin{pmatrix} y_j \cr -x_j \cr 0 \end{pmatrix}$$
+
+The height $z_j$ of the rotor drops out, so only $(x_j, y_j)$ is needed. The third component is zero: no yaw torque.
+
+*Step 3: insert.*
+
+$$T_P = \sum_{j=1}^{4} \big( y_j \Delta f_{p_j},\ -x_j \Delta f_{p_j},\ 0 \big)^{\top}$$
+
+*Step 4: rename and use the scaled lift loss.* $T_P \to \tau_{pl}$, and $\Delta f_{p_j}$ is replaced by $\delta F_j = s_{pl} \Delta f_{p_j}$ of Eq. (4):
+
+$$\tau_{pl} = \sum_{j=1}^{4} \big( y_j \delta F_j,\ -x_j \delta F_j,\ 0 \big)^{\top}$$
+
+*Result.* This is Eq. (5) of the main file. It is Eq. 8 of the paper in components; the only addition is the factor $s_{pl}$ inside $\delta F_j$.
 
 | paper | ours |
 |---|---|
 | $T_P$ | $\tau_{pl}$ |
-| $r_i - r$: position of propeller $i$ relative to the centre of mass | $(x_j, y_j, 0)$ |
+| $r_i - r$: position of propeller $i$ relative to the centre of mass | $(x_j, y_j, z_j)$; $z_j$ drops out |
 | $z_B$: body $z$ axis | $(0, 0, 1)$ in the body frame |
 | $\Delta f_{pi}$ | $\delta F_j$ (with the factor $s_{pl}$, Eq. (4)) |
 | $n$ | 4 |
@@ -272,9 +374,19 @@ Equation: [Eq. (6) of the main file](SUMMARY_SIM_FIT_DOWNWASH_2026-12-14.md#e-en
 
 - All other numbers (mass, inertia, motors, drag) are fixed.
 
-**Form in the paper**
+**From the paper to Eq. (6)**
 
-None: standard equations.
+No paper equation: Eq. (6) is Newton's and Euler's equation of a rigid body.
+
+*Step 1: without downwash.* Gravity, motor thrust along the body $z$ axis, air drag; motor torque and the gyroscopic term:
+
+$$m a = -m g e_z + z_b \sum_{i=1}^{4} F_i + F_{drag}, \qquad J \dot\omega = \tau_{mot} - \omega \times J\omega$$
+
+*Step 2: add the downwash as external force and torque.* The vertical force $F_{dw}$ of Eq. (2) acts along the world axis $e_z$; the torque $\tau_{pl}$ of Eq. (5) is given in the body frame, like $\tau_{mot}$:
+
+$$m a = -m g e_z + z_b \sum_{i=1}^{4} F_i + F_{dw} e_z + F_{drag}, \qquad J \dot\omega = \tau_{mot} + \tau_{pl} - \omega \times J\omega$$
+
+*Result.* This is Eq. (6) of the main file.
 
 ### (f) Fitted numbers
 
@@ -290,9 +402,17 @@ Equation: [Eq. (7) of the main file](SUMMARY_SIM_FIT_DOWNWASH_2026-12-14.md#f-fi
 
 - The two scales are correction factors, not physical constants.
 
-**Form in the paper**
+**From the paper to Eq. (7)**
 
-None: Eq. (7) is ours.
+No paper equation: Eq. (7) is ours.
+
+*Step 1: what is needed.* Two positive factors $s_{dw}$ and $s_{pl}$ that an optimiser without limits can change.
+
+*Step 2: form.* Each scale is its start value times an exponential. For every real $\psi_1$, $\psi_2$ the exponential is positive, so the scales stay positive; $\psi = 0$ gives the start values:
+
+$$s_{dw} = 1.185 e^{\psi_1}, \qquad s_{pl} = 1.4 e^{\psi_2}$$
+
+*Result.* This is Eq. (7) of the main file.
 
 ### (g) Cost
 
@@ -307,11 +427,25 @@ Equation: [Eq. (8) of the main file](SUMMARY_SIM_FIT_DOWNWASH_2026-12-14.md#g-co
 - $\lVert\cdot\rVert$: Euclidean norm
 - $\psi$ from Eq. (7)
 
-**Form in the paper**
+**From the paper to Eq. (8)**
 
-[Krishna et al. 2025], page 2, Section III, Eq. 3:
+*Paper equation.* [Krishna et al. 2025], page 2, Section III, Eq. 3, the system-identification cost over a trajectory of $T$ steps; $x_t$ is the state of the model, $x_t^{sys}$ the state of the real system:
 
 $$J^{sysId}\big(\theta, \beta, \lbrace x_t^{sys}\rbrace \big) := \frac{1}{T}\sum_{t=1}^{T} \lVert x_t - x_t^{sys} \rVert_2^2$$
+
+*Step 1: write the state in its four parts.* With $x = (p, v, q, \omega)$ the squared norm of the difference is the sum of the squared norms of the parts:
+
+$$\lVert x_t - x_t^{sys} \rVert_2^2 = \lVert p - p^{sys}\rVert^2 + \lVert v - v^{sys}\rVert^2 + \lVert q - q^{sys}\rVert^2 + \lVert \omega - \omega^{sys}\rVert^2$$
+
+*Step 2: rename.* The real system is the logged flight: $sys \to log$. The average $\frac{1}{T}\sum_{t=1}^{T}$ is written as the mean over the time of the scenario, $0 \lt t \le T_s$. The cost depends on the fitted numbers only, $J^{sysId}(\theta, \beta, \cdot) \to J_{fit}(\psi)$, because the gains $\theta$ are fixed and $\psi$ takes the place of $\beta$:
+
+$$J_{fit}(\psi) = \underset{0 \lt t \le T_s}{\mathrm{mean}}\Big[ \lVert p - p^{log}\rVert^2 + \lVert v - v^{log}\rVert^2 + \lVert q - q^{log}\rVert^2 + \lVert \omega - \omega^{log}\rVert^2 \Big]$$
+
+*Step 3: several flights (ours).* The paper uses one flight. We use one flight in each of five scenarios and take the mean of their costs:
+
+$$J_{fit}(\psi) = \underset{\text{scenarios}}{\mathrm{mean}}\ \ \underset{0 \lt t \le T_s}{\mathrm{mean}}\Big[ \lVert p - p^{log}\rVert^2 + \lVert v - v^{log}\rVert^2 + \lVert q - q^{log}\rVert^2 + \lVert \omega - \omega^{log}\rVert^2 \Big]$$
+
+*Result.* This is Eq. (8) of the main file. Steps 1 and 2 rewrite the paper equation; step 3 is ours.
 
 | paper | ours |
 |---|---|
