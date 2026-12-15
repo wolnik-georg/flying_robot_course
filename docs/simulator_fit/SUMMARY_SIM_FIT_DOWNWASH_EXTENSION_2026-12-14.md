@@ -28,7 +28,7 @@ Basis of the reason:
 |---|---|---|---|---|
 | tuning cost | squared error of the full state | squared position error + attitude error | with the cost of [Krishna et al. 2025] the tracking error grew from 18.2 to 30.8 cm over six rounds (in simulation) | M |
 | sensor noise | not stated | simulated sensor noise (gyroscope, motion capture) in the tuning, two fixed random sequences per round | in a test in simulation, gains tuned without sensor noise flew well only in the simulator without noise and failed in the simulator with noise | D |
-| when to stop | when the cost changes little or rises; last point used | always 50 updates; best of 51 points used | the rule of [Krishna et al. 2025] was tested and not adopted | D |
+| when to stop | at most 50 updates; stop when the cost changes by less than 10⁻³ or rises; last point used | all 50 updates, no early stop; best of 51 points used | their threshold is absolute and our costs are small, so it can stop after very few updates; the best point is never worse than the last | A |
 | learning rate | not stated | 0.01, Adam restarted in every fit and tuning | [Krishna et al. 2025] give no value | A |
 | limit per round | none | ±10 % per gain | two steps of ±25 % made the real vehicle oscillate | M |
 | tuned numbers | all controller parameters | ten gains; $x$ and $y$ share one value | choice of the study | A |
