@@ -96,7 +96,7 @@ $$\psi^{*} = \arg\min_{\psi}\ J_{fit}(\psi) \quad \text{subject to} \quad x_{k+1
 
 ---
 
-## 3. Symbols and details of Eqs. (1)–(8) of the main file
+## 3. Symbols, details and derivation of Eqs. (1)–(8) of the main file
 
 Each entry below ends with a block "From the paper to Eq. (n)": the paper equations as printed, the steps, and the result.
 
@@ -203,19 +203,19 @@ $$\hat f_{a,z} = \rho\Big(\phi_{env}(x^{env}) + \phi_{small}(x^{top})\Big)$$
 
 *Step 3: insert the inputs.* For the upper vehicle, $x^{top} = (\Delta p, \Delta v)$ from Eq. (1). For the environment, $p^{(j)} = 0$ and $v^{(j)} = 0$ give the relative state $(-p, -v)$; our network uses only the height of the position, $(-p_z, -v)$. With our names $\phi_S = \phi_{small}$ and $\phi_G = \phi_{env}$:
 
-$$\hat f_{a,z} = \rho\Big(\phi_G(-p_z, -v) + \phi_S(\Delta p, \Delta v)\Big)$$
+$$\hat f_{a,z} = \rho\big(\phi_G(-p_z, -v) + \phi_S(\Delta p, \Delta v)\big)$$
 
 *Step 4: units.* Our network is trained with the force in grams. A force of $n$ grams is $n \cdot g / 1000$ newtons:
 
-$$F = \frac{g}{1000}\ \rho\Big(\phi_G(-p_z, -v) + \phi_S(\Delta p, \Delta v)\Big)$$
+$$F = \frac{g}{1000}\ \rho\big(\phi_G(-p_z, -v) + \phi_S(\Delta p, \Delta v)\big)$$
 
 *Step 5: gate (ours).* The term of the upper vehicle is multiplied by $\gamma$ of Eq. (3), which is 1 when the upper vehicle is close above and 0 otherwise:
 
-$$F = \frac{g}{1000}\ \rho\Big(\phi_G(-p_z, -v) + \gamma \phi_S(\Delta p, \Delta v)\Big)$$
+$$F = \frac{g}{1000}\ \rho\big(\phi_G(-p_z, -v) + \gamma \phi_S(\Delta p, \Delta v)\big)$$
 
 *Step 6: scale (ours).* The result is multiplied by the fitted scale $s_{dw}$ of Eq. (7):
 
-$$F_{dw} = s_{dw} \frac{g}{1000}\ \rho\Big(\phi_G(-p_z, -v) + \gamma \phi_S(\Delta p, \Delta v)\Big)$$
+$$F_{dw} = s_{dw} \frac{g}{1000}\ \rho\big(\phi_G(-p_z, -v) + \gamma \phi_S(\Delta p, \Delta v)\big)$$
 
 *Result.* This is Eq. (2) of the main file. Steps 1 to 3 follow the paper; steps 4 to 6 are ours.
 
@@ -238,7 +238,7 @@ Equation: [Eq. (4) of the main file](SUMMARY_SIM_FIT_DOWNWASH_2026-12-14.md#c-li
 
 **Symbols**
 
-- $\delta F_j$: lift loss of rotor $j = 1 \ldots 4$ of the lower vehicle as used in the simulator (N, negative = lost), the input of Eq. (5)
+- $\delta F_j$: lift loss of rotor $j = 1 \ldots 4$ of the lower vehicle (N, negative = lost), the input of Eq. (5)
 - $s_{pl}$: plume scale (no unit), fitted, Eq. (7)
 - $\Delta f_{p_j}$: change of the thrust of propeller $j$ in the model of [Jain et al. 2019] (N)
 - $z$, $r$: vertical (axial) and horizontal (radial) distance of this propeller from the upper vehicle (m)

@@ -45,8 +45,8 @@
 
 $$\Delta p = p_{top} - p, \qquad \Delta v = v_{top} - v \qquad (1)$$
 
-- **Source:** [Shi et al. 2022], Eq. 9 (inputs of the network).
-- Symbols and details: [extension, (a)](SUMMARY_SIM_FIT_DOWNWASH_EXTENSION_2026-12-14.md#a-relative-state).
+- **Source:** [Shi et al. 2022], relative state $x^{(ij)}$, the input of their Eq. 9.
+- Symbols, details and steps from the paper: [extension, (a)](SUMMARY_SIM_FIT_DOWNWASH_EXTENSION_2026-12-14.md#a-relative-state).
 
 ### (b) Force
 
@@ -56,28 +56,28 @@ $$\gamma = 1 \ \text{ if } \Delta p_z \gt 0,\ |\Delta p_x| \lt 0.2\ \mathrm{m},\
 
 - **Source, Eq. (2):** [Shi et al. 2022], Eq. 9. Vertical force only, as in [Shi et al. 2022].
 - **Source, Eq. (3):** limits from the Neural-Swarm part of the Crazyswarm2 simulator (`neuralswarm.py`).
-- Symbols and details: [extension, (b)](SUMMARY_SIM_FIT_DOWNWASH_EXTENSION_2026-12-14.md#b-force).
+- Symbols, details and steps from the paper: [extension, (b)](SUMMARY_SIM_FIT_DOWNWASH_EXTENSION_2026-12-14.md#b-force).
 
 ### (c) Lift loss of a rotor in the jet of the upper vehicle
 
 $$\delta F_j = s_{pl} \Delta f_{p_j}, \qquad \Delta f_{p_j} = - \underbrace{b_v \omega_{p_j}^{2} \sqrt{\frac{T}{2\rho_{air} A_p}}\ c_{ax} L}_{\text{strength}}\ \underbrace{\frac{1}{z - z_0}}_{\text{height}}\ \underbrace{\exp\left(-\frac{r^{2}}{2 \sigma(z)^{2}}\right)}_{\text{width}}, \qquad \sigma(z) = \frac{z - z_0}{\sqrt{2 c_{rad}}} \qquad (4)$$
 
 - **Source of $\Delta f_{p_j}$:** [Jain et al. 2019], Eqs. 1 and 2 (air speed in the jet) put into [Jain et al. 2019], Eq. 6 (lost thrust of a propeller in this air speed). The jet is Gaussian across and weaker with distance. The factor $s_{pl}$ is ours; their model has no such factor.
-- Symbols and details: [extension, (c)](SUMMARY_SIM_FIT_DOWNWASH_EXTENSION_2026-12-14.md#c-lift-loss-of-a-rotor-in-the-jet-of-the-upper-vehicle).
+- Symbols, details and steps from the paper: [extension, (c)](SUMMARY_SIM_FIT_DOWNWASH_EXTENSION_2026-12-14.md#c-lift-loss-of-a-rotor-in-the-jet-of-the-upper-vehicle).
 
 ### (d) Torque from the four lift losses
 
 $$\tau_{pl} = \sum_{j=1}^{4}\big(y_j \delta F_j,\ -x_j \delta F_j,\ 0\big)^{\top} \qquad (5)$$
 
 - **Source:** [Jain et al. 2019], Eq. 8 (lever arm × lost lift), unchanged.
-- Symbols and details: [extension, (d)](SUMMARY_SIM_FIT_DOWNWASH_EXTENSION_2026-12-14.md#d-torque-from-the-four-lift-losses).
+- Symbols, details and steps from the paper: [extension, (d)](SUMMARY_SIM_FIT_DOWNWASH_EXTENSION_2026-12-14.md#d-torque-from-the-four-lift-losses).
 
 ### (e) Entry into the motion
 
 $$m a = -m g e_z + z_b \sum_{i=1}^{4} F_i + F_{dw} e_z + F_{drag}, \qquad J \dot\omega = \tau_{mot} + \tau_{pl} - \omega \times J\omega \qquad (6)$$
 
 - **Source:** standard rigid-body equations (Newton and Euler). $F_{dw}$ and $\tau_{pl}$ enter as external force and torque.
-- Symbols and details: [extension, (e)](SUMMARY_SIM_FIT_DOWNWASH_EXTENSION_2026-12-14.md#e-entry-into-the-motion).
+- Symbols, details and steps from the paper: [extension, (e)](SUMMARY_SIM_FIT_DOWNWASH_EXTENSION_2026-12-14.md#e-entry-into-the-motion).
 
 ## 3. The fit
 
@@ -86,14 +86,14 @@ $$m a = -m g e_z + z_b \sum_{i=1}^{4} F_i + F_{dw} e_z + F_{drag}, \qquad J \dot
 $$s_{dw} = 1.185 e^{\psi_1}, \qquad s_{pl} = 1.4 e^{\psi_2} \qquad (7)$$
 
 - **Source:** ours. The exponential keeps both scales positive.
-- Symbols and details: [extension, (f)](SUMMARY_SIM_FIT_DOWNWASH_EXTENSION_2026-12-14.md#f-fitted-numbers).
+- Symbols, details and steps from the paper: [extension, (f)](SUMMARY_SIM_FIT_DOWNWASH_EXTENSION_2026-12-14.md#f-fitted-numbers).
 
 ### (g) Cost
 
 $$J_{fit}(\psi) = \underset{\text{scenarios}}{\mathrm{mean}}\ \ \underset{0 \lt t \le T_s}{\mathrm{mean}}\Big[ \lVert p - p^{log}\rVert^2 + \lVert v - v^{log}\rVert^2 + \lVert q - q^{log}\rVert^2 + \lVert \omega - \omega^{log}\rVert^2 \Big] \qquad (8)$$
 
 - **Source:** [Krishna et al. 2025], Eq. 3: mean squared difference between the simulated and the real state. The order "first fit the simulator, then tune the gains" is [Krishna et al. 2025], Eq. 8 ("Split-Alternate").
-- Symbols and details: [extension, (g)](SUMMARY_SIM_FIT_DOWNWASH_EXTENSION_2026-12-14.md#g-cost).
+- Symbols, details and steps from the paper: [extension, (g)](SUMMARY_SIM_FIT_DOWNWASH_EXTENSION_2026-12-14.md#g-cost).
 
 ## 4. More in the extension
 
