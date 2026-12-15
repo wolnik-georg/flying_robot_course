@@ -99,4 +99,4 @@ $$J_{fit}(\psi) = \underset{\text{scenarios}}{\mathrm{mean}}\ \ \underset{0 \lt 
 
 - Full list of the differences between our method and [Krishna et al. 2025], each with its reason: [extension, Section 1](SUMMARY_SIM_FIT_DOWNWASH_EXTENSION_2026-12-14.md#1-differences-to-diffcotune).
 - The fit as an optimisation problem, Eq. (9): [extension, Section 2](SUMMARY_SIM_FIT_DOWNWASH_EXTENSION_2026-12-14.md#2-the-fit-as-an-optimisation-problem).
-- The steps from the paper equations to Eqs. (1)–(9) are in the extension, Section 3. Their algebra was checked with SymPy (open-source computer algebra): [`check_summary_derivations.py`](check_summary_derivations.py), all checks pass.
+- The steps from the paper equations to Eqs. (1)–(9) are in the extension, Section 3. All nine equations were checked with SymPy (open-source computer algebra): [`check_summary_derivations.py`](check_summary_derivations.py), 40 checks, all pass.

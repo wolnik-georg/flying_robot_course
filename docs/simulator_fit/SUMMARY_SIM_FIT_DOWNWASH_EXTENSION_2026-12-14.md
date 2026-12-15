@@ -100,16 +100,21 @@ $$\psi^{*} = \arg\min_{\psi}\ J_{fit}(\psi) \quad \text{subject to} \quad x_{k+1
 
 Each entry below ends with a block "From the paper to Eq. (n)": the paper equations as printed, the steps, and the result.
 
-**Machine check of the steps.** The algebra of the steps is checked symbolically with SymPy (open-source computer algebra) in [`check_summary_derivations.py`](check_summary_derivations.py): each step is rebuilt from the paper equations and the difference to our equation must simplify to exactly zero. All 10 checks pass (run: `python3 check_summary_derivations.py`).
+**Machine check of the steps.** Every equation, (1) to (9), is checked symbolically with SymPy (open-source computer algebra) in [`check_summary_derivations.py`](check_summary_derivations.py): each step is rebuilt from the paper equation, or from the step before, and the difference to our equation must simplify to exactly zero. All 40 checks pass (run: `python3 check_summary_derivations.py`).
 
 | equation | checked |
 |---|---|
+| (1) | the relative state of the paper, with the lower and the upper vehicle inserted, equals $(\Delta p, \Delta v)$ |
+| (2) | Eq. 9 of the paper with two inputs has two terms, as Example 3; the environment input; grams to newtons; with gate = 1 and $s_{dw} = 1$ the result is the paper form |
+| (3) | the gate is 1 when all four conditions hold and 0 when any one of them fails |
 | (4) | Eq. 1 into Eq. 2; the air speed into Eq. 6; the exponent identity with $\sigma(z)$; the main-file form equals the combined paper equations; with $s_{pl} = 1$ it is the paper model |
-| (5) | the component form equals the cross product of the paper for four rotors |
-| (8) | the squared norm of the state equals the sum of its four parts |
-| (2), (7) | conversion from grams to newtons; the scale is positive for every $\psi$ and $\psi = 0$ gives the start value |
+| (5) | the cross product; the component form equals Eq. 8 of the paper for four rotors; the rotor heights drop out; the yaw component is zero |
+| (6) | the equations differ from those without downwash by $F_{dw} e_z$ and $\tau_{pl}$ only |
+| (7) | both scales are positive for every $\psi$; $\psi = 0$ gives the start values |
+| (8) | the squared norm of the state equals the sum of its four parts; the mean over time; equal weight of the five scenarios |
+| (9) | Eq. 8 of the paper with $\beta \to \psi$, $t \to k$ is our equation |
 
-Not covered by the machine check: Eqs. (1), (9), which are only renamed, and the copying of the paper equations. The paper equations and quotes in this section were compared one by one with the rendered pages of the paper PDFs (15 Dec 2026).
+For Eqs. (1) and (9) the check is a renaming, for Eq. (3) a definition, for Eq. (6) two added terms. Not covered by the machine check: the copying of the paper equations. The paper equations and quotes in this section were compared one by one with the rendered pages of the paper PDFs (15 Dec 2026).
 
 ### Overview: our additions to the paper equations
 
