@@ -53,7 +53,7 @@ Basis of the reason:
 
 ### The optimisation problem
 
-$$\psi^{*} = \arg\min_{\psi}\ J_{fit}(\psi) \quad \text{subject to} \quad x_{k+1} = f(x_k,\,u_k;\,\psi), \qquad u_k = \pi(x_k;\,\theta_l), \qquad k = 0, 1, \ldots \tag{9}$$
+$$\psi^{*} = \arg\min_{\psi}\ J_{fit}(\psi) \quad \text{subject to} \quad x_{k+1} = f(x_k, u_k; \psi), \qquad u_k = \pi(x_k; \theta_l), \qquad k = 0, 1, \ldots \tag{9}$$
 
 **Symbols**
 
@@ -117,7 +117,7 @@ Equation: [Eq. (1) of the main file](SUMMARY_SIM_FIT_DOWNWASH_2026-12-14.md#a-re
 
 **Form in the paper**
 
-[Shi et al. 2022], page 3, text before Eq. 2: the relative state between robot $i$ and robot $j$ is, as an example, $x^{(ij)} = [\,p^{(j)} - p^{(i)};\ v^{(j)} - v^{(i)};\ \ldots\,]$, with a relative attitude term in the place of the dots, which we do not use.
+[Shi et al. 2022], page 3, text before Eq. 2: the relative state between robot $i$ and robot $j$ is, as an example, $x^{(ij)} = [ p^{(j)} - p^{(i)};\ v^{(j)} - v^{(i)};\ \ldots ]$, with a relative attitude term in the place of the dots, which we do not use.
 
 | paper | ours |
 |---|---|
@@ -146,7 +146,7 @@ Equation: [Eqs. (2) and (3) of the main file](SUMMARY_SIM_FIT_DOWNWASH_2026-12-1
 
 [Shi et al. 2022], page 6, Eq. 9:
 
-$$\begin{bmatrix} f_a^{\mathcal{I}(i)}\big(r^{(i)}_{type_1}, \cdots, r^{(i)}_{type_K}\big) \cr \tau_a^{\mathcal{I}(i)}\big(r^{(i)}_{type_1}, \cdots, r^{(i)}_{type_K}\big) \end{bmatrix} \approx \rho_{\mathcal{I}(i)}\left(\sum_{k=1}^{K}\ \sum_{x^{(ij)} \in\, r^{(i)}_{type_k}} \phi_{\mathcal{I}(j)}\big(x^{(ij)}\big)\right) := \begin{bmatrix} \hat f_a^{(i)} \cr \hat\tau_a^{(i)} \end{bmatrix}$$
+$$\begin{bmatrix} f_a^{\mathcal{I}(i)}\big(r^{(i)}_{type_1}, \cdots, r^{(i)}_{type_K}\big) \cr \tau_a^{\mathcal{I}(i)}\big(r^{(i)}_{type_1}, \cdots, r^{(i)}_{type_K}\big) \end{bmatrix} \approx \rho_{\mathcal{I}(i)}\left(\sum_{k=1}^{K}\ \sum_{x^{(ij)} \in r^{(i)}_{type_k}} \phi_{\mathcal{I}(j)}\big(x^{(ij)}\big)\right) := \begin{bmatrix} \hat f_a^{(i)} \cr \hat\tau_a^{(i)} \end{bmatrix}$$
 
 and its example for one large robot next to two small robots and the environment (Example 3, same page): $\rho_{large}\big(\phi_{small}(x^{(31)}) + \phi_{small}(x^{(32)}) + \phi_{env}(x^{(34)})\big)$.
 
@@ -188,21 +188,21 @@ Equation: [Eq. (4) of the main file](SUMMARY_SIM_FIT_DOWNWASH_2026-12-14.md#c-li
 
 **Details**
 
-- Notation of [Jain et al. 2019], with three changes: the propeller index $j$ is their $i$, $\rho_{air}$ is their $\rho$, and $\sigma(z)$ rewrites their exponent $-c_{rad}\,r^2/(z - z_0)^2$.
-- [Jain et al. 2019] state the model for the established jet, $z > 3L$.
+- Notation of [Jain et al. 2019], with three changes: the propeller index $j$ is their $i$, $\rho_{air}$ is their $\rho$, and $\sigma(z)$ rewrites their exponent $-c_{rad} r^2/(z - z_0)^2$.
+- [Jain et al. 2019] state the model for the established jet, $z \gt 3L$.
 - The lift loss is zero when the upper vehicle is not above.
 
 **Form in the paper**
 
 [Jain et al. 2019], page 2, Section II-A, Eqs. 1 and 2 (air speed in the jet):
 
-$$V_{max}(z) = \sqrt{\frac{T}{2\rho A_p}}\ \frac{c_{ax}\,L}{(z - z_0)}$$
+$$V_{max}(z) = \sqrt{\frac{T}{2\rho A_p}}\ \frac{c_{ax} L}{(z - z_0)}$$
 
-$$V(z, r) = V_{max}(z)\,\exp\!\left(-c_{rad}\left(\frac{r}{z - z_0}\right)^{2}\right)$$
+$$V(z, r) = V_{max}(z) \exp\left(-c_{rad}\left(\frac{r}{z - z_0}\right)^{2}\right)$$
 
 [Jain et al. 2019], page 3, Section II-C, Eq. 6 (change of the thrust of a propeller in the oncoming air speed $v_{on}$):
 
-$$\Delta f_{pi}(\omega_{pi}, v_{on}) = -\,b_v\,v_{on}\,\omega_{pi}^{2}$$
+$$\Delta f_{pi}(\omega_{pi}, v_{on}) = - b_v v_{on} \omega_{pi}^{2}$$
 
 Eq. (4) of the main file is Eq. 6 with $v_{on} = V(z, r)$ of Eq. 2 and $V_{max}$ of Eq. 1 written out.
 
@@ -213,7 +213,7 @@ Eq. (4) of the main file is Eq. 6 with $v_{on} = V(z, r)$ of Eq. 2 and $V_{max}$
 | propeller index $i$ | $j$ |
 | $\rho$ (density of air) | $\rho_{air}$ |
 | $v_{on}$ | $V(z, r)$, inserted |
-| $\exp\!\big(-c_{rad}\,(r/(z - z_0))^2\big)$ | $\exp\!\big(-r^2/(2\sigma(z)^2)\big)$ with $\sigma(z) = (z - z_0)/\sqrt{2\,c_{rad}}$ |
+| $\exp\big(-c_{rad} (r/(z - z_0))^2\big)$ | $\exp\big(-r^2/(2\sigma(z)^2)\big)$ with $\sigma(z) = (z - z_0)/\sqrt{2 c_{rad}}$ |
 | $T$, $A_p$, $c_{ax}$, $L$, $z$, $z_0$, $r$, $c_{rad}$, $b_v$ | same symbols |
 | – | $s_{pl}$ and $\delta F_j$ are ours |
 
@@ -237,9 +237,9 @@ Equation: [Eq. (5) of the main file](SUMMARY_SIM_FIT_DOWNWASH_2026-12-14.md#d-to
 
 [Jain et al. 2019], page 3, Section II-C, Eq. 8:
 
-$$T_P = \sum_{i=1}^{n} (r_i - r) \times (z_B)\,\Delta f_{pi}$$
+$$T_P = \sum_{i=1}^{n} (r_i - r) \times (z_B) \Delta f_{pi}$$
 
-Eq. (5) of the main file is this cross product written in components, for $n = 4$: with $r_i - r = (x_j, y_j, 0)$ and $z_B = (0, 0, 1)$ in the body frame, $(x_j, y_j, 0) \times (0, 0, 1)\,\delta F_j = (y_j\,\delta F_j,\ -x_j\,\delta F_j,\ 0)$.
+Eq. (5) of the main file is this cross product written in components, for $n = 4$: with $r_i - r = (x_j, y_j, 0)$ and $z_B = (0, 0, 1)$ in the body frame, $(x_j, y_j, 0) \times (0, 0, 1) \delta F_j = (y_j \delta F_j,\ -x_j \delta F_j,\ 0)$.
 
 | paper | ours |
 |---|---|
@@ -318,5 +318,5 @@ $$J^{sysId}\big(\theta, \beta, \lbrace x_t^{sys}\rbrace \big) := \frac{1}{T}\sum
 | $\beta$ (model parameters) | $\psi$ |
 | $x_t$ (state of the model) | $p, v, q, \omega$, written out |
 | $x_t^{sys}$ (state of the real system) | $p^{log}, v^{log}, q^{log}, \omega^{log}$ |
-| $\frac{1}{T}\sum_{t=1}^{T}$ | mean over $0 < t \le T_s$ |
+| $\frac{1}{T}\sum_{t=1}^{T}$ | mean over $0 \lt t \le T_s$ |
 | – | the mean over the scenarios is ours |
