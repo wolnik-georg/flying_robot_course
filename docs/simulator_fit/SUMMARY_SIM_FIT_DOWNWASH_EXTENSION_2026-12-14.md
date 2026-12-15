@@ -260,7 +260,6 @@ Equation: [Eq. (4) of the main file](SUMMARY_SIM_FIT_DOWNWASH_2026-12-14.md#c-li
 - Notation of [Jain et al. 2019], with three changes: the propeller index $j$ is their $i$, $\rho_{air}$ is their $\rho$, and $\sigma(z)$ rewrites their exponent $-c_{rad} r^2/(z - z_0)^2$.
 - [Jain et al. 2019] state the model for the established jet, $z \gt 3L$.
 - The lift loss is zero when the upper vehicle is not above.
-- The simulator evaluates a local form of this model with three numbers fitted on our flights.
 
 **From the paper to Eq. (4)**
 
