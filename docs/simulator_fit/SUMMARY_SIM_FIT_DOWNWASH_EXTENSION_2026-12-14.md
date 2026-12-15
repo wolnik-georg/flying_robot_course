@@ -53,7 +53,7 @@ Basis of the reason:
 
 ### The optimisation problem
 
-$$\psi^{*} = \arg\min_{\psi}\ J_{fit}(\psi) \quad \text{subject to} \quad x_{k+1} = f(x_k, u_k; \psi), \qquad u_k = \pi(x_k; \theta_l), \qquad k = 0, 1, \ldots \tag{9}$$
+$$\psi^{*} = \arg\min_{\psi}\ J_{fit}(\psi) \quad \text{subject to} \quad x_{k+1} = f(x_k, u_k; \psi), \qquad u_k = \pi(x_k; \theta_l), \qquad k = 0, 1, \ldots \qquad (9)$$
 
 **Symbols**
 
