@@ -218,8 +218,6 @@ $$F_{dw} = s_{dw} \frac{g}{1000}\ \rho\big(\phi_G(-p_z, -v) + \gamma \phi_S(\Del
 
 *Result.* This is Eq. (2) of the main file. Steps 1 to 3 follow the paper; steps 4 to 6 are ours.
 
-Eq. (3) has no paper equation. Its limits are taken from the Neural-Swarm part of the Crazyswarm2 simulator (`neuralswarm.py`).
-
 | paper | ours |
 |---|---|
 | $\rho_{\mathcal{I}(i)}$ | $\rho$ |
