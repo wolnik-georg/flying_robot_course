@@ -99,7 +99,7 @@ $$\psi^{*} = \arg\min_{\psi}\ J_{fit}(\psi) \quad \text{subject to} \quad x_{k+1
 
 Each entry below ends with a block "From the paper to Eq. (n)": the paper equations as printed, the steps, and the result.
 
-**Machine check of the steps.** Every equation, (1) to (9), is checked symbolically with SymPy (open-source computer algebra) in [`check_summary_derivations.py`](check_summary_derivations.py): each step is rebuilt from the paper equation, or from the step before, and the difference to our equation must simplify to exactly zero. All 40 checks pass (run: `python3 check_summary_derivations.py`).
+**Machine check of the steps.** Every equation, (1) to (9), is checked symbolically with SymPy (open-source computer algebra) in [`check_summary_derivations.py`](check_summary_derivations.py):
 
 | equation | checked |
 |---|---|
@@ -113,8 +113,6 @@ Each entry below ends with a block "From the paper to Eq. (n)": the paper equati
 | (8) | the squared norm of the state equals the sum of its four parts; the mean over time; equal weight of the five scenarios |
 | (9) | Eq. 8 of the paper with $\beta \to \psi$, $t \to k$ is our equation |
 
-For Eqs. (1) and (9) the check is a renaming, for Eq. (3) a definition, for Eq. (6) two added terms. Not covered by the machine check: the copying of the paper equations. The paper equations and quotes in this section were compared one by one with the rendered pages of the paper PDFs (15 Dec 2026).
-
 ### Overview: our additions to the paper equations
 
 | addition | equation | why it is needed |
@@ -124,11 +122,8 @@ For Eqs. (1) and (9) the check is a renaming, for Eq. (3) a definition, for Eq. 
 | factor $g/1000$ | (2) | the network gives the force in grams; the factor converts it to newtons |
 | scale $s_{dw}$ | (2) | correction factor, fitted in every round to the real flights |
 | gate $\gamma$ | (3) | switches the network off when the upper vehicle is not close above; limits from the Neural-Swarm part of the Crazyswarm2 simulator |
-| a second model for the torque | (4), (5) | the network gives no torque, but our flights show one: in A4 the motors had to produce 1300–2450 µN m of pitch torque under the upper vehicle, against about 400 µN m outside the jet. In a test of 28 October 2026 a simulation with the vertical force alone gave 0.3 cm horizontal error in A4, with the torque 5.1 cm; the real flight had 10.2 cm |
 | scale $s_{pl}$ | (4) | correction factor for the torque, fitted in every round |
 | mean over five scenarios | (8) | one gain set must work in all scenarios; [Krishna et al. 2025] use one flight |
-
-A4: scenario in which the lower vehicle moves 1.2 m forward and back, 0.125 m beside the upper vehicle, which hovers 0.4 m higher.
 
 ### (a) Relative state
 
