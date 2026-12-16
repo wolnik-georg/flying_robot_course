@@ -14,7 +14,7 @@ Reporting: keep-best over all rounds so far and, for the record, over the protoc
 | FBL base | 0-6 | **r6** (0.00774, 6.43 cm) | r3 (0.00873, 7.25 cm) | round 7 ready |
 | FBL rom (pre-refit, old folder) | 0-3 | r2 (0.00721, 7.81 cm) | r2 | record only, not continued |
 | FBL both (pre-refit, old folder) | 0-2 | r1 (0.00889, 9.11 cm) | r1 | record only, not continued |
-| FBL rom (new; folder `FBLrom_cd050`) | 0-6 | **r1** (0.00893, 8.49 cm); r6 (0.01398, 6.26 cm) | r1 (0.00893, 8.49 cm) | round 7 ready |
+| FBL rom (new; folder `FBLrom_cd050`) | 0-7 | **r1** (0.00893, 8.49 cm); r7 (0.02282, 6.20 cm) | r1 (0.00893, 8.49 cm) | round 8 ready |
 | FBL both (new; folder `FBLboth_cd050_nnr01`) | 0-6 | **r0** (0.00867, 8.97 cm); r6 (0.01237, 6.31 cm) | r0 (0.00867, 8.97 cm) | round 7 ready |
 
 ## 2026-12-07: FBL pause lifted, image change, restart of rom and both
