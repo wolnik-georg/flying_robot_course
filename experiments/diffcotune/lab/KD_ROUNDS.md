@@ -11,7 +11,7 @@ Reporting: keep-best over all rounds so far and, for the record, over the protoc
 | S1 | 0-9 | r2 (0.00188, 2.27 cm) | r2 | finished (round 9 was the last; 0.00252, 2.15 cm) |
 | S2 | 0-9 | **r9** (0.00643, 3.46 cm) | r5 (0.01315, 5.48 cm) | finished (round 9 was the last) |
 | S3 | 0-9 | r8 (0.00161, 1.92 cm); r9 0.00206, 1.95 cm | r5 (0.00191, 2.20 cm) | finished (round 9 was the last) |
-| FBL base | 0-6 | **r6** (0.00774, 6.43 cm) | r3 (0.00873, 7.25 cm) | round 7 ready |
+| FBL base | 0-7 | **r7** (0.00494, 5.84 cm) | r3 (0.00873, 7.25 cm) | round 8 ready |
 | FBL rom (pre-refit, old folder) | 0-3 | r2 (0.00721, 7.81 cm) | r2 | record only, not continued |
 | FBL both (pre-refit, old folder) | 0-2 | r1 (0.00889, 9.11 cm) | r1 | record only, not continued |
 | FBL rom (new; folder `FBLrom_cd050`) | 0-7 | **r1** (0.00893, 8.49 cm); r7 (0.02282, 6.20 cm) | r1 (0.00893, 8.49 cm) | round 8 ready |
