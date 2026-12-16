@@ -93,6 +93,57 @@ $$\psi^{*} = \arg\min_{\psi}\ J_{fit}(\psi) \quad \text{subject to} \quad x_{k+1
 | time index $t$ | $k$ |
 | $f$, $\pi$, $u$, $x$, $\theta_l$ | same symbols |
 
+### How the two fitted numbers reach the cost
+
+Eq. (8) shows no $\psi$, but every simulated state in it depends on $\psi$. The chain, for one scenario:
+
+```
+  psi --Eq. (7)--> s_dw, s_pl ----+--------------+--------------+----------- ...
+                                  |              |              |
+                                  v              v              v
+                        x_0 --> step 0 --> x_1 --> step 1 --> x_2 --> step 2 --> x_3 ...
+                                           |               |               |
+                                           v               v               v
+                        logged flight --> compare         compare         compare
+                                           |               |               |
+                                           +---------------+---------------+--> J_fit, Eq. (8)
+```
+
+**1. One step.** The controller path and the downwash path both read $x_k$; the scales act in the downwash path only:
+
+$$x_{k+1} = f\big(x_k,\ \pi(x_k; \theta_l);\ \psi\big)$$
+
+| path in the step | reads | contains $\psi$ |
+|---|---|---|
+| controller, motors | $x_k$, gains $\theta_l$ | not directly; only through $x_k$ |
+| downwash, Eqs. (1)–(5) | $x_k$, path of the upper vehicle | directly: $s_{dw}$ in Eq. (2), $s_{pl}$ in Eq. (4) |
+
+**2. Many steps.** The start state $x_0$ does not depend on $\psi$. Every later state does, because each step uses the scales and the state before it:
+
+$$x_1 = x_1(\psi), \qquad x_2 = f\big(x_1(\psi),\ \pi(x_1(\psi); \theta_l);\ \psi\big) = x_2(\psi), \qquad \ldots, \qquad x_k = x_k(\psi)$$
+
+**3. The cost.** $p$, $v$, $q$, $\omega$ are parts of $x_k$. Eq. (8) with the dependence written out:
+
+$$J_{fit}(\psi) = \underset{\text{scenarios}}{\mathrm{mean}}\ \ \underset{0 \lt t_k \le T_s}{\mathrm{mean}}\Big[ \lVert p_k(\psi) - p_k^{log}\rVert^2 + \lVert v_k(\psi) - v_k^{log}\rVert^2 + \lVert q_k(\psi) - q_k^{log}\rVert^2 + \lVert \omega_k(\psi) - \omega_k^{log}\rVert^2 \Big]$$
+
+So $J_{fit}$ is one function of $\psi$: Eq. (7), then all simulator steps, then Eq. (8).
+
+**4. The gradient.** The whole chain is computed with PyTorch, which then applies the chain rule through all steps:
+
+$$\frac{dJ_{fit}}{d\psi} = \sum_k \frac{\partial J_{fit}}{\partial x_k} \frac{dx_k}{d\psi}, \qquad \frac{dx_{k+1}}{d\psi} = \underbrace{\frac{\partial x_{k+1}}{\partial x_k} \frac{dx_k}{d\psi}}_{\text{through the state: both paths}} + \underbrace{\frac{\partial f}{\partial \psi}}_{\text{direct: the two scales}}$$
+
+**5. The update.** One pass of the fit:
+
+```
+  psi --> simulate the five flights --> J_fit --> gradient dJ_fit/dpsi --> Adam --> new psi
+   ^                                                                                  |
+   +----------------------------------------------------------------------------------+
+```
+
+50 updates give 51 values of $\psi$; the one with the lowest $J_{fit}$ is kept.
+
+**Example.** If $s_{dw}$ is too small, the simulated force is too weak and the simulated vehicle loses less height under the upper vehicle than the real one. This height difference raises $J_{fit}$. The gradient then shows that a larger $\psi_1$ lowers $J_{fit}$, and Adam raises $\psi_1$.
+
 ---
 
 ## 3. Symbols, details and derivation of Eqs. (1)–(8) of the main file
