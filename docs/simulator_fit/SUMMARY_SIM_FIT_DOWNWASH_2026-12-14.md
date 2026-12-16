@@ -24,7 +24,7 @@
   |        |                                                       motion, Eq. (6) --> x_k+1  |
   |        |                                                          ^                       |
   |        +--> downwash, Eqs. (1)-(5) ------------- F_dw, tau_pl ----+                       |
-  |             true state, path of the upper vehicle                                         |
+  |             state, path of the upper vehicle                                              |
   +-------------------------------------------------------------------------------------------+
    |
    v
@@ -36,7 +36,7 @@
 
 - **Input:** the five real flights of the round, the gains they were flown with, the scales of the round before.
 - **Output:** the scales with the lowest cost. They are used in the tuning step of the same round.
-- **Two paths from $x_k$ meet in the motion.** Controller path: the controller and the motors give the motor forces $F_i$. Downwash path: the true state and the path of the upper vehicle give $F_{dw}$ and $\tau_{pl}$ (Section 2).
+- **Two paths from $x_k$ meet in the motion.** Controller path: the controller and the motors give the motor forces $F_i$. Downwash path: the state and the path of the upper vehicle give $F_{dw}$ and $\tau_{pl}$ (Section 2).
 - **The motion only adds them**, Eq. (6): $F_{dw}$ is added to the motor thrust in the force equation, $\tau_{pl}$ to the motor torque in the torque equation. The downwash does not change the motor forces themselves.
 
 ## 2. Downwash in one simulator step
